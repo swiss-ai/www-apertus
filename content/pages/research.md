@@ -11,8 +11,8 @@ title: "Research"
 </p>
 
 <div class="card-grid">
-  <a href="https://arxiv.org/abs/2610.15542"class="card" target="_blank">
-    <img src="/images/pub/tech-report.jpg" align="left" height="80"/>
+  <a href="https://arxiv.org/abs/2610.15542" class="card" target="_blank">
+    <img src="/images/pub/tech-report.jpg" alt="" align="left" height="80"/>
     <h4>Apertus 1.5: From Open Text Models to Open Multimodal Reasoners</h4>
     <p>Current technical report: architecture, training methodology, data pipeline, evaluation.</p>
   </a>
@@ -20,7 +20,7 @@ title: "Research"
 
 <div class="card-grid">
   <a href="https://apertus-claritas.org" class="card" target="_blank" style="padding: 2px;">
-    <img src="/images/pub/apertus-claritas.png" width="100%"/>
+    <img src="/images/pub/apertus-claritas.png" alt="Apertus Claritas" width="100%"/>
   </a>
 </div>
 
