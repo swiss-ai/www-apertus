@@ -10,9 +10,11 @@ categories: [""]
 author: "Apertus Project"
 ---
 
-The Apertus family spans two very different hardware profiles. The currently released models — Apertus 1.5 (8B and 70B) and Apertus Mini 1.1 (0.5B, 1.5B and 4B) — are dense transformer decoders with grouped-query attention (GQA), and they run on everything from a browser tab to a multi-GPU server. Apertus 2, currently in training, is a sparse Mixture-of-Experts (MoE) model with hybrid linear attention, which changes the sizing calculus considerably.
+The Apertus family spans two very different hardware profiles. The currently released models — Apertus 1.5 (8B and 70B) and Apertus Mini 1.1 (0.5B, 1.5B and 4B) — are dense transformer decoders with grouped-query attention (GQA), and they run on everything from a browser tab to a multi-GPU server. 
 
-This page gives deployment guidance for both generations. Treat the numbers as initial estimates for capacity planning — a starting point for choosing hardware, not a substitute for benchmarking your own workload.
+This page gives deployment guidance based on published [References](#references), such as the model cards, to help with initial estimates for capacity planning — a starting point for choosing hardware, not a substitute for benchmarking your own workload.
+
+[Apertus 2](#apertus-2), currently in training, is a sparse Mixture-of-Experts (MoE) model with hybrid linear attention, which changes the sizing calculus considerably. It is due to arrive by the summer of 2027, and some early guidance for planning your migration is available further down.
 
 ## The family at a glance
 
@@ -24,9 +26,9 @@ This page gives deployment guidance for both generations. Treat the numbers as i
 | Apertus 1.5 8B | ~9B | 262,144 | Text, image, audio |
 | Apertus 1.5 70B | ~72B | 262,144 | Text, image, audio |
 
-All five share the xIELU activation and the AdEMAMix-family training recipe. The 1.1 minis are pre-training distillations of the Apertus 8B teacher, with quantized checkpoints (INT3–INT6, FP8, NVFP4A16) for constrained hardware; the GQA ratios are 16 Q / 4 KV for the 0.5B, and 32/8 and 24/8 for the 1.5B and 4B respectively. The 1.5 models continue the 1.0 base with a multimodal encoder stack — image, audio and text in, text out — and add a thinking mode; the 262,144-token context is a four-fold increase over Apertus 1.0's 65,536.
-
 ---
+
+All five share the xIELU activation and the AdEMAMix-family training recipe. The 1.1 minis are pre-training distillations of the Apertus 8B teacher, with quantized checkpoints (INT3–INT6, FP8, NVFP4A16) for constrained hardware; the GQA ratios are 16 Q / 4 KV for the 0.5B, and 32/8 and 24/8 for the 1.5B and 4B respectively. The 1.5 models continue the 1.0 base with a multimodal encoder stack — image, audio and text in, text out — and add a thinking mode; the 262,144-token context is a four-fold increase over Apertus 1.0's 65,536.
 
 ## Memory and GPU sizing
 
@@ -58,6 +60,9 @@ Raw weight sizes by precision (bytes per parameter in parentheses):
 | Apertus 1.5 8B | 18 GB | 9 GB | 4.5 GB |
 | Apertus 1.5 70B | 144 GB | 72 GB | 36 GB |
 
+---
+
+
 Adding the ~20% overhead maps these numbers onto practical deployment guidance.
 
 The **KV cache** is where long context gets expensive. For a GQA model:
@@ -88,19 +93,24 @@ Dense models execute all parameters on every token. The 70B therefore does rough
 | 8B | ~6–8 GB | ~145 GB |
 | 70B | ~40–48 GB | ~1.2 TB |
 
+---
+
+
 QLoRA on the 8B fits a 12–16 GB GPU; the 70B fits a single 48 GB card or a pair of 24 GB cards (heavier 3-bit quantization can bring it under 32 GB, as noted in the [fine-tuning guide](/docs/tech/fine-tuning/)). Full-parameter training assumes ~16 bytes per parameter of optimizer and weight state, plus activations: the 8B wants 4 × 80 GB on one node, and the 70B wants 16–32 × 80 GB across 2–4 nodes, with ZeRO-3 sharding and activation checkpointing. 
 
 See the [fine-tuning guide](/docs/tech/fine-tuning/) for recipes and tested configurations.
 
-## Upcoming: Apertus 2
+## Apertus 2
 
-Apertus 2 is a sparse Mixture-of-Experts (MoE) model with hybrid linear attention, currently in training on up to 15T tokens at a 4K context; a long-context extension (trained on 60B tokens) then takes it to 64K. For the planned 600B-total / 47B-active configuration, you will need roughly 396 GB to 1,440 GB of total VRAM depending on weight precision, which maps to 4–8× H200 or 8× H100 GPUs in practice. 
+The upcoming Apertus 2 version is a sparse Mixture-of-Experts (MoE) model with hybrid linear attention, is currently in training. For the planned 600B-total / 47B-active configuration, you will need roughly 396 GB to 1,440 GB of total VRAM depending on weight precision, which maps to 4–8× H200 or 8× H100 GPUs in practice. 
 
 | Weight precision | Raw weights | Est. total VRAM (+20% overhead) | 80 GB GPUs (H100) | 141 GB GPUs (H200) | 180–192 GB GPUs (B200) |
 | --- | --- | --- | --- | --- | --- |
 | INT4 / FP4 (~0.5 B/param) | ~330 GB | ~396 GB | 8× H100 (1 node, 640 GB) | 4–8× H200 (564–1,128 GB) | 4× B200 (720–768 GB) |
 | FP8 / INT8 (1 B/param) | ~600 GB | ~720 GB | 16× H100 (2 nodes, 1,280 GB) | 8× H200 (1 node, 1,128 GB) | 4–8× B200 (720–1,536 GB) |
 | BF16 / FP16 (2 B/param) | ~1,200 GB | ~1,440 GB | 24–32× H100 (3–4 nodes) | 16× H200 (2 nodes, 2,256 GB) | 8× B200 (1 node, 1,440–1,536 GB) |
+
+---
 
 These numbers are initial guidelines based on the model's architectural ratios and native INT4/FP8 quantization specs. Total VRAM is dictated by all 600B resident parameters, plus ~20% overhead for activation buffers, CUDA graphs, all-to-all routing workspace, and initial KV cache. Standard GPU nodes deploy in powers of two (4× or 8×) for clean tensor/expert-parallelism sharding.
 
