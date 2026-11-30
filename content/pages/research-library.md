@@ -1,5 +1,6 @@
 ---
 title: "Research Library"
+data_tables: true
 ---
 
 ## Research Library
@@ -17,12 +18,12 @@ title: "Research Library"
 
 Publications of the Apertus team. See also <a href="#citations">Citations</a>.
 
-{{< zotero-cards collections="DASRBNM5" sort="date" >}}
+{{< zotero-table id="papers" collections="DASRBNM5" >}}
 
 ### Citations
 
 Hand-picked papers that cite the Apertus technical reports.
 
-{{< zotero-cards collections="DUZF2TKD" sort="date" >}}
+{{< zotero-table id="citations" collections="DUZF2TKD" >}}
 
 {{< zotero-updated href="https://www.zotero.org/groups/6385576/apertus" >}}

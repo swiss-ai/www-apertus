@@ -1,0 +1,33 @@
+{{/*
+  showcase-table shortcode
+
+  Renders a filterable, sortable table of community showcase entries from
+  the JSON snapshot that scripts/baserow exported into data/. Rows expand
+  into a detail pane with the full description and action buttons (see
+  partials/showcase-table.html and assets/js/data-table.js). Example:
+
+    {{< showcase-table id="usecases" >}}
+
+  Parameters:
+
+    - id      : unique DOM id of the table; required when several tables
+                are placed on the same page
+    - src     : path of the snapshot relative to data/ (optional)
+    - types   : comma-separated "Type" values to include; omit for all types
+    - active  : "false" also renders rows with Active = false
+    - truncate: maximum description length in the summary cell (default 160)
+
+  Pages using this shortcode must set `data_tables: true` in their front
+  matter, so that the table stylesheet and the List.js script are loaded
+  (see layouts/partials/head.html).
+*/}}
+
+{{- $active := true -}}
+{{- if eq (.Get "active" | default "true") "false" -}}{{- $active = false -}}{{- end -}}
+
+{{- partial "showcase-table.html" (dict
+    "id"       (.Get "id")
+    "src"      (.Get "src")
+    "types"    (.Get "types")
+    "active"   $active
+    "truncate" (.Get "truncate")) -}}

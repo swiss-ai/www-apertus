@@ -1,0 +1,166 @@
+{{/*
+  showcase-table partial
+
+  Renders community showcase entries from a JSON snapshot exported by
+  scripts/baserow into data/ as a filterable, sortable table whose rows
+  expand into a detail pane with the full description and action buttons:
+
+    <div class="data-table" id="…">
+      <div class="data-toolbar">search input, type chips, counter</div>
+      <div class="data-head">sortable column buttons</div>
+      <div class="data-list">
+        <details class="data-item"> <summary>row cells</summary>
+          <div class="data-detail">description, added date, links</div>
+        </details>
+        …
+      </div>
+    </div>
+
+  The markup works without JavaScript (native <details> accordions,
+  browser find-in-page). assets/css/data-table.css styles it, and
+  assets/js/data-table.js — together with the List.js library loaded from
+  the CDN — adds client-side search, type filtering and column sorting.
+  Every row carries a hidden .haystack value (name, type and the full
+  description, lowercased) that the client-side search matches against.
+
+  Expects a dict with:
+
+    - id      : unique DOM id for the table (required when several tables
+                are placed on the same page)
+    - src     : path of the snapshot relative to data/ (default
+                "baserow.json")
+    - types   : comma-separated list of "Type" values to include;
+                empty or omitted renders all types
+    - active  : render only rows whose Active field is true (default true)
+    - truncate: maximum description length in the summary cell
+                (default 160; the detail pane always shows the full text)
+
+  Usage in a template:
+
+    {{ partial "showcase-table.html" (dict "id" "usecases" "types" "Fine-tune,Hosting") }}
+
+  The snapshot is read and parsed once per build (os.ReadFile +
+  transform.Unmarshal), so the original Baserow field names and value types
+  survive the round-trip. Rows are ordered newest first by their
+  "Created on" date; type badges reuse the .badge-* rules in
+  layouts/_default/single.html. A missing
+  snapshot or an empty selection renders nothing and logs a Hugo warning,
+  so a stale export can never break the build.
+*/}}
+
+{{- $id := .id | default "showcase-table" -}}
+{{- $src := .src | default "baserow.json" -}}
+{{- $types := slice -}}
+{{- range split (default "" .types) "," -}}
+  {{- with trim . " " -}}{{- $types = $types | append . -}}{{- end -}}
+{{- end -}}
+{{- $onlyActive := true -}}
+{{- if isset . "active" -}}{{- $onlyActive = .active -}}{{- end -}}
+{{- $truncate := 160 -}}
+{{- with .truncate -}}{{- $truncate = int . -}}{{- end -}}
+
+{{- $path := path.Join "data" $src -}}
+{{- if not (fileExists $path) -}}
+  {{- warnf "showcase-table: %s not found; run 'go run ./scripts/baserow -table <id> -view <id>' to generate it" $path -}}
+{{- else -}}
+  {{- $snap := os.ReadFile $path | transform.Unmarshal -}}
+  {{- $rows := $snap.rows | default slice -}}
+  {{- if $onlyActive -}}
+    {{- $rows = where $rows "Active" true -}}
+  {{- end -}}
+  {{- if gt (len $types) 0 -}}
+    {{- $rows = where $rows "Type" "in" $types -}}
+  {{- end -}}
+  {{- if not $rows -}}
+    {{- warnf "showcase-table: no matching rows in %s (types: %s)" $src (delimit $types ", ") -}}
+  {{- else -}}
+    {{/* Initial row order: newest additions first (Created on date). */}}
+    {{- $sorted := slice -}}
+    {{- range $row := $rows -}}
+      {{- $created := strings.SliceString (printf "%s" (default "" (index $row "Created on"))) 0 10 -}}
+      {{- $sorted = $sorted | append (dict "created" $created "row" $row) -}}
+    {{- end -}}
+    {{- $sorted = sort $sorted "created" "desc" -}}
+    {{/* Per-type chip counts, in order of first appearance. */}}
+    {{- $typeList := slice -}}
+    {{- $typeCount := dict -}}
+    {{- range $entry := $sorted -}}
+      {{- $t := default "" $entry.row.Type -}}
+      {{- if and $t (not (in $typeList $t)) -}}{{- $typeList = $typeList | append $t -}}{{- end -}}
+      {{- if $t -}}
+        {{- $n := 0 -}}
+        {{- with index $typeCount $t -}}{{- $n = . -}}{{- end -}}
+        {{- $typeCount = merge $typeCount (dict $t (add $n 1)) -}}
+      {{- end -}}
+    {{- end -}}
+<div class="data-table data-table--usecases" id="{{ $id }}">
+  <div class="data-toolbar">
+    <div class="data-toolbar-row">
+      <input type="search" class="data-search" placeholder="Search name or description…"
+             aria-label="Search this table">
+      <span class="data-count" aria-live="polite">{{ if eq (len $rows) 1 }}1 entry{{ else }}{{ len $rows }} entries{{ end }}</span>
+    </div>
+    {{- if gt (len $typeList) 1 }}
+    <div class="data-chips" role="group" aria-label="Filter by project type">
+      <button type="button" class="data-chip is-active" data-type="">All<span class="data-chip-n">{{ len $rows }}</span></button>
+      {{- range $typeList }}
+      <button type="button" class="data-chip" data-type="{{ . }}">{{ . }}<span class="data-chip-n">{{ index $typeCount . }}</span></button>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+  <div class="data-head">
+    <span class="data-cell cell-toggle" aria-hidden="true"></span>
+    <span class="data-cell cell-title"><button type="button" class="data-sort" data-sort="title">Name</button></span>
+    <span class="data-cell cell-notes">Description</span>
+    <span class="data-cell cell-type"><button type="button" class="data-sort" data-sort="type">Type</button></span>
+    <span class="data-cell cell-added" aria-sort="descending"><button type="button" class="data-sort is-desc" data-sort="year" data-initial-dir="desc">Added</button></span>
+  </div>
+  <div class="data-list">
+    {{- range $entry := $sorted }}
+    {{- $row := $entry.row -}}
+    {{- $name := default "" $row.Name | plainify | replaceRE "\\s+" " " -}}
+    {{- $type := default "" $row.Type -}}
+    {{- $url := default "" $row.URL -}}
+    {{- $created := default "" (index $row "Created on") -}}
+    {{- $created = strings.SliceString (printf "%s" $created) 0 10 -}}
+    {{- $image := "" -}}
+    {{- with $row.Image -}}{{- $image = printf "%s" . -}}{{- end -}}
+    {{- $notesSummary := default "" $row.Notes | replaceRE "<br\\s*/?>" " " | plainify | replaceRE "\\s+" " " | truncate $truncate -}}
+    {{- $notesFull := default "" $row.Notes | replaceRE "<br\\s*/?>" "\n" | plainify -}}
+    {{- $haystack := delimit (slice $name $type ($notesFull | lower)) " " | lower -}}
+    <details class="data-item" name="{{ $id }}-rows">
+      <summary class="data-row">
+        <span class="data-cell cell-toggle"><i class="bi bi-chevron-right" aria-hidden="true"></i></span>
+        <span class="data-cell cell-title"><span class="title">{{ $name }}</span></span>
+        <span class="data-cell cell-notes"><span class="notes">{{ $notesSummary }}</span></span>
+        <span class="data-cell cell-type">{{ with $type }}<span class="type badge badge-{{ . | urlize }}" data-type="{{ . }}">{{ . }}</span>{{ end }}</span>
+        <span class="data-cell cell-added"><span class="added" data-year="{{ $created }}">{{ $created }}</span></span>
+      </summary>
+      <div class="data-detail">
+        {{- with $image }}
+        <img class="data-image" src="{{ . }}" alt="" loading="lazy">
+        {{- end }}
+        {{- with $notesFull }}
+        <div class="data-notes">{{ . }}</div>
+        {{- end }}
+        {{- with $created }}
+        <p class="data-line"><span class="data-k">Added</span> {{ . }}</p>
+        {{- end }}
+        {{- with $url }}
+        <div class="data-actions">
+          <a class="data-btn" href="{{ . }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Visit project</a>
+        </div>
+        {{- end }}
+        <span class="haystack" hidden>{{ $haystack }}</span>
+      </div>
+    </details>
+    {{- end }}
+  </div>
+  <div class="data-empty" hidden>
+    <p>No matching entries.</p>
+    <button type="button" class="data-reset">Reset filters</button>
+  </div>
+</div>
+  {{- end -}}
+{{- end -}}

@@ -17,7 +17,7 @@
 */}}
 
 {{- $src := .Get "src" | default "baserow/table.json" -}}
-{{- $label := .Get "label" | default "project database" -}}
+{{- $label := .Get "label" | default "Baserow" -}}
 {{- $href := .Get "href" | default "" -}}
 
 {{- $path := path.Join "data" $src -}}
@@ -27,7 +27,7 @@
   {{- $meta := (os.ReadFile $path | transform.Unmarshal).meta -}}
   {{- with $meta -}}
 <p class="text-muted small">
-  Snapshot of the {{ with $href }}<a href="{{ . }}" target="_blank">{{ $label }}</a>{{ else }}{{ $label }}{{ end }}, generated {{ with .generated }}{{ time.AsTime . | time.Format "Jan 2, 2006" }}{{ end }}.
+  Snapshot of the project database, powered by {{ with $href }}<a href="{{ . }}" target="_blank">{{ $label }}</a>{{ else }}{{ $label }}{{ end }}, generated {{ with .generated }}{{ time.AsTime . | time.Format "Jan 2, 2006" }}{{ end }}.
 </p>
   {{- end -}}
 {{- end -}}

@@ -1,0 +1,274 @@
+{{/*
+  zotero-table partial
+
+  Renders research library entries from the JSON snapshot that
+  scripts/zotero exported into data/ as a filterable, sortable table whose
+  rows expand into a detail pane with the abstract and action buttons:
+
+    <div class="data-table" id="…">
+      <div class="data-toolbar">search input, type chips, counter</div>
+      <div class="data-head">sortable column buttons</div>
+      <div class="data-list">
+        <details class="data-item"> <summary>row cells</summary>
+          <div class="data-detail">venue, authors, abstract, links</div>
+        </details>
+        …
+      </div>
+    </div>
+
+  The markup works without JavaScript (native <details> accordions,
+  browser find-in-page). assets/css/data-table.css styles it, and
+  assets/js/data-table.js — together with the List.js library loaded from
+  the CDN — adds client-side search, type filtering and column sorting.
+  Every row carries a hidden .haystack value (title, authors, year, type,
+  venue, abstract, tags and topics, lowercased) that the client-side
+  search matches against.
+
+  Expects a dict with:
+    - id           : unique DOM id for the table (required when several
+                     tables are placed on the same page)
+    - src          : path of the snapshot relative to data/ (default
+                     "zotero.json")
+    - collections  : comma-separated collection names or keys to include;
+                     empty or omitted renders all collections
+    - sort         : "year" (default, reverse chronological by publication
+                     date, alphabetical tiebreak) or "title" (alphabetical);
+                     sets the initial row order and the highlighted column
+
+  Usage in a template:
+
+    {{ partial "zotero-table.html" (dict "id" "papers" "collections" "DASRBNM5") }}
+
+  The snapshot is read and parsed once per build (os.ReadFile +
+  transform.Unmarshal), so the original Zotero field names and value types
+  survive the round-trip. A missing snapshot or an empty selection renders
+  nothing and logs a Hugo warning, so a stale export can never break the
+  build.
+*/}}
+{{- $id := .id | default "zotero-table" -}}
+{{- $src := .src | default "zotero.json" -}}
+{{- $filter := .collections -}}
+{{- $sortMode := .sort | default "year" -}}
+
+{{- $path := path.Join "data" $src -}}
+{{- if not (fileExists $path) -}}
+  {{- warnf "zotero-table: %s not found; run 'cd scripts/zotero && go run . -group <id>' to generate it" $path -}}
+{{- else -}}
+  {{- $snap := os.ReadFile $path | transform.Unmarshal -}}
+  {{- $items := $snap.items | default slice -}}
+
+  {{/* Resolve the requested collections (names or keys) to keys. */}}
+  {{- $wanted := slice -}}
+  {{- with $filter -}}
+    {{- range split (printf "%s" .) "," -}}
+      {{- $name := trim . " " -}}
+      {{- range $snap.collections -}}
+        {{- if or (eq .key $name) (eq .name $name) -}}{{- $wanted = $wanted | append .key -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{/* Keep the items of the wanted collections, or all items when no
+       collection filter was requested, and flatten the fields the table
+       needs. */}}
+  {{- $rows := slice -}}
+  {{- range $item := $items -}}
+    {{- $include := false -}}
+    {{- if not $filter -}}
+      {{- $include = true -}}
+    {{- else -}}
+      {{- with $item.data.collections -}}
+        {{- range . -}}
+          {{- if in $wanted . -}}{{- $include = true -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $include -}}
+      {{- $date := trim (default "" $item.data.date) " " -}}
+      {{- $year := "" -}}
+      {{- with findRE "\\d{4}" $date 1 -}}{{- $year = index . 0 -}}{{- end -}}
+      {{/* Zotero dates come in mixed shapes (YYYY-MM-DD, YYYY-MM, MM/YYYY,
+           YYYY); normalize them into a zero-padded sortable key. */}}
+      {{- $month := "00" -}}
+      {{- $day := "00" -}}
+      {{- if findRE "^\\d{1,2}/\\d{4}" $date 1 -}}
+        {{- $mm := replaceRE "/\\d{4}$" "" $date -}}
+        {{- $month = printf "%s%s" (cond (eq (len $mm) 1) "0" "") $mm -}}
+      {{- else if findRE "^\\d{4}-\\d{1,2}-\\d{1,2}" $date 1 -}}
+        {{- $rest := replaceRE "^\\d{4}-" "" $date -}}
+        {{- $mm := replaceRE "-\\d{1,2}$" "" $rest -}}
+        {{- $month = printf "%s%s" (cond (eq (len $mm) 1) "0" "") $mm -}}
+        {{- $day = printf "%s%s" (cond (eq (len (replaceRE "^\\d{1,2}-" "" $rest)) 1) "0" "") (replaceRE "^\\d{1,2}-" "" $rest) -}}
+      {{- else if findRE "^\\d{4}-\\d{1,2}" $date 1 -}}
+        {{- $mm := replaceRE "^\\d{4}-" "" $date -}}
+        {{- $month = printf "%s%s" (cond (eq (len $mm) 1) "0" "") $mm -}}
+      {{- end -}}
+      {{- $dateKey := "" -}}
+      {{- if $year -}}{{- $dateKey = printf "%s-%s-%s" $year $month $day -}}{{- end -}}
+      {{- $rows = $rows | append (dict
+            "item"    $item
+            "title"   ($item.data.title | default "" | plainify | replaceRE "\\s+" " ")
+            "authors" (default "" $item.meta.creatorSummary)
+            "year"    $year
+            "dateKey" $dateKey) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if not $rows -}}
+    {{- warnf "zotero-table: no matching items in %s (collections: %s)" $src ($filter | default "all") -}}
+  {{- else -}}
+    {{/* Initial row order: reverse chronological by publication date
+         (title as tiebreak; two stable sorts). */}}
+    {{- if eq $sortMode "title" -}}
+      {{- $rows = sort $rows "title" "asc" -}}
+    {{- else -}}
+      {{- $rows = sort $rows "title" "asc" -}}
+      {{- $rows = sort $rows "dateKey" "desc" -}}
+    {{- end -}}
+
+    {{/* Pretty labels for the Zotero item types + per-type chip counts. */}}
+    {{- $typeLabels := dict
+          "preprint" "Preprint"
+          "conferencePaper" "Conference paper"
+          "journalArticle" "Journal article"
+          "bookSection" "Book section"
+          "thesis" "Thesis"
+          "report" "Report"
+          "book" "Book"
+          "chapter" "Chapter" -}}
+    {{- $types := slice -}}
+    {{- $typeCount := dict -}}
+    {{- range $row := $rows -}}
+      {{- $t := default "" $row.item.data.itemType -}}
+      {{- if and $t (not (in $types $t)) -}}{{- $types = $types | append $t -}}{{- end -}}
+      {{- if $t -}}
+        {{- $n := 0 -}}
+        {{- with index $typeCount $t -}}{{- $n = . -}}{{- end -}}
+        {{- $typeCount = merge $typeCount (dict $t (add $n 1)) -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{/* Zotero collections that are library sections rather than topics. */}}
+    {{- $specialCols := slice "DASRBNM5" "DUZF2TKD" "HN3XVPLV" -}}
+<div class="data-table data-table--library" id="{{ $id }}">
+  <div class="data-toolbar">
+    <div class="data-toolbar-row">
+      <input type="search" class="data-search" placeholder="Search title, author, abstract…"
+             aria-label="Search this table">
+      <span class="data-count" aria-live="polite">{{ if eq (len $rows) 1 }}1 entry{{ else }}{{ len $rows }} entries{{ end }}</span>
+    </div>
+    {{- if gt (len $types) 1 }}
+    <div class="data-chips" role="group" aria-label="Filter by publication type">
+      <button type="button" class="data-chip is-active" data-type="">All<span class="data-chip-n">{{ len $rows }}</span></button>
+      {{- range $types }}
+      <button type="button" class="data-chip" data-type="{{ . }}">{{ index $typeLabels . | default (humanize .) }}<span class="data-chip-n">{{ index $typeCount . }}</span></button>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+  <div class="data-head">
+    <span class="data-cell cell-toggle" aria-hidden="true"></span>
+    <span class="data-cell cell-title"><button type="button" class="data-sort" data-sort="title">Title</button></span>
+    <span class="data-cell cell-authors"><button type="button" class="data-sort" data-sort="authors">Authors</button></span>
+    <span class="data-cell cell-year" {{ if eq $sortMode "year" }}aria-sort="descending"{{ end }}><button type="button" class="data-sort{{ if eq $sortMode "year" }} is-desc{{ end }}" data-sort="year" data-initial-dir="desc">Year</button></span>
+    <span class="data-cell cell-type"><button type="button" class="data-sort" data-sort="type">Type</button></span>
+  </div>
+  <div class="data-list">
+    {{- range $row := $rows }}
+    {{- $item := $row.item -}}
+    {{- $data := $item.data -}}
+    {{- $t := default "" $data.itemType -}}
+    {{- $url := "" -}}
+    {{- with $data.url -}}{{- $url = . -}}{{- end -}}
+    {{- if not $url -}}{{- with $item.links.alternate.href -}}{{- $url = . -}}{{- end -}}{{- end -}}
+    {{- $doi := default "" $data.DOI -}}
+    {{- $venue := "" -}}
+    {{- with $data.publicationTitle -}}{{- $venue = . -}}{{- else -}}
+      {{- with $data.proceedingsTitle -}}{{- $venue = . -}}{{- else -}}
+        {{- with $data.bookTitle -}}{{- $venue = . -}}{{- else -}}
+          {{- with $data.university -}}{{- $venue = . -}}{{- else -}}
+            {{- with $data.repository -}}{{- $venue = . -}}{{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $venue = $venue | plainify | replaceRE "\\s+" " " -}}
+    {{- $abstract := "" -}}
+    {{- with $data.abstractNote -}}{{- $abstract = . | plainify | replaceRE "\\s+" " " -}}{{- end -}}
+    {{- $names := slice -}}
+    {{- range $c := $data.creators | default slice -}}
+      {{- $n := trim (printf "%s %s" ($c.firstName | default "") ($c.lastName | default "")) " " -}}
+      {{- if not $n -}}{{- with $c.name -}}{{- $n = . -}}{{- end -}}{{- end -}}
+      {{- if $n -}}{{- $names = $names | append $n -}}{{- end -}}
+    {{- end -}}
+    {{- $authorsFull := delimit $names ", " -}}
+    {{- if gt (len $names) 12 -}}
+      {{- $authorsFull = printf "%s … and %d more" (delimit (first 12 $names) ", ") (sub (len $names) 12) -}}
+    {{- end -}}
+    {{- $tags := slice -}}
+    {{- range $tag := $data.tags | default slice -}}
+      {{- with $tag.tag -}}{{- $tags = $tags | append . -}}{{- end -}}
+    {{- end -}}
+    {{- $topics := slice -}}
+    {{- range $ck := $data.collections | default slice -}}
+      {{- if not (in $specialCols $ck) -}}
+        {{- range $snap.collections -}}
+          {{- if eq .key $ck -}}{{- $topics = $topics | append .name -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $typeLabel := index $typeLabels $t -}}
+    {{- if not $typeLabel -}}{{- $typeLabel = humanize $t -}}{{- end -}}
+    {{- $haystack := delimit (slice $row.title $row.authors $row.year $typeLabel $venue $abstract) " " | lower -}}
+    {{- with $tags -}}{{- $haystack = printf "%s %s" $haystack (delimit . " " | lower) -}}{{- end -}}
+    {{- with $topics -}}{{- $haystack = printf "%s %s" $haystack (delimit . " " | lower) -}}{{- end -}}
+    <details class="data-item" name="{{ $id }}-rows">
+      <summary class="data-row">
+        <span class="data-cell cell-toggle"><i class="bi bi-chevron-right" aria-hidden="true"></i></span>
+        <span class="data-cell cell-title"><span class="title">{{ $row.title }}</span></span>
+        <span class="data-cell cell-authors"><span class="authors">{{ $row.authors }}</span></span>
+        <span class="data-cell cell-year"><span class="year" data-year="{{ $row.dateKey }}">{{ default "" $row.year }}</span></span>
+        <span class="data-cell cell-type"><span class="type" data-type="{{ $t }}">{{ $typeLabel }}</span></span>
+      </summary>
+      <div class="data-detail">
+        {{- with $venue }}
+        <p class="data-line"><span class="data-k">Published in</span> {{ . }}</p>
+        {{- end }}
+        {{- with $authorsFull }}
+        <p class="data-line"><span class="data-k">Authors</span> {{ . }}</p>
+        {{- end }}
+        {{- with $abstract }}
+        <p class="data-line data-abstract">{{ . }}</p>
+        {{- end }}
+        {{- with $topics }}
+        <div class="data-tags">{{ range . }}<span class="data-tag">{{ . }}</span>{{ end }}</div>
+        {{- end }}
+        {{- with $tags }}
+        <div class="data-tags">{{ range . }}<span class="data-tag data-tag--kw">{{ . }}</span>{{ end }}</div>
+        {{- end }}
+        <div class="data-actions">
+          {{- with $url }}
+          <a class="data-btn" href="{{ . }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Open</a>
+          {{- end }}
+          {{- with $doi }}
+          <a class="data-btn" href="https://doi.org/{{ . }}" target="_blank" rel="noopener"><i class="bi bi-link-45deg" aria-hidden="true"></i>DOI</a>
+          {{- end }}
+          {{- with $item.library.id }}
+          <a class="data-btn" href="https://api.zotero.org/groups/{{ . }}/items/{{ $item.key }}?format=bibtex" target="_blank" rel="noopener"><i class="bi bi-quote" aria-hidden="true"></i>BibTeX</a>
+          {{- end }}
+          {{- with $item.links.alternate.href }}
+          <a class="data-btn" href="{{ . }}" target="_blank" rel="noopener"><i class="bi bi-book" aria-hidden="true"></i>Zotero</a>
+          {{- end }}
+        </div>
+        <span class="haystack" hidden>{{ $haystack }}</span>
+      </div>
+    </details>
+    {{- end }}
+  </div>
+  <div class="data-empty" hidden>
+    <p>No matching entries.</p>
+    <button type="button" class="data-reset">Reset filters</button>
+  </div>
+</div>
+  {{- end -}}
+{{- end -}}

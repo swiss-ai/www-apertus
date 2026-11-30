@@ -3,9 +3,9 @@
 `scripts/baserow` is a small Go utility (stdlib only) that pulls the rows of a
 [Baserow](https://baserow.io) table **view** through the REST API and writes
 them as a JSON snapshot into the site's `data/` folder. Hugo consumes those
-snapshots at build time with the `showcase-cards` and `showcase-updated`
-shortcodes (`layouts/shortcodes/`), which turn the rows into HTML cards —
-no client-side JavaScript and no Markdown escaping round-trip.
+snapshots at build time with the `showcase-table` and `showcase-updated`
+shortcodes (`layouts/shortcodes/`), which render the rows as a filterable,
+sortable table with expandable rows — no Markdown escaping round-trip.
 
 It is a self-contained Go module, so it does not interfere with Hugo's module
 graph (`go.mod` / `hugo.toml` at the repository root).
@@ -87,29 +87,36 @@ Snapshots are not part of Hugo's `.Site.Data` tree; templates load them with
 names and types. Two shortcodes do this for you in any content page:
 
 ```markdown
-{{</* showcase-cards types="Fine-tune,Hosting" */>}}
-{{</* showcase-updated href="https://baserow.io/database/…" */>}}
+{{< showcase-table id="usecases" types="Fine-tune,Hosting" >}}
+{{< showcase-updated href="https://baserow.io/database/…" >}}
 ```
 
 | Shortcode          | Purpose                                                            |
 | ------------------ | ------------------------------------------------------------------ |
-| `showcase-cards`   | Rows as `<a class="card">` boxes with a type badge                 |
+| `showcase-table`   | Rows as a filterable, sortable table with expandable rows          |
 | `showcase-updated` | "Snapshot of the project database, generated …" provenance line    |
 
-`showcase-cards` parameters:
+`showcase-table` parameters:
 
 | Parameter  | Purpose                                                            |
 | ---------- | ------------------------------------------------------------------ |
-| `src`      | Snapshot path relative to `data/` (default `baserow.json`) |
+| `id`       | Unique DOM id of the table (required for several per page)         |
+| `src`      | Snapshot path relative to `data/` (default `baserow.json`)         |
 | `types`    | Comma-separated `Type` values to include; omit for all types       |
-| `badges`   | `"false"` hides the type badge on each card                        |
 | `active`   | `"false"` also renders rows with `Active = false`                  |
-| `truncate` | Maximum description length in characters (default 240)             |
+| `truncate` | Maximum description length in the summary cell (default 160)       |
+
+Pages using `showcase-table` must set `data_tables: true` in their front
+matter, so the table stylesheet and the [List.js](https://listjs.com) script
+(vendored through the jsDelivr CDN) are loaded on that page. Rows are
+ordered newest first by their `Created on` date. The table
+markup is plain HTML — without JavaScript it still renders as a static
+table with native `<details>` accordions.
 
 Templates can call the underlying partial directly:
 
 ```go-html-template
-{{ partial "showcase-cards.html" (dict "types" "Fine-tune") }}
+{{ partial "showcase-table.html" (dict "id" "usecases" "types" "Fine-tune") }}
 ```
 
 The shortcodes render nothing and log a Hugo warning when the snapshot is

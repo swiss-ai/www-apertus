@@ -4,9 +4,9 @@
 top-level items of a [Zotero](https://www.zotero.org) **group library**
 through the [Web API v3](https://www.zotero.org/support/dev/web_api/v3/basics)
 and writes them as a JSON snapshot into the site's `data/` folder. Hugo
-consumes that snapshot at build time with the `zotero-cards` and
-`zotero-updated` shortcodes (`layouts/shortcodes/`), which turn the items
-into HTML cards — no client-side JavaScript and no Markdown escaping
+consumes that snapshot at build time with the `zotero-table` and
+`zotero-updated` shortcodes (`layouts/shortcodes/`), which render the items
+as a filterable, sortable table with expandable rows — no Markdown escaping
 round-trip.
 
 It is a self-contained Go module, so it does not interfere with Hugo's
@@ -110,28 +110,34 @@ Snapshots are not part of Hugo's `.Site.Data` tree; templates load them with
 names and types. Two shortcodes do this for you in any content page:
 
 ```markdown
-{{</* zotero-cards */>}}
-{{</* zotero-cards collections="Apertus - Our papers" */>}}
-{{</* zotero-updated href="https://www.zotero.org/groups/6385576/apertus" */>}}
+{{< zotero-table id="papers" collections="Apertus - Our papers" >}}
+{{< zotero-updated href="https://www.zotero.org/groups/6385576/apertus" >}}
 ```
 
 | Shortcode         | Purpose                                                   |
-| ----------------- | -------------------------------------------------------- |
-| `zotero-cards`    | Items as `<a class="card">` boxes with a type badge       |
-| `zotero-updated`  | "Snapshot of the Zotero group library, generated …" provenance line |\n
-`zotero-cards` parameters:
+| ----------------- | --------------------------------------------------------- |
+| `zotero-table`    | Items as a filterable, sortable table with expandable rows |
+| `zotero-updated`  | "Snapshot of the Zotero group library, generated …" provenance line |
+
+`zotero-table` parameters:
 
 | Parameter      | Purpose                                                       |
 | -------------- | ------------------------------------------------------------- |
+| `id`           | Unique DOM id of the table (required for several per page)     |
 | `src`          | Snapshot path relative to `data/` (default `zotero.json`)      |
 | `collections`  | Comma-separated collection names or keys to include; omit for all |
-| `sort`         | `title` (default, alphabetical) or `date` (newest first)       |
-| `truncate`     | Maximum abstract length in characters (default 240)            |
+| `sort`         | `year` (default, reverse chronological by publication date) or `title` (alphabetical) |
+
+Pages using `zotero-table` must set `data_tables: true` in their front
+matter, so the table stylesheet and the [List.js](https://listjs.com) script
+(vendored through the jsDelivr CDN) are loaded on that page. The table
+markup is plain HTML — without JavaScript it still renders as a static
+table with native `<details>` accordions.
 
 Templates can call the underlying partial directly:
 
 ```go-html-template
-{{ partial "zotero-cards.html" (dict "collections" "Apertus - Our papers") }}
+{{ partial "zotero-table.html" (dict "id" "papers" "collections" "Apertus - Our papers") }}
 ```
 
 The shortcodes render nothing and log a Hugo warning when the snapshot is
