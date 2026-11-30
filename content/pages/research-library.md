@@ -13,6 +13,16 @@ title: "Research Library"
   and the <a href="/news">News area</a> for general announcements.
 </p>
 
-{{< zotero-cards >}}
+### Apertus papers
+
+Publications of the Apertus team. See also <a href="#citations">Citations</a>.
+
+{{< zotero-cards collections="DASRBNM5" sort="date" >}}
+
+### Citations
+
+Hand-picked papers that cite the Apertus technical reports.
+
+{{< zotero-cards collections="DUZF2TKD" sort="date" >}}
 
 {{< zotero-updated href="https://www.zotero.org/groups/6385576/apertus" >}}

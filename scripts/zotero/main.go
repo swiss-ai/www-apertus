@@ -14,6 +14,7 @@
 //
 //	go run . -group 6385576
 //	go run . -group 6385576 -collection "Apertus - Our papers"
+//	go run . -group 6385576 -collection "DASRBNM5,YYL96Y7A"
 //	go run . -group 6385576 -out data/zotero.json
 //
 // Items are fetched from
@@ -21,19 +22,23 @@
 //	GET {ZOTERO_URL}/groups/{group}/items/top?limit=…&start=…
 //
 // so child attachments and trashed items are excluded, and the whole group
-// library (or one collection) is paginated through with limit/start (the
-// Zotero Web API allows at most 100 items per request; see
+// library (or each requested collection) is paginated through with
+// limit/start (the Zotero Web API allows at most 100 items per request; see
 // https://www.zotero.org/support/dev/web_api/v3/basics). The collection
 // legend is fetched from
 //
 //	GET {ZOTERO_URL}/groups/{group}/collections
 //
-// so -collection accepts either a collection key (e.g. DASRBNM5) or a
-// human-readable collection name (e.g. "Apertus - Our papers").
+// so -collection accepts one or more comma-separated collection keys
+// (e.g. DASRBNM5,YYL96Y7A) or human-readable collection names (e.g.
+// "Apertus - Our papers"). With several collections the items are fetched
+// one collection at a time and merged, keeping the first copy of each item
+// that belongs to more than one of them.
 //
 // The snapshot file has the shape
 //
 //	{"meta": {"group": …, "collection": …, "count": …, "source": …, "generated": …},
+//	           ("collection" lists the selected collection names, comma-separated)
 //	 "collections": [ {"key": …, "name": …, "numItems": …}, … ],
 //	 "items": [ …the items, exactly as the API returned them… ]}
 //
@@ -68,13 +73,12 @@ const (
 // kept as raw JSON, so they are written back byte-for-byte as Zotero sent
 // them.
 type snapshot struct {
-	groupID        int
-	collectionKey  string // "" for the whole library
-	collectionName string
-	count          int
-	sourceURL      string
-	collections    []collectionEntry
-	items          []json.RawMessage
+	groupID     int
+	selected    []collectionEntry // the resolved -collection values; empty for the whole library
+	count       int
+	sourceURL   string
+	collections []collectionEntry
+	items       []json.RawMessage
 }
 
 // collectionEntry is one entry of the legend that maps collection keys to
@@ -165,7 +169,7 @@ func parseFlags(args []string, getenv func(string) string, stderr io.Writer) (co
 
 	var (
 		groupFlag      = fs.Int("group", 0, "Zotero group ID (required)")
-		collectionFlag = fs.String("collection", "", "collection key or name (optional)")
+		collectionFlag = fs.String("collection", "", "comma-separated collection keys or names (optional)")
 		outFlag        = fs.String("out", "", "output JSON path (default data/zotero.json)")
 		limitFlag      = fs.Int("limit", defaultPageSize, "items per request (Zotero allows at most 100)")
 		urlFlag        = fs.String("url", "", "API base URL (overrides $ZOTERO_URL)")
@@ -210,34 +214,127 @@ func parseFlags(args []string, getenv func(string) string, stderr io.Writer) (co
 }
 
 // fetchAll collects the collection legend and the (optionally filtered)
-// top-level items of a group library.
+// top-level items of a group library. With one or more -collection values,
+// the items of each collection are fetched separately and merged, dropping
+// items that appear in more than one of them.
 func fetchAll(cfg config, client *http.Client) (*snapshot, error) {
 	legend, err := fetchCollections(cfg, client)
 	if err != nil {
 		return nil, err
 	}
 
-	itemsEndpoint := fmt.Sprintf("%s/groups/%d/items/top", cfg.baseURL, cfg.groupID)
 	snap := &snapshot{groupID: cfg.groupID, collections: legend}
 
-	if cfg.collection != "" {
-		entry, err := resolveCollection(cfg.collection, legend)
+	if selectors := splitCollectionSelectors(cfg.collection); len(selectors) > 0 {
+		selected, err := resolveCollections(selectors, legend)
 		if err != nil {
 			return nil, err
 		}
-		snap.collectionKey = entry.key
-		snap.collectionName = entry.name
-		itemsEndpoint = fmt.Sprintf("%s/groups/%d/collections/%s/items/top", cfg.baseURL, cfg.groupID, entry.key)
+		snap.selected = selected
+		items, source, err := fetchCollectionItems(cfg, client, selected)
+		if err != nil {
+			return nil, err
+		}
+		snap.items = items
+		snap.sourceURL = source
+	} else {
+		items, source, err := fetchItems(cfg, client, fmt.Sprintf("%s/groups/%d/items/top", cfg.baseURL, cfg.groupID))
+		if err != nil {
+			return nil, err
+		}
+		snap.items = items
+		snap.sourceURL = source
 	}
-
-	items, source, err := fetchItems(cfg, client, itemsEndpoint)
-	if err != nil {
-		return nil, err
-	}
-	snap.items = items
-	snap.count = len(items)
-	snap.sourceURL = source
+	snap.count = len(snap.items)
 	return snap, nil
+}
+
+// splitCollectionSelectors splits a comma-separated -collection value into
+// individual selectors. Collection keys never contain commas, so collection
+// names that do must be addressed by their key.
+func splitCollectionSelectors(value string) []string {
+	var selectors []string
+	for _, part := range strings.Split(value, ",") {
+		if part = strings.TrimSpace(part); part != "" {
+			selectors = append(selectors, part)
+		}
+	}
+	return selectors
+}
+
+// resolveCollections resolves every selector by key or (case-insensitively)
+// by name and returns the matching legend entries in the order requested,
+// without duplicates. If any selector matches nothing, one error names all
+// of the unknown values.
+func resolveCollections(values []string, legend []collectionEntry) ([]collectionEntry, error) {
+	var (
+		selected []collectionEntry
+		seen     = map[string]bool{}
+		unknown  []string
+	)
+	for _, value := range values {
+		entry, err := resolveCollection(value, legend)
+		if err != nil {
+			unknown = append(unknown, value)
+			continue
+		}
+		if !seen[entry.key] {
+			seen[entry.key] = true
+			selected = append(selected, entry)
+		}
+	}
+	if len(unknown) > 0 {
+		quoted := make([]string, len(unknown))
+		for i, value := range unknown {
+			quoted[i] = strconv.Quote(value)
+		}
+		return nil, fmt.Errorf("collection(s) %s not found; pass collection keys (e.g. DASRBNM5) or exact names from the Zotero group", strings.Join(quoted, ", "))
+	}
+	return selected, nil
+}
+
+// fetchCollectionItems fetches the top-level items of each collection and
+// merges them in the requested order, keeping the first copy of items that
+// belong to more than one of the collections. The returned source URL is the
+// first request of the run, for inclusion in the snapshot metadata.
+func fetchCollectionItems(cfg config, client *http.Client, entries []collectionEntry) ([]json.RawMessage, string, error) {
+	var (
+		items  []json.RawMessage
+		source string
+		seen   = map[string]bool{}
+	)
+	for i, entry := range entries {
+		endpoint := fmt.Sprintf("%s/groups/%d/collections/%s/items/top", cfg.baseURL, cfg.groupID, entry.key)
+		pageItems, firstURL, err := fetchItems(cfg, client, endpoint)
+		if err != nil {
+			return nil, "", fmt.Errorf("collection %s (%s): %w", entry.key, entry.name, err)
+		}
+		if i == 0 {
+			source = firstURL
+		}
+		for _, item := range pageItems {
+			key := itemKey(item)
+			if seen[key] {
+				continue
+			}
+			seen[key] = true
+			items = append(items, item)
+		}
+	}
+	return items, source, nil
+}
+
+// itemKey extracts an item's unique key from its raw JSON. Zotero items
+// always carry a top-level key; if one were ever missing, the raw bytes
+// themselves stand in for it, so identical payloads still deduplicate.
+func itemKey(item json.RawMessage) string {
+	var probe struct {
+		Key string `json:"key"`
+	}
+	if err := json.Unmarshal(item, &probe); err != nil || probe.Key == "" {
+		return string(item)
+	}
+	return probe.Key
 }
 
 // collectionRaw is the shape of one collection as the Zotero API returns it
@@ -393,10 +490,14 @@ func renderJSON(snap *snapshot, generated time.Time) ([]byte, error) {
 	for _, c := range snap.collections {
 		collections = append(collections, exportEntry{Key: c.key, Name: c.name, NumItems: c.numItems})
 	}
+	names := make([]string, len(snap.selected))
+	for i, entry := range snap.selected {
+		names[i] = entry.name
+	}
 	data, err := json.MarshalIndent(exportFile{
 		Meta: exportMeta{
 			Group:      snap.groupID,
-			Collection: snap.collectionName,
+			Collection: strings.Join(names, ", "),
 			Count:      snap.count,
 			Source:     snap.sourceURL,
 			Generated:  generated.UTC().Round(time.Second),
@@ -424,7 +525,8 @@ Usage:
 
 Flags:
   -group int      Zotero group ID (required), e.g. 6385576 for the Apertus group
-  -collection str Collection key or name; limits the export to one collection
+  -collection str Collection keys or names, comma-separated; limits the export
+                  to those collections (their items are merged, duplicates dropped)
   -out string     Output JSON path (default data/zotero.json)
   -limit int      Items per request, at most 100 (default 100)
   -url string     API base URL (overrides $ZOTERO_URL)

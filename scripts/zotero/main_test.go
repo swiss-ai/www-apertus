@@ -184,6 +184,115 @@ func TestResolveCollection(t *testing.T) {
 	}
 }
 
+func TestSplitCollectionSelectors(t *testing.T) {
+	if got := splitCollectionSelectors(""); got != nil {
+		t.Errorf("splitCollectionSelectors(\"\") = %v, want nil", got)
+	}
+	got := splitCollectionSelectors(" DASRBNM5 , apertus - our papers ,, ")
+	want := []string{"DASRBNM5", "apertus - our papers"}
+	if len(got) != len(want) {
+		t.Fatalf("splitCollectionSelectors = %q, want %q", got, want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("splitCollectionSelectors = %q, want %q", got, want)
+		}
+	}
+}
+
+func TestResolveCollections(t *testing.T) {
+	legend := []collectionEntry{
+		{key: "DASRBNM5", name: "Apertus - Our papers", numItems: 33},
+		{key: "YYL96Y7A", name: "Performance", numItems: 11},
+	}
+
+	// Mixed keys and names, resolved in the requested order, without
+	// duplicates (the same collection named by key and by name).
+	got, err := resolveCollections([]string{"Performance", "DASRBNM5", "apertus - our papers", "DASRBNM5"}, legend)
+	if err != nil {
+		t.Fatalf("resolveCollections: %v", err)
+	}
+	wantKeys := []string{"YYL96Y7A", "DASRBNM5"}
+	if len(got) != len(wantKeys) {
+		t.Fatalf("resolveCollections resolved %d entries, want %d", len(got), len(wantKeys))
+	}
+	for i, entry := range got {
+		if entry.key != wantKeys[i] {
+			t.Errorf("resolveCollections[%d] = %s, want %s", i, entry.key, wantKeys[i])
+		}
+	}
+
+	// Unknown values fail the whole run, with all of them named.
+	if _, err := resolveCollections([]string{"Nope", "DASRBNM5", "Nada"}, legend); err == nil ||
+		!strings.Contains(err.Error(), "Nope") || !strings.Contains(err.Error(), "Nada") {
+		t.Errorf("resolveCollections with unknown values = %v, want an error naming both", err)
+	}
+}
+
+func TestFetchAllMultipleCollections(t *testing.T) {
+	legend := map[int]string{
+		0: `[
+			{"key": "DASRBNM5", "meta": {"numItems": 33}, "data": {"name": "Apertus - Our papers", "deleted": false}},
+			{"key": "YYL96Y7A", "meta": {"numItems": 2}, "data": {"name": "Performance", "deleted": false}}
+		]`,
+	}
+	transport := &fakeTransport{collectionsJSON: legend, itemsJSON: fixtureItems}
+	cfg := testConfig(t.TempDir())
+	cfg.collection = "DASRBNM5,Performance" // one by key, one by name
+
+	snap, err := fetchAll(cfg, &http.Client{Transport: transport})
+	if err != nil {
+		t.Fatalf("fetchAll: %v", err)
+	}
+
+	// Both collections are fetched in order, each with its own pagination.
+	type request struct{ path, start string }
+	var got []request
+	for _, req := range transport.requests {
+		got = append(got, request{req.URL.Path, req.URL.Query().Get("start")})
+	}
+	want := []request{
+		{"/groups/6385576/collections", "0"},
+		{"/groups/6385576/collections/DASRBNM5/items/top", "0"},
+		{"/groups/6385576/collections/DASRBNM5/items/top", "2"},
+		{"/groups/6385576/collections/YYL96Y7A/items/top", "0"},
+		{"/groups/6385576/collections/YYL96Y7A/items/top", "2"},
+	}
+	if len(got) != len(want) {
+		t.Fatalf("made %d requests, want %d: %v", len(got), len(want), got)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Errorf("request %d = %v, want %v", i+1, got[i], want[i])
+		}
+	}
+
+	// Both collections serve the same fixture items, so the merged list
+	// must contain each item once, not twice.
+	if len(snap.items) != 3 {
+		t.Fatalf("merged %d items, want 3 (duplicates across collections are dropped)", len(snap.items))
+	}
+
+	// The metadata names both collections.
+	data, err := renderJSON(snap, time.Date(2026, 11, 24, 14, 32, 47, 0, time.UTC))
+	if err != nil {
+		t.Fatalf("renderJSON: %v", err)
+	}
+	var export exportFile
+	if err := json.Unmarshal(data, &export); err != nil {
+		t.Fatalf("export is not valid JSON: %v\n%s", err, data)
+	}
+	if export.Meta.Collection != "Apertus - Our papers, Performance" {
+		t.Errorf("meta.collection = %q, want both collection names", export.Meta.Collection)
+	}
+
+	// One unknown value fails the whole export, naming the offender.
+	cfg.collection = "DASRBNM5,Missing"
+	if _, err := fetchAll(cfg, &http.Client{Transport: transport}); err == nil || !strings.Contains(err.Error(), "Missing") {
+		t.Errorf("fetchAll with an unknown collection = %v, want an error naming it", err)
+	}
+}
+
 func TestGetJSONErrorHints(t *testing.T) {
 	testcases := []struct {
 		status int

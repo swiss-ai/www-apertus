@@ -57,6 +57,9 @@ go run . -group 6385576
 go run . -group 6385576 -collection DASRBNM5
 go run . -group 6385576 -collection "Apertus - Our papers"
 
+# Several collections at once, comma-separated (keys or names, mixed freely)
+go run . -group 6385576 -collection "DASRBNM5,Performance"
+
 # Custom output path
 go run . -group 6385576 -out ../../data/zotero.json
 ```
@@ -66,7 +69,7 @@ Flags:
 | Flag          | Purpose                                                     |
 | ------------ | ----------------------------------------------------------- |
 | `-group`      | Zotero group ID (required), e.g. `6385576`                  |
-| `-collection` | Collection key or exact name; limits the export            |
+| `-collection` | Collection key(s) or name(s), comma-separated; limits the export |
 | `-out`        | Output path (default `data/zotero.json`)                    |
 | `-limit`      | Items per request, at most 100 (default 100)               |
 | `-url`        | Base URL, overrides `$ZOTERO_URL`                            |
@@ -93,8 +96,12 @@ output file with a JSON document:
 
 The items are passed through **byte-for-byte as the API returned them**
 (titles, creators and abstracts as strings, tags as arrays, dates as
-strings). Commit the generated file, so the site builds without API
-credentials.
+strings). With several `-collection` values the items of each collection
+are fetched separately and merged, keeping the first copy of items that
+belong to more than one of them; `meta.collection` then lists the selected
+collection names, comma-separated. Collection names that contain a comma
+cannot be split reliably, so address those by their key. Commit the
+generated file, so the site builds without API credentials.
 
 ## Rendering in Hugo
 
@@ -137,8 +144,10 @@ cd scripts/zotero && go test .
 ```
 
 The tests cover pagination (limit/start), the collection legend, deleted
-collections, name/key resolution, authentication headers and JSON
-passthrough using a fake HTTP transport (no network access needed).
+collections, name/key resolution for one or several comma-separated
+collections, cross-collection duplicate merging, authentication headers
+and JSON passthrough using a fake HTTP transport (no network access
+needed).
 
 ## Optional: refreshing in CI
 
