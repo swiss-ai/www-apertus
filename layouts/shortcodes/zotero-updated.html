@@ -2,8 +2,8 @@
   zotero-updated shortcode
 
   Prints where the research library snapshot comes from and when it was
-  taken, based on the metadata of a JSON snapshot exported by
-  scripts/zotero. Example:
+  taken, based on the metadata of a JSON snapshot exported with
+  'go run ./scripts zotero'. Example:
 
     {{< zotero-updated
         src="zotero.json"
@@ -23,7 +23,7 @@
 
 {{- $path := path.Join "data" $src -}}
 {{- if not (fileExists $path) -}}
-  {{- warnf "zotero-updated: %s not found; run 'cd scripts/zotero && go run . -group 6385576' to generate it" $path -}}
+  {{- warnf "zotero-updated: %s not found; run 'go run ./scripts zotero -group 6385576' to generate it" $path -}}
 {{- else -}}
   {{- $meta := (os.ReadFile $path | transform.Unmarshal).meta -}}
   {{- with $meta -}}

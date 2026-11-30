@@ -2,7 +2,7 @@
   zotero-table partial
 
   Renders research library entries from the JSON snapshot that
-  scripts/zotero exported into data/ as a filterable, sortable table whose
+  'go run ./scripts zotero' exported into data/ as a filterable, sortable table whose
   rows expand into a detail pane with the abstract and action buttons:
 
     <div class="data-table" id="…">
@@ -52,7 +52,7 @@
 
 {{- $path := path.Join "data" $src -}}
 {{- if not (fileExists $path) -}}
-  {{- warnf "zotero-table: %s not found; run 'cd scripts/zotero && go run . -group <id>' to generate it" $path -}}
+  {{- warnf "zotero-table: %s not found; run 'go run ./scripts zotero -group <id>' to generate it" $path -}}
 {{- else -}}
   {{- $snap := os.ReadFile $path | transform.Unmarshal -}}
   {{- $items := $snap.items | default slice -}}

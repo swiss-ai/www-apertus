@@ -2,7 +2,8 @@
   showcase-updated shortcode
 
   Prints where the showcase snapshot comes from and when it was taken, based
-  on the metadata of a JSON snapshot exported by scripts/baserow. Example:
+  on the metadata of a JSON snapshot exported with
+  'go run ./scripts baserow'. Example:
 
     {{< showcase-updated
         src="baserow.json"
@@ -22,7 +23,7 @@
 
 {{- $path := path.Join "data" $src -}}
 {{- if not (fileExists $path) -}}
-  {{- warnf "showcase-updated: %s not found; run 'go run ./scripts/baserow -table <id> -view <id>' to generate it" $path -}}
+  {{- warnf "showcase-updated: %s not found; run 'go run ./scripts baserow -table <id> -view <id>' to generate it" $path -}}
 {{- else -}}
   {{- $meta := (os.ReadFile $path | transform.Unmarshal).meta -}}
   {{- with $meta -}}

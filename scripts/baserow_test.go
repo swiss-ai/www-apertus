@@ -15,10 +15,10 @@ import (
 	"time"
 )
 
-// fakeTransport intercepts the client's requests and answers with canned
+// baserowFake intercepts the client's requests and answers with canned
 // responses, so the tests never touch the network. The page payloads are raw
 // JSON so the rows are passed through exactly as Baserow would send them.
-type fakeTransport struct {
+type baserowFake struct {
 	pagesJSON map[int]string // page -> raw JSON array of rows
 	statuses  map[int]int    // page -> HTTP status, default 200
 	count     int            // value for the envelope's "count" field
@@ -27,7 +27,7 @@ type fakeTransport struct {
 	requests []*http.Request
 }
 
-func (f *fakeTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+func (f *baserowFake) RoundTrip(req *http.Request) (*http.Response, error) {
 	f.requests = append(f.requests, req)
 
 	q := req.URL.Query()
@@ -59,14 +59,6 @@ func (f *fakeTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	return resp, nil
 }
 
-// patchTransport swaps http.DefaultTransport (used by run's default client)
-// for the fake and returns a restore function.
-func patchTransport(fake http.RoundTripper) func() {
-	original := http.DefaultTransport
-	http.DefaultTransport = fake
-	return func() { http.DefaultTransport = original }
-}
-
 // fixturePagesJSON provides page payloads with fields in a deliberate,
 // non-alphabetical order and with JSON values of mixed types (number, string,
 // array), exactly as Baserow would send them.
@@ -79,14 +71,14 @@ var fixturePagesJSON = map[int]string{
 }
 
 func TestFetchRowsAndRenderJSON(t *testing.T) {
-	transport := &fakeTransport{
+	transport := &baserowFake{
 		pagesJSON: fixturePagesJSON,
 		count:     3,
 		nextPage:  2,
 	}
 	client := &http.Client{Transport: transport}
 
-	cfg := config{
+	cfg := baserowConfig{
 		baseURL: "https://baserow.test", apiKey: "test-key",
 		tableID: 42, viewID: 7, pageSize: 200,
 		outPath: filepath.Join(t.TempDir(), "out.json"),
@@ -127,12 +119,12 @@ func TestFetchRowsAndRenderJSON(t *testing.T) {
 	}
 
 	generated := time.Date(2026, 11, 24, 14, 32, 47, 0, time.UTC)
-	data, err := renderJSON(snap, generated)
+	data, err := renderBaserowJSON(snap, generated)
 	if err != nil {
-		t.Fatalf("renderJSON: %v", err)
+		t.Fatalf("renderBaserowJSON: %v", err)
 	}
 
-	var export exportFile
+	var export baserowExportFile
 	if err := json.Unmarshal(data, &export); err != nil {
 		t.Fatalf("export is not valid JSON: %v\n%s", err, data)
 	}
@@ -166,13 +158,13 @@ func TestFetchRowsAndRenderJSON(t *testing.T) {
 	}
 }
 
-func TestRenderJSONEmpty(t *testing.T) {
-	snap := &snapshot{tableID: 1, count: 0}
-	data, err := renderJSON(snap, time.Now().UTC())
+func TestBaserowRenderJSONEmpty(t *testing.T) {
+	snap := &baserowSnapshot{tableID: 1, count: 0}
+	data, err := renderBaserowJSON(snap, time.Now().UTC())
 	if err != nil {
-		t.Fatalf("renderJSON: %v", err)
+		t.Fatalf("renderBaserowJSON: %v", err)
 	}
-	var export exportFile
+	var export baserowExportFile
 	if err := json.Unmarshal(data, &export); err != nil {
 		t.Fatalf("export is not valid JSON: %v\n%s", err, data)
 	}
@@ -184,7 +176,7 @@ func TestRenderJSONEmpty(t *testing.T) {
 	}
 }
 
-func TestGetJSONErrorHints(t *testing.T) {
+func TestBaserowGetJSONErrorHints(t *testing.T) {
 	testcases := []struct {
 		status int
 		hint   string
@@ -194,9 +186,9 @@ func TestGetJSONErrorHints(t *testing.T) {
 		{http.StatusNotFound, "check the -table and -view IDs"},
 	}
 	for _, tc := range testcases {
-		transport := &fakeTransport{statuses: map[int]int{1: tc.status}}
+		transport := &baserowFake{statuses: map[int]int{1: tc.status}}
 		client := &http.Client{Transport: transport}
-		_, err := getJSON(client, "key", "https://baserow.test/api/database/rows/table/42/")
+		_, err := baserowGetJSON(client, "key", "https://baserow.test/api/database/rows/table/42/")
 		if err == nil {
 			t.Fatalf("status %d: expected an error", tc.status)
 		}
@@ -206,8 +198,8 @@ func TestGetJSONErrorHints(t *testing.T) {
 	}
 }
 
-func TestRunEndToEnd(t *testing.T) {
-	restore := patchTransport(&fakeTransport{
+func TestBaserowRunEndToEnd(t *testing.T) {
+	restore := patchTransport(&baserowFake{
 		pagesJSON: map[int]string{1: fixturePagesJSON[1]},
 		count:     2,
 		nextPage:  1,
@@ -225,9 +217,9 @@ func TestRunEndToEnd(t *testing.T) {
 		return ""
 	}
 	var stdout, stderr bytes.Buffer
-	code := run([]string{"-table", "42", "-view", "7", "-out", out}, env, &stdout, &stderr)
+	code := runBaserow([]string{"-table", "42", "-view", "7", "-out", out}, env, &stdout, &stderr)
 	if code != 0 {
-		t.Fatalf("run exit code = %d, stderr: %s", code, stderr.String())
+		t.Fatalf("runBaserow exit code = %d, stderr: %s", code, stderr.String())
 	}
 	content, err := os.ReadFile(out)
 	if err != nil {
@@ -243,7 +235,7 @@ func TestRunEndToEnd(t *testing.T) {
 	}
 }
 
-func TestRunRequiresTableAndKey(t *testing.T) {
+func TestBaserowRunRequiresTableAndKey(t *testing.T) {
 	env := func(key string) string {
 		if key == "BASEROW_API_KEY" {
 			return "test-key"
@@ -251,24 +243,34 @@ func TestRunRequiresTableAndKey(t *testing.T) {
 		return ""
 	}
 	var stdout, stderr bytes.Buffer
-	if code := run([]string{}, env, &stdout, &stderr); code == 0 {
-		t.Error("run without -table should fail")
+	if code := runBaserow([]string{}, env, &stdout, &stderr); code == 0 {
+		t.Error("runBaserow without -table should fail")
 	}
 
 	stderr.Reset()
-	if code := run([]string{"-table", "42"}, func(string) string { return "" }, &stdout, &stderr); code == 0 {
-		t.Error("run without BASEROW_API_KEY should fail")
+	if code := runBaserow([]string{"-table", "42"}, func(string) string { return "" }, &stdout, &stderr); code == 0 {
+		t.Error("runBaserow without BASEROW_API_KEY should fail")
 	}
 	if !strings.Contains(stderr.String(), "BASEROW_API_KEY") {
 		t.Errorf("error should mention BASEROW_API_KEY, got: %s", stderr.String())
 	}
 }
 
-func TestDefaultOutPath(t *testing.T) {
-	if got := defaultOutPath(42, 0); got != filepath.Join("data", "baserow", "table-42.json") {
-		t.Errorf("defaultOutPath(42, 0) = %q", got)
+// TestBaserowDefaultOutPath pins the default output location: with no -out
+// flag the snapshot lands in the site's data/ folder (relative to the working
+// directory, normally the repository root).
+func TestBaserowDefaultOutPath(t *testing.T) {
+	env := func(key string) string {
+		if key == "BASEROW_API_KEY" {
+			return "test-key"
+		}
+		return ""
 	}
-	if got := defaultOutPath(42, 7); got != filepath.Join("data", "baserow", "table-42-view-7.json") {
-		t.Errorf("defaultOutPath(42, 7) = %q", got)
+	cfg, err := parseBaserowFlags([]string{"-table", "42", "-view", "7"}, env, io.Discard)
+	if err != nil {
+		t.Fatalf("parseBaserowFlags: %v", err)
+	}
+	if want := filepath.Join("data", "baserow.json"); cfg.outPath != want {
+		t.Errorf("default outPath = %q, want %q", cfg.outPath, want)
 	}
 }

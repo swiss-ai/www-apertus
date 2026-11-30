@@ -1,7 +1,7 @@
-// Command zotero exports the top-level items of a Zotero group library as
-// a JSON snapshot, ready to be committed to the Hugo site's data/ folder and
-// rendered at build time with the zotero-cards shortcode
-// (layouts/shortcodes/zotero-cards.html).
+// The zotero command exports the top-level items of a Zotero group library
+// as a JSON snapshot, ready to be committed to the Hugo site's data/ folder
+// and rendered at build time with the zotero-table shortcode
+// (layouts/shortcodes/zotero-table.html and its partial).
 //
 // Configuration is read from the environment:
 //
@@ -12,10 +12,10 @@
 // The API key must never appear on the command line; use flags only for the
 // non-secret parameters:
 //
-//	go run . -group 6385576
-//	go run . -group 6385576 -collection "Apertus - Our papers"
-//	go run . -group 6385576 -collection "DASRBNM5,YYL96Y7A"
-//	go run . -group 6385576 -out data/zotero.json
+//	go run ./scripts zotero -group 6385576
+//	go run ./scripts zotero -group 6385576 -collection "Apertus - Our papers"
+//	go run ./scripts zotero -group 6385576 -collection "DASRBNM5,YYL96Y7A"
+//	go run ./scripts zotero -group 6385576 -out data/zotero.json
 //
 // Items are fetched from
 //
@@ -62,17 +62,16 @@ import (
 )
 
 const (
-	defaultBaseURL   = "https://api.zotero.org"
-	defaultPageSize  = 100 // the Zotero Web API returns at most 100 items per request
-	maxPages         = 1000
-	maxResponseBytes = 64 << 20
-	userAgent        = "www-apertus-zotero-fetch"
+	zoteroDefaultURL = "https://api.zotero.org"
+	zoteroPageSize   = 100 // the Zotero Web API returns at most 100 items per request
+	zoteroMaxPages   = 1000
+	zoteroUserAgent  = "www-apertus-zotero-fetch"
 )
 
-// snapshot is the complete, paginated result of one export run. Items are
-// kept as raw JSON, so they are written back byte-for-byte as Zotero sent
-// them.
-type snapshot struct {
+// zoteroSnapshot is the complete, paginated result of one export run. Items
+// are kept as raw JSON, so they are written back byte-for-byte as Zotero
+// sent them.
+type zoteroSnapshot struct {
 	groupID     int
 	selected    []collectionEntry // the resolved -collection values; empty for the whole library
 	count       int
@@ -89,15 +88,16 @@ type collectionEntry struct {
 	numItems int
 }
 
-// exportFile is the on-disk shape of a snapshot.
-type exportFile struct {
-	Meta        exportMeta        `json:"meta"`
+// zoteroExportFile is the on-disk shape of a snapshot.
+type zoteroExportFile struct {
+	Meta        zoteroExportMeta  `json:"meta"`
 	Collections []exportEntry     `json:"collections"`
 	Items       []json.RawMessage `json:"items"`
 }
 
-// exportMeta documents where a snapshot came from and when it was taken.
-type exportMeta struct {
+// zoteroExportMeta documents where a snapshot came from and when it was
+// taken.
+type zoteroExportMeta struct {
 	Group      int       `json:"group"`
 	Collection string    `json:"collection,omitempty"`
 	Count      int       `json:"count"`
@@ -112,7 +112,7 @@ type exportEntry struct {
 	NumItems int    `json:"numItems"`
 }
 
-type config struct {
+type zoteroConfig struct {
 	baseURL    string
 	apiKey     string
 	groupID    int
@@ -121,12 +121,8 @@ type config struct {
 	pageSize   int
 }
 
-func main() {
-	os.Exit(run(os.Args[1:], os.Getenv, os.Stdout, os.Stderr))
-}
-
-func run(args []string, getenv func(string) string, stdout, stderr io.Writer) int {
-	cfg, err := parseFlags(args, getenv, stderr)
+func runZotero(args []string, getenv func(string) string, stdout, stderr io.Writer) int {
+	cfg, err := parseZoteroFlags(args, getenv, stderr)
 	if err != nil {
 		return 2 // the message has already been printed
 	}
@@ -137,7 +133,7 @@ func run(args []string, getenv func(string) string, stdout, stderr io.Writer) in
 		return 1
 	}
 
-	data, err := renderJSON(snap, time.Now().UTC())
+	data, err := renderZoteroJSON(snap, time.Now().UTC())
 	if err != nil {
 		fmt.Fprintf(stderr, "zotero: encoding JSON: %v\n", err)
 		return 1
@@ -155,27 +151,27 @@ func run(args []string, getenv func(string) string, stdout, stderr io.Writer) in
 	return 0
 }
 
-func parseFlags(args []string, getenv func(string) string, stderr io.Writer) (config, error) {
+func parseZoteroFlags(args []string, getenv func(string) string, stderr io.Writer) (zoteroConfig, error) {
 	fs := flag.NewFlagSet("zotero", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	fs.Usage = func() {
-		fmt.Fprint(stderr, usage)
+		fmt.Fprint(stderr, zoteroUsage)
 	}
-	fail := func(err error) (config, error) {
+	fail := func(err error) (zoteroConfig, error) {
 		fmt.Fprintf(stderr, "zotero: %v\n\n", err)
-		fmt.Fprint(stderr, usage)
-		return config{}, err
+		fmt.Fprint(stderr, zoteroUsage)
+		return zoteroConfig{}, err
 	}
 
 	var (
 		groupFlag      = fs.Int("group", 0, "Zotero group ID (required)")
 		collectionFlag = fs.String("collection", "", "comma-separated collection keys or names (optional)")
 		outFlag        = fs.String("out", "", "output JSON path (default data/zotero.json)")
-		limitFlag      = fs.Int("limit", defaultPageSize, "items per request (Zotero allows at most 100)")
+		limitFlag      = fs.Int("limit", zoteroPageSize, "items per request (Zotero allows at most 100)")
 		urlFlag        = fs.String("url", "", "API base URL (overrides $ZOTERO_URL)")
 	)
 	if err := fs.Parse(args); err != nil {
-		return config{}, err
+		return zoteroConfig{}, err
 	}
 	if fs.NArg() > 0 {
 		return fail(fmt.Errorf("unexpected argument %q", fs.Arg(0)))
@@ -184,8 +180,8 @@ func parseFlags(args []string, getenv func(string) string, stderr io.Writer) (co
 	if *groupFlag <= 0 {
 		return fail(fmt.Errorf("the -group flag is required"))
 	}
-	if *limitFlag <= 0 || *limitFlag > defaultPageSize {
-		return fail(fmt.Errorf("invalid -limit %d (must be between 1 and %d)", *limitFlag, defaultPageSize))
+	if *limitFlag <= 0 || *limitFlag > zoteroPageSize {
+		return fail(fmt.Errorf("invalid -limit %d (must be between 1 and %d)", *limitFlag, zoteroPageSize))
 	}
 
 	apiKey := getenv("ZOTERO_API_KEY") // optional: public group libraries need no key
@@ -195,7 +191,7 @@ func parseFlags(args []string, getenv func(string) string, stderr io.Writer) (co
 		baseURL = getenv("ZOTERO_URL")
 	}
 	if baseURL == "" {
-		baseURL = defaultBaseURL
+		baseURL = zoteroDefaultURL
 	}
 
 	outPath := *outFlag
@@ -203,7 +199,7 @@ func parseFlags(args []string, getenv func(string) string, stderr io.Writer) (co
 		outPath = filepath.Join("data", "zotero.json")
 	}
 
-	return config{
+	return zoteroConfig{
 		baseURL:    strings.TrimRight(baseURL, "/"),
 		apiKey:     apiKey,
 		groupID:    *groupFlag,
@@ -217,13 +213,13 @@ func parseFlags(args []string, getenv func(string) string, stderr io.Writer) (co
 // top-level items of a group library. With one or more -collection values,
 // the items of each collection are fetched separately and merged, dropping
 // items that appear in more than one of them.
-func fetchAll(cfg config, client *http.Client) (*snapshot, error) {
+func fetchAll(cfg zoteroConfig, client *http.Client) (*zoteroSnapshot, error) {
 	legend, err := fetchCollections(cfg, client)
 	if err != nil {
 		return nil, err
 	}
 
-	snap := &snapshot{groupID: cfg.groupID, collections: legend}
+	snap := &zoteroSnapshot{groupID: cfg.groupID, collections: legend}
 
 	if selectors := splitCollectionSelectors(cfg.collection); len(selectors) > 0 {
 		selected, err := resolveCollections(selectors, legend)
@@ -297,7 +293,7 @@ func resolveCollections(values []string, legend []collectionEntry) ([]collection
 // merges them in the requested order, keeping the first copy of items that
 // belong to more than one of the collections. The returned source URL is the
 // first request of the run, for inclusion in the snapshot metadata.
-func fetchCollectionItems(cfg config, client *http.Client, entries []collectionEntry) ([]json.RawMessage, string, error) {
+func fetchCollectionItems(cfg zoteroConfig, client *http.Client, entries []collectionEntry) ([]json.RawMessage, string, error) {
 	var (
 		items  []json.RawMessage
 		source string
@@ -353,17 +349,17 @@ type collectionRaw struct {
 // fetchCollections pages through the collections of a group library and
 // returns them as a legend ordered by name, skipping collections that were
 // deleted in Zotero.
-func fetchCollections(cfg config, client *http.Client) ([]collectionEntry, error) {
+func fetchCollections(cfg zoteroConfig, client *http.Client) ([]collectionEntry, error) {
 	endpoint := fmt.Sprintf("%s/groups/%d/collections", cfg.baseURL, cfg.groupID)
 
 	query := url.Values{}
 	query.Set("format", "json")
-	query.Set("limit", strconv.Itoa(defaultPageSize))
+	query.Set("limit", strconv.Itoa(zoteroPageSize))
 
 	var legend []collectionEntry
-	for start := 0; ; start += defaultPageSize {
+	for start := 0; ; start += zoteroPageSize {
 		query.Set("start", strconv.Itoa(start))
-		body, err := getJSON(client, cfg.apiKey, endpoint+"?"+query.Encode())
+		body, err := zoteroGetJSON(client, cfg.apiKey, endpoint+"?"+query.Encode())
 		if err != nil {
 			return nil, err
 		}
@@ -378,7 +374,7 @@ func fetchCollections(cfg config, client *http.Client) ([]collectionEntry, error
 			}
 			legend = append(legend, collectionEntry{key: c.Key, name: c.Data.Name, numItems: c.Meta.NumItems})
 		}
-		if len(raw) < defaultPageSize {
+		if len(raw) < zoteroPageSize {
 			break // last page
 		}
 	}
@@ -405,21 +401,21 @@ func resolveCollection(value string, legend []collectionEntry) (collectionEntry,
 // fetchItems pages through all items of an endpoint with the limit/start
 // pagination described in the Zotero Web API docs. The returned source URL is
 // the first request of the run, for inclusion in the snapshot metadata.
-func fetchItems(cfg config, client *http.Client, endpoint string) ([]json.RawMessage, string, error) {
+func fetchItems(cfg zoteroConfig, client *http.Client, endpoint string) ([]json.RawMessage, string, error) {
 	query := url.Values{}
 	query.Set("format", "json")
 	query.Set("limit", strconv.Itoa(cfg.pageSize))
 
 	var items []json.RawMessage
 	var source string
-	for page := 0; page < maxPages; page++ {
+	for page := 0; page < zoteroMaxPages; page++ {
 		query.Set("start", strconv.Itoa(page*cfg.pageSize))
 		reqURL := endpoint + "?" + query.Encode()
 		if page == 0 {
 			source = reqURL
 		}
 
-		body, err := getJSON(client, cfg.apiKey, reqURL)
+		body, err := zoteroGetJSON(client, cfg.apiKey, reqURL)
 		if err != nil {
 			return nil, "", err
 		}
@@ -434,21 +430,21 @@ func fetchItems(cfg config, client *http.Client, endpoint string) ([]json.RawMes
 			return items, source, nil // last page
 		}
 	}
-	return nil, "", fmt.Errorf("gave up after %d pages of %s", maxPages, endpoint)
+	return nil, "", fmt.Errorf("gave up after %d pages of %s", zoteroMaxPages, endpoint)
 }
 
-// getJSON performs one authenticated GET request and returns the response
-// body. The Zotero-API-Version header selects Web API v3; the optional
-// Zotero-API-Key header authenticates against private libraries (public
-// group libraries need no key).
-func getJSON(client *http.Client, apiKey, reqURL string) ([]byte, error) {
+// zoteroGetJSON performs one authenticated GET request and returns the
+// response body. The Zotero-API-Version header selects Web API v3; the
+// optional Zotero-API-Key header authenticates against private libraries
+// (public group libraries need no key).
+func zoteroGetJSON(client *http.Client, apiKey, reqURL string) ([]byte, error) {
 	req, err := http.NewRequest(http.MethodGet, reqURL, nil)
 	if err != nil {
 		return nil, err
 	}
 	req.Header.Set("Zotero-API-Version", "3")
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", userAgent)
+	req.Header.Set("User-Agent", zoteroUserAgent)
 	if apiKey != "" {
 		req.Header.Set("Zotero-API-Key", apiKey)
 	}
@@ -477,11 +473,11 @@ func getJSON(client *http.Client, apiKey, reqURL string) ([]byte, error) {
 	return body, nil
 }
 
-// renderJSON produces the data-file contents: the export metadata, the
+// renderZoteroJSON produces the data-file contents: the export metadata, the
 // collection legend and the items exactly as the API returned them. With no
 // items the items array is empty rather than null, so downstream templates
 // can range over it directly.
-func renderJSON(snap *snapshot, generated time.Time) ([]byte, error) {
+func renderZoteroJSON(snap *zoteroSnapshot, generated time.Time) ([]byte, error) {
 	items := snap.items
 	if items == nil {
 		items = []json.RawMessage{}
@@ -494,8 +490,8 @@ func renderJSON(snap *snapshot, generated time.Time) ([]byte, error) {
 	for i, entry := range snap.selected {
 		names[i] = entry.name
 	}
-	data, err := json.MarshalIndent(exportFile{
-		Meta: exportMeta{
+	data, err := json.MarshalIndent(zoteroExportFile{
+		Meta: zoteroExportMeta{
 			Group:      snap.groupID,
 			Collection: strings.Join(names, ", "),
 			Count:      snap.count,
@@ -511,17 +507,10 @@ func renderJSON(snap *snapshot, generated time.Time) ([]byte, error) {
 	return append(data, '\n'), nil
 }
 
-func truncate(s string, n int) string {
-	if len(s) <= n {
-		return s
-	}
-	return s[:n] + "..."
-}
-
-const usage = `Export a Zotero group library as a JSON snapshot for Hugo's data/ folder.
+const zoteroUsage = `Export a Zotero group library as a JSON snapshot for Hugo's data/ folder.
 
 Usage:
-  go run . -group <id> [-collection <key-or-name>] [flags]
+  go run ./scripts zotero -group <id> [-collection <key-or-name>] [flags]
 
 Flags:
   -group int      Zotero group ID (required), e.g. 6385576 for the Apertus group

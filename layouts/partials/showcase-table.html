@@ -1,8 +1,8 @@
 {{/*
   showcase-table partial
 
-  Renders community showcase entries from a JSON snapshot exported by
-  scripts/baserow into data/ as a filterable, sortable table whose rows
+  Renders community showcase entries from a JSON snapshot exported with
+  'go run ./scripts baserow' into data/ as a filterable, sortable table whose rows
   expand into a detail pane with the full description and action buttons:
 
     <div class="data-table" id="…">
@@ -61,7 +61,7 @@
 
 {{- $path := path.Join "data" $src -}}
 {{- if not (fileExists $path) -}}
-  {{- warnf "showcase-table: %s not found; run 'go run ./scripts/baserow -table <id> -view <id>' to generate it" $path -}}
+  {{- warnf "showcase-table: %s not found; run 'go run ./scripts baserow -table <id> -view <id>' to generate it" $path -}}
 {{- else -}}
   {{- $snap := os.ReadFile $path | transform.Unmarshal -}}
   {{- $rows := $snap.rows | default slice -}}

@@ -13,10 +13,10 @@ import (
 	"time"
 )
 
-// fakeTransport intercepts the client's requests and answers with canned
+// zoteroFake intercepts the client's requests and answers with canned
 // responses, so the tests never touch the network. Item and collection
 // payloads are raw JSON arrays, exactly as Zotero would send them.
-type fakeTransport struct {
+type zoteroFake struct {
 	collectionsJSON map[int]string // start offset -> raw JSON array of collections
 	itemsJSON       map[int]string // start offset -> raw JSON array of items
 	forceStatus     int            // if non-zero, every request fails with it
@@ -24,7 +24,7 @@ type fakeTransport struct {
 	requests []*http.Request
 }
 
-func (f *fakeTransport) RoundTrip(req *http.Request) (*http.Response, error) {
+func (f *zoteroFake) RoundTrip(req *http.Request) (*http.Response, error) {
 	f.requests = append(f.requests, req)
 
 	if f.forceStatus != 0 {
@@ -48,15 +48,6 @@ func (f *fakeTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	resp.Body = io.NopCloser(bytes.NewReader([]byte(body)))
 	resp.Header.Set("Content-Type", "application/json")
 	return resp, nil
-}
-
-// patchTransport swaps http.DefaultTransport for the fake and returns a
-// restore function; a client with no Transport of its own falls back to the
-// default one, which is how run()'s inline client reaches the fake.
-func patchTransport(fake http.RoundTripper) func() {
-	original := http.DefaultTransport
-	http.DefaultTransport = fake
-	return func() { http.DefaultTransport = original }
 }
 
 // fixtureItems provides page payloads with fields in a deliberate,
@@ -92,8 +83,8 @@ var fixtureCollections = map[int]string{
 	]`,
 }
 
-func testConfig(outDir string) config {
-	return config{
+func testConfig(outDir string) zoteroConfig {
+	return zoteroConfig{
 		baseURL:  "https://api.zotero.org",
 		apiKey:   "",
 		groupID:  6385576,
@@ -103,7 +94,7 @@ func testConfig(outDir string) config {
 }
 
 func TestFetchAllAndRenderJSON(t *testing.T) {
-	transport := &fakeTransport{collectionsJSON: fixtureCollections, itemsJSON: fixtureItems}
+	transport := &zoteroFake{collectionsJSON: fixtureCollections, itemsJSON: fixtureItems}
 	cfg := testConfig(t.TempDir())
 
 	snap, err := fetchAll(cfg, &http.Client{Transport: transport})
@@ -141,12 +132,12 @@ func TestFetchAllAndRenderJSON(t *testing.T) {
 	}
 
 	generated := time.Date(2026, 11, 24, 14, 32, 47, 0, time.UTC)
-	data, err := renderJSON(snap, generated)
+	data, err := renderZoteroJSON(snap, generated)
 	if err != nil {
-		t.Fatalf("renderJSON: %v", err)
+		t.Fatalf("renderZoteroJSON: %v", err)
 	}
 
-	var export exportFile
+	var export zoteroExportFile
 	if err := json.Unmarshal(data, &export); err != nil {
 		t.Fatalf("export is not valid JSON: %v\n%s", err, data)
 	}
@@ -236,7 +227,7 @@ func TestFetchAllMultipleCollections(t *testing.T) {
 			{"key": "YYL96Y7A", "meta": {"numItems": 2}, "data": {"name": "Performance", "deleted": false}}
 		]`,
 	}
-	transport := &fakeTransport{collectionsJSON: legend, itemsJSON: fixtureItems}
+	transport := &zoteroFake{collectionsJSON: legend, itemsJSON: fixtureItems}
 	cfg := testConfig(t.TempDir())
 	cfg.collection = "DASRBNM5,Performance" // one by key, one by name
 
@@ -274,11 +265,11 @@ func TestFetchAllMultipleCollections(t *testing.T) {
 	}
 
 	// The metadata names both collections.
-	data, err := renderJSON(snap, time.Date(2026, 11, 24, 14, 32, 47, 0, time.UTC))
+	data, err := renderZoteroJSON(snap, time.Date(2026, 11, 24, 14, 32, 47, 0, time.UTC))
 	if err != nil {
-		t.Fatalf("renderJSON: %v", err)
+		t.Fatalf("renderZoteroJSON: %v", err)
 	}
-	var export exportFile
+	var export zoteroExportFile
 	if err := json.Unmarshal(data, &export); err != nil {
 		t.Fatalf("export is not valid JSON: %v\n%s", err, data)
 	}
@@ -293,7 +284,7 @@ func TestFetchAllMultipleCollections(t *testing.T) {
 	}
 }
 
-func TestGetJSONErrorHints(t *testing.T) {
+func TestZoteroGetJSONErrorHints(t *testing.T) {
 	testcases := []struct {
 		status int
 		hint   string
@@ -302,9 +293,9 @@ func TestGetJSONErrorHints(t *testing.T) {
 		{http.StatusNotFound, "check the -group and -collection values"},
 	}
 	for _, tc := range testcases {
-		transport := &fakeTransport{forceStatus: tc.status}
+		transport := &zoteroFake{forceStatus: tc.status}
 		client := &http.Client{Transport: transport}
-		_, err := getJSON(client, "", "https://api.zotero.org/groups/6385576/items/top")
+		_, err := zoteroGetJSON(client, "", "https://api.zotero.org/groups/6385576/items/top")
 		if err == nil {
 			t.Fatalf("status %d: expected an error", tc.status)
 		}
@@ -314,17 +305,17 @@ func TestGetJSONErrorHints(t *testing.T) {
 	}
 }
 
-func TestRunEndToEnd(t *testing.T) {
-	restore := patchTransport(&fakeTransport{collectionsJSON: fixtureCollections, itemsJSON: fixtureItems})
+func TestZoteroRunEndToEnd(t *testing.T) {
+	restore := patchTransport(&zoteroFake{collectionsJSON: fixtureCollections, itemsJSON: fixtureItems})
 	defer restore()
 
 	out := filepath.Join(t.TempDir(), "data", "zotero.json")
 	env := func(string) string { return "" } // neither ZOTERO_URL nor ZOTERO_API_KEY is set
 
 	var stdout, stderr bytes.Buffer
-	code := run([]string{"-group", "6385576", "-limit", "2", "-out", out}, env, &stdout, &stderr)
+	code := runZotero([]string{"-group", "6385576", "-limit", "2", "-out", out}, env, &stdout, &stderr)
 	if code != 0 {
-		t.Fatalf("run exit code = %d, stderr: %s", code, stderr.String())
+		t.Fatalf("runZotero exit code = %d, stderr: %s", code, stderr.String())
 	}
 	content, err := os.ReadFile(out)
 	if err != nil {
@@ -340,24 +331,24 @@ func TestRunEndToEnd(t *testing.T) {
 	}
 }
 
-func TestRunRequiresGroup(t *testing.T) {
+func TestZoteroRunRequiresGroup(t *testing.T) {
 	env := func(string) string { return "" }
 	var stdout, stderr bytes.Buffer
-	if code := run([]string{}, env, &stdout, &stderr); code == 0 {
-		t.Error("run without -group should fail")
+	if code := runZotero([]string{}, env, &stdout, &stderr); code == 0 {
+		t.Error("runZotero without -group should fail")
 	}
 	if !strings.Contains(stderr.String(), "-group") {
 		t.Errorf("error should mention -group, got: %s", stderr.String())
 	}
 }
 
-func TestRenderJSONEmpty(t *testing.T) {
-	snap := &snapshot{groupID: 1, count: 0}
-	data, err := renderJSON(snap, time.Now().UTC())
+func TestZoteroRenderJSONEmpty(t *testing.T) {
+	snap := &zoteroSnapshot{groupID: 1, count: 0}
+	data, err := renderZoteroJSON(snap, time.Now().UTC())
 	if err != nil {
-		t.Fatalf("renderJSON: %v", err)
+		t.Fatalf("renderZoteroJSON: %v", err)
 	}
-	var export exportFile
+	var export zoteroExportFile
 	if err := json.Unmarshal(data, &export); err != nil {
 		t.Fatalf("export is not valid JSON: %v\n%s", err, data)
 	}

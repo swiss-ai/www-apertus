@@ -1,7 +1,7 @@
-// Command baserow exports the rows of a Baserow table view as a JSON
+// The baserow command exports the rows of a Baserow table view as a JSON
 // snapshot, ready to be committed to the Hugo site's data/ folder and
-// rendered at build time with the showcase-cards shortcode
-// (layouts/shortcodes/showcase-cards.html).
+// rendered at build time with the showcase-table shortcode
+// (layouts/shortcodes/showcase-table.html and its partial).
 //
 // Configuration is read from the environment:
 //
@@ -11,8 +11,8 @@
 // The API key must never appear on the command line; use flags only for the
 // non-secret parameters:
 //
-//	go run ./scripts/baserow -table 123 -view 45
-//	go run ./scripts/baserow -table 123 -view 45 -out data/baserow.json
+//	go run ./scripts baserow -table 123 -view 45
+//	go run ./scripts baserow -table 123 -view 45 -out data/baserow.json
 //
 // Rows are fetched from
 //
@@ -46,16 +46,16 @@ import (
 )
 
 const (
-	defaultBaseURL   = "https://api.baserow.io"
-	defaultPageSize  = 200
-	maxPages         = 10000
-	maxResponseBytes = 64 << 20
-	userAgent        = "www-apertus-baserow-fetch"
+	baserowDefaultURL = "https://api.baserow.io"
+	baserowPageSize   = 200
+	baserowMaxPages   = 10000
+	baserowUserAgent  = "www-apertus-baserow-fetch"
 )
 
-// snapshot is the complete, paginated result of one export run. Rows are kept
-// as raw JSON, so they are written back byte-for-byte as Baserow sent them.
-type snapshot struct {
+// baserowSnapshot is the complete, paginated result of one export run. Rows
+// are kept as raw JSON, so they are written back byte-for-byte as Baserow
+// sent them.
+type baserowSnapshot struct {
 	tableID   int
 	viewID    int
 	count     int
@@ -63,14 +63,14 @@ type snapshot struct {
 	rows      []json.RawMessage
 }
 
-// exportFile is the on-disk shape of a snapshot.
-type exportFile struct {
-	Meta meta              `json:"meta"`
+// baserowExportFile is the on-disk shape of a snapshot.
+type baserowExportFile struct {
+	Meta baserowMeta       `json:"meta"`
 	Rows []json.RawMessage `json:"rows"`
 }
 
-// meta documents where a snapshot came from and when it was taken.
-type meta struct {
+// baserowMeta documents where a snapshot came from and when it was taken.
+type baserowMeta struct {
 	Table     int       `json:"table"`
 	View      int       `json:"view,omitempty"`
 	Count     int       `json:"count"`
@@ -78,7 +78,7 @@ type meta struct {
 	Generated time.Time `json:"generated"`
 }
 
-type config struct {
+type baserowConfig struct {
 	baseURL  string
 	apiKey   string
 	tableID  int
@@ -87,12 +87,8 @@ type config struct {
 	pageSize int
 }
 
-func main() {
-	os.Exit(run(os.Args[1:], os.Getenv, os.Stdout, os.Stderr))
-}
-
-func run(args []string, getenv func(string) string, stdout, stderr io.Writer) int {
-	cfg, err := parseFlags(args, getenv, stderr)
+func runBaserow(args []string, getenv func(string) string, stdout, stderr io.Writer) int {
+	cfg, err := parseBaserowFlags(args, getenv, stderr)
 	if err != nil {
 		return 2 // the message has already been printed
 	}
@@ -103,7 +99,7 @@ func run(args []string, getenv func(string) string, stdout, stderr io.Writer) in
 		return 1
 	}
 
-	data, err := renderJSON(snap, time.Now().UTC())
+	data, err := renderBaserowJSON(snap, time.Now().UTC())
 	if err != nil {
 		fmt.Fprintf(stderr, "baserow: encoding JSON: %v\n", err)
 		return 1
@@ -121,28 +117,28 @@ func run(args []string, getenv func(string) string, stdout, stderr io.Writer) in
 	return 0
 }
 
-func parseFlags(args []string, getenv func(string) string, stderr io.Writer) (config, error) {
+func parseBaserowFlags(args []string, getenv func(string) string, stderr io.Writer) (baserowConfig, error) {
 	fs := flag.NewFlagSet("baserow", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	fs.Usage = func() {
-		fmt.Fprint(stderr, usage)
+		fmt.Fprint(stderr, baserowUsage)
 	}
-	fail := func(err error) (config, error) {
+	fail := func(err error) (baserowConfig, error) {
 		fmt.Fprintf(stderr, "baserow: %v\n\n", err)
-		fmt.Fprint(stderr, usage)
-		return config{}, err
+		fmt.Fprint(stderr, baserowUsage)
+		return baserowConfig{}, err
 	}
 
 	var (
 		tableFlag    = fs.Int("table", 0, "Baserow table ID (required)")
 		databaseFlag = fs.Int("database", 0, "alias for -table")
 		viewFlag     = fs.Int("view", 0, "Baserow view ID (applies the view's filters, sortings and hidden columns)")
-		outFlag      = fs.String("out", "", "output JSON path (default data/baserow/table-<id>[-view-<id>].json)")
-		pageSizeFlag = fs.Int("page-size", defaultPageSize, "rows per request (Baserow allows at most 200)")
+		outFlag      = fs.String("out", "", "output JSON path (default data/baserow.json)")
+		pageSizeFlag = fs.Int("page-size", baserowPageSize, "rows per request (Baserow allows at most 200)")
 		urlFlag      = fs.String("url", "", "Baserow API base URL (overrides $BASEROW_URL)")
 	)
 	if err := fs.Parse(args); err != nil {
-		return config{}, err
+		return baserowConfig{}, err
 	}
 	if fs.NArg() > 0 {
 		return fail(fmt.Errorf("unexpected argument %q", fs.Arg(0)))
@@ -172,15 +168,15 @@ func parseFlags(args []string, getenv func(string) string, stderr io.Writer) (co
 		baseURL = getenv("BASEROW_URL")
 	}
 	if baseURL == "" {
-		baseURL = defaultBaseURL
+		baseURL = baserowDefaultURL
 	}
 
 	outPath := *outFlag
 	if outPath == "" {
-		outPath = defaultOutPath(tableID, *viewFlag)
+		outPath = filepath.Join("data", "baserow.json")
 	}
 
-	return config{
+	return baserowConfig{
 		baseURL:  strings.TrimRight(baseURL, "/"),
 		apiKey:   apiKey,
 		tableID:  tableID,
@@ -190,15 +186,7 @@ func parseFlags(args []string, getenv func(string) string, stderr io.Writer) (co
 	}, nil
 }
 
-func defaultOutPath(tableID, viewID int) string {
-	name := fmt.Sprintf("table-%d", tableID)
-	if viewID != 0 {
-		name += fmt.Sprintf("-view-%d", viewID)
-	}
-	return filepath.Join("data", "baserow.json")
-}
-
-func fetchRows(cfg config, client *http.Client) (*snapshot, error) {
+func fetchRows(cfg baserowConfig, client *http.Client) (*baserowSnapshot, error) {
 	query := url.Values{}
 	query.Set("user_field_names", "true")
 	query.Set("size", strconv.Itoa(cfg.pageSize))
@@ -207,15 +195,15 @@ func fetchRows(cfg config, client *http.Client) (*snapshot, error) {
 	}
 	endpoint := fmt.Sprintf("%s/api/database/rows/table/%d/", cfg.baseURL, cfg.tableID)
 
-	snap := &snapshot{tableID: cfg.tableID, viewID: cfg.viewID}
-	for page := 1; page <= maxPages; page++ {
+	snap := &baserowSnapshot{tableID: cfg.tableID, viewID: cfg.viewID}
+	for page := 1; page <= baserowMaxPages; page++ {
 		query.Set("page", strconv.Itoa(page))
 		reqURL := endpoint + "?" + query.Encode()
 		if page == 1 {
 			snap.sourceURL = reqURL
 		}
 
-		body, err := getJSON(client, cfg.apiKey, reqURL)
+		body, err := baserowGetJSON(client, cfg.apiKey, reqURL)
 		if err != nil {
 			return nil, err
 		}
@@ -235,17 +223,19 @@ func fetchRows(cfg config, client *http.Client) (*snapshot, error) {
 			return snap, nil
 		}
 	}
-	return nil, fmt.Errorf("gave up after %d pages of table %d", maxPages, cfg.tableID)
+	return nil, fmt.Errorf("gave up after %d pages of table %d", baserowMaxPages, cfg.tableID)
 }
 
-func getJSON(client *http.Client, apiKey, reqURL string) ([]byte, error) {
+// baserowGetJSON performs one authenticated GET request and returns the
+// response body. The Authorization header carries the Baserow database token.
+func baserowGetJSON(client *http.Client, apiKey, reqURL string) ([]byte, error) {
 	req, err := http.NewRequest(http.MethodGet, reqURL, nil)
 	if err != nil {
 		return nil, err
 	}
 	req.Header.Set("Authorization", "Token "+apiKey)
 	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", userAgent)
+	req.Header.Set("User-Agent", baserowUserAgent)
 
 	resp, err := client.Do(req)
 	if err != nil {
@@ -273,16 +263,17 @@ func getJSON(client *http.Client, apiKey, reqURL string) ([]byte, error) {
 	return body, nil
 }
 
-// renderJSON produces the data-file contents: the export metadata followed by
-// the rows exactly as the API returned them. With no rows the rows array is
-// empty rather than null, so downstream templates can range over it directly.
-func renderJSON(snap *snapshot, generated time.Time) ([]byte, error) {
+// renderBaserowJSON produces the data-file contents: the export metadata
+// followed by the rows exactly as the API returned them. With no rows the
+// rows array is empty rather than null, so downstream templates can range
+// over it directly.
+func renderBaserowJSON(snap *baserowSnapshot, generated time.Time) ([]byte, error) {
 	rows := snap.rows
 	if rows == nil {
 		rows = []json.RawMessage{}
 	}
-	data, err := json.MarshalIndent(exportFile{
-		Meta: meta{
+	data, err := json.MarshalIndent(baserowExportFile{
+		Meta: baserowMeta{
 			Table:     snap.tableID,
 			View:      snap.viewID,
 			Count:     snap.count,
@@ -297,17 +288,10 @@ func renderJSON(snap *snapshot, generated time.Time) ([]byte, error) {
 	return append(data, '\n'), nil
 }
 
-func truncate(s string, n int) string {
-	if len(s) <= n {
-		return s
-	}
-	return s[:n] + "..."
-}
-
-const usage = `Export a Baserow table view as a JSON snapshot for Hugo's data/ folder.
+const baserowUsage = `Export a Baserow table view as a JSON snapshot for Hugo's data/ folder.
 
 Usage:
-  go run ./scripts/baserow -table <id> [-view <id>] [flags]
+  go run ./scripts baserow -table <id> [-view <id>] [flags]
 
 Flags:
   -table int      Baserow table ID (required; -database is an alias)
