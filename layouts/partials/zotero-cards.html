@@ -1,0 +1,102 @@
+{{/*
+  zotero-cards partial
+
+  Renders research library entries from the JSON snapshot that
+  scripts/zotero exported into data/ as a responsive grid of cards:
+
+    <a target="_blank" href="…" class="card">
+      <h4>Title</h4>
+      <div class="authors">Schaeffer et al.</div>
+      <p>Abstract …</p>
+    </a>
+
+  Expects a dict with:
+    - src          : path of the snapshot relative to data/ (default
+                     "zotero.json")
+    - collections  : comma-separated collection names or keys to include;
+                     empty or omitted renders all collections
+    - sort         : "title" (default, alphabetical) or "date"
+                     (recently added first)
+    - truncate     : maximum abstract length in characters (default 240)
+
+  Usage in a template:
+
+    {{ partial "zotero-cards.html" (dict "collections" "Apertus - Our papers") }}
+
+  The snapshot is read and parsed once per build (os.ReadFile +
+  transform.Unmarshal), so the original Zotero field names and value types
+  survive the round-trip; cards are plain HTML styled by the .card-grid /
+  .card / .badge rules in layouts/_default/single.html. A missing
+  snapshot or an empty selection renders nothing and logs a Hugo warning,
+  so a stale export can never break the build.
+*/}}
+{{- $src := .src | default "zotero.json" -}}
+{{- $filter := .collections -}}
+{{- $sortMode := .sort | default "title" -}}
+{{- $truncate := 240 -}}
+{{- with .truncate -}}{{- $truncate = int . -}}{{- end -}}
+
+{{- $path := path.Join "data" $src -}}
+{{- if not (fileExists $path) -}}
+  {{- warnf "zotero-cards: %s not found; run 'cd scripts/zotero && go run . -group <id>' to generate it" $path -}}
+{{- else -}}
+  {{- $snap := os.ReadFile $path | transform.Unmarshal -}}
+  {{- $items := $snap.items | default slice -}}
+
+  {{/* Resolve the requested collections (names or keys) to keys. */}}
+  {{- $wanted := slice -}}
+  {{- with $filter -}}
+    {{- range split (printf "%s" .) "," -}}
+      {{- $name := trim . " " -}}
+      {{- range $snap.collections -}}
+        {{- if or (eq .key $name) (eq .name $name) -}}{{- $wanted = $wanted | append .key -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{/* Keep the items of the wanted collections, or all items when no
+       collection filter was requested. */}}
+  {{- $cards := slice -}}
+  {{- range $item := $items -}}
+    {{- $include := false -}}
+    {{- if not $filter -}}
+      {{- $include = true -}}
+    {{- else -}}
+      {{- with $item.data.collections -}}
+        {{- range . -}}
+          {{- if in $wanted . -}}{{- $include = true -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $include -}}{{- $cards = $cards | append $item -}}{{- end -}}
+  {{- end -}}
+
+  {{- if not $cards -}}
+    {{- warnf "zotero-cards: no matching items in %s (collections: %s)" $src ($filter | default "all") -}}
+  {{- else -}}
+    {{- if eq $sortMode "date" -}}
+      {{- $cards = sort $cards "data.dateAdded" "desc" -}}
+    {{- else -}}
+      {{- $cards = sort $cards "data.title" "asc" -}}
+    {{- end -}}
+<div class="card-grid">
+    {{- range $cards }}
+    {{- $url := "" -}}
+    {{- with .data.url -}}{{- $url = . -}}{{- end -}}
+    {{- if not $url -}}{{- with .links.alternate.href -}}{{- $url = . -}}{{- end -}}{{- end -}}
+    {{- $abstract := "" -}}
+    {{- with .data.abstractNote -}}{{- $abstract = . | plainify | replaceRE "\\s+" " " | truncate $truncate -}}{{- end -}}
+    {{- if $url }}<a target="_blank" href="{{ $url }}" class="card">{{ else }}<div class="card">{{ end }}
+      <h4>{{ default "" .data.title }}</h4>
+      {{- with .meta.creatorSummary }}
+      <div class="authors">{{ . }}</div>
+      {{- end }}
+      {{- with $abstract }}
+      <p>{{ . }}</p>
+      {{- end }}
+      {{- with .data.itemType }}<span class="badge">{{ . }}</span>{{- end -}}
+    {{- if $url }}</a>{{ else }}</div>{{ end -}}
+    {{- end }}
+</div>
+  {{- end -}}
+{{- end -}}
