@@ -2,9 +2,9 @@
   "meta": {
     "group": 6385576,
     "collection": "Apertus - Citations, Apertus - Our papers",
-    "count": 66,
+    "count": 67,
     "source": "https://api.zotero.org/groups/6385576/collections/DUZF2TKD/items/top?format=json\u0026limit=100\u0026start=0",
-    "generated": "2026-11-30T10:27:09Z"
+    "generated": "2026-11-30T16:54:19Z"
   },
   "collections": [
     {
@@ -15,7 +15,7 @@
     {
       "key": "DASRBNM5",
       "name": "Apertus - Our papers",
-      "numItems": 33
+      "numItems": 34
     },
     {
       "key": "SPGATXGQ",
@@ -4926,6 +4926,110 @@
         "relations": {},
         "dateAdded": "2026-03-24T16:16:01Z",
         "dateModified": "2026-03-24T16:16:23Z"
+      }
+    },
+    {
+      "key": "838C4998",
+      "version": 1739,
+      "library": {
+        "type": "group",
+        "id": 6385576,
+        "name": "Apertus",
+        "links": {
+          "alternate": {
+            "href": "https://www.zotero.org/groups/apertus",
+            "type": "text/html"
+          }
+        }
+      },
+      "links": {
+        "self": {
+          "href": "https://api.zotero.org/groups/6385576/items/838C4998",
+          "type": "application/json"
+        },
+        "alternate": {
+          "href": "https://www.zotero.org/groups/apertus/items/838C4998",
+          "type": "text/html"
+        }
+      },
+      "meta": {
+        "createdByUser": {
+          "id": 2386409,
+          "username": "loleg",
+          "name": "Oleg Lavrovsky",
+          "links": {
+            "alternate": {
+              "href": "https://www.zotero.org/loleg",
+              "type": "text/html"
+            }
+          }
+        },
+        "creatorSummary": "Doan et al.",
+        "parsedDate": "2026-11-25",
+        "numChildren": 2
+      },
+      "data": {
+        "key": "838C4998",
+        "version": 1739,
+        "itemType": "preprint",
+        "title": "PersonaFactory: Stylistic User Prompt Augmentation with Synthetic Persona Bank",
+        "creators": [
+          {
+            "creatorType": "author",
+            "firstName": "Bich Ngoc",
+            "lastName": "Doan"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Hanna",
+            "lastName": "Yukhymenko"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Imanol",
+            "lastName": "Schlag"
+          }
+        ],
+        "abstractNote": "Large language models increasingly replace real people in the AI development pipeline, as they are used to generate training dialogues at scale and to drive alignment and evaluation. However, out-of-the-box models produce monolingual and stylistically flat texts as synthetic user prompts, failing to replicate the real user-AI communication mechanics. We present PersonaFactory, an end-to-end pipeline that generates detailed user personas and uses them to augment existing user prompts from their point of view, producing a bank of over 740000 structured synthetic personas detailing their background and communication behaviors, and a corpus of roughly 1.24 million persona-styled synthetic conversations spanning 85 languages. We evaluate the effect of personal features on style adoption and intent preservation, using an LLM-judge and heuristic metrics to assess augmentation fidelity together with the downstream impact on assistant persona control through training data. Results show that our structured, attribute-based style representation enables per-axis control and better intent preservation at comparable style fidelity than free-text persona descriptions used in existing methods. A human expert evaluation found the augmented conversations plausible, with favorable ratings for intent preservation, style naturalness, and multilingual authenticity. Finally, PersonaFactory conversations achieve comparable performance to original training data on capability benchmarks, are preferred on real user prompts at equal reply length, and adapt their reply style more closely to users without explicit steering.",
+        "genre": "",
+        "repository": "arXiv",
+        "archiveID": "arXiv:2611.34785",
+        "place": "",
+        "date": "2026-11-25",
+        "series": "",
+        "seriesNumber": "",
+        "DOI": "10.48550/arXiv.2611.34785",
+        "citationKey": "",
+        "url": "http://arxiv.org/abs/2611.34785",
+        "accessDate": "2026-11-30T12:49:49Z",
+        "archive": "",
+        "archiveLocation": "",
+        "shortTitle": "PersonaFactory",
+        "language": "",
+        "libraryCatalog": "arXiv.org",
+        "callNumber": "",
+        "rights": "",
+        "extra": "arXiv:2611.34785 [cs.CL]",
+        "tags": [
+          {
+            "tag": "Computer Science - Artificial Intelligence",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Computation and Language",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Machine Learning",
+            "type": 1
+          }
+        ],
+        "collections": [
+          "DASRBNM5"
+        ],
+        "relations": {},
+        "dateAdded": "2026-11-30T12:49:49Z",
+        "dateModified": "2026-11-30T12:49:49Z"
       }
     },
     {
