@@ -124,8 +124,6 @@
     {{- $url := default "" $row.URL -}}
     {{- $created := default "" (index $row "Created on") -}}
     {{- $created = strings.SliceString (printf "%s" $created) 0 10 -}}
-    {{- $image := "" -}}
-    {{- with $row.Image -}}{{- $image = printf "%s" . -}}{{- end -}}
     {{- $notesSummary := default "" $row.Notes | replaceRE "<br\\s*/?>" " " | plainify | replaceRE "\\s+" " " | truncate $truncate -}}
     {{- $notesFull := default "" $row.Notes | replaceRE "<br\\s*/?>" "\n" | plainify -}}
     {{- $haystack := delimit (slice $name $type ($notesFull | lower)) " " | lower -}}
@@ -138,9 +136,6 @@
         <span class="data-cell cell-added"><span class="added" data-year="{{ $created }}">{{ $created }}</span></span>
       </summary>
       <div class="data-detail">
-        {{- with $image }}
-        <img class="data-image" src="{{ . }}" alt="" loading="lazy">
-        {{- end }}
         {{- with $notesFull }}
         <div class="data-notes">{{ . }}</div>
         {{- end }}
