@@ -4,9 +4,10 @@ title: "About"
 
 ## About Apertus
 
-**Apertus is Switzerland's first large-scale, fully open, multilingual language model. Developed by researchers at ETH Zurich, EPFL, and the Swiss National Supercomputing Centre (CSCS), it represents a new approach to foundation model development: built by public institutions, designed for the public good.**
+Apertus is Switzerland's first large-scale, fully open, multilingual language model. Developed by researchers at **ETH** Zurich, **EPFL** in Lausanne, and the Swiss National Supercomputing Centre (**CSCS**) in Lugano, the project represents a new approach to foundation model development: built by public institutions, designed for the public good.
 
-The name comes from the Latin word for "open", reflecting the model's defining characteristic. Unlike commercial models developed behind closed doors, Apertus makes its architecture, weights, training data, and methods fully accessible. 
+Unlike commercial models developed behind closed doors, Apertus makes its architecture, weights, training data, and methods fully accessible. 
+The name comes from the Latin word for "open", reflecting the model's defining characteristic. 
 
 Learn more about the [Apertus Roadmap](#roadmap) and [Swiss AI Initiative](#snai) in the following sections.
 

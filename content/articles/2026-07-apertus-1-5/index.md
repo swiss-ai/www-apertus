@@ -15,12 +15,9 @@ The updated [8B and 70B model weights](https://huggingface.co/collections/swiss-
 
 <a href="https://huggingface.co/blog/swiss-ai/apertus-v15-release-notes" rel="nofollow"><img src="/images/pub/follow-us-on-hf.svg" alt="Follow us on HuggingFace"></a>
 <a href="https://github.com/swiss-ai" rel="nofollow"><img src="/images/pub/follow-us-on-gh.svg" alt="Follow us on GitHub"></a>
+<a href="https://arxiv.org/abs/2610.15542" rel="nofollow"><img src="/images/pub/follow-us-on-av.svg" alt="Access our papers on arXiv"></a>
 
 Apertus 1.5 is a continued pretraining of the first generation model: adding 4 trillion tokens of text and multimodal training data to the 8B model and 2 trillion tokens to the 70B model, for a total of 19T and 17T, respectively.  As with every Apertus release, the models are fully open: open [weights](https://huggingface.co/collections/swiss-ai/apertus-v15), open [data](https://github.com/swiss-ai/apertus-data-transparency/), open [values](/pages/charter/), and full training [details](/pages/research/).
-
-![Screenshot of Apertus](Apertus-1.5-Wasserkraftwerks_Niederried-Radelfingen,_Schnittzeichnung.jpg)
-
-_Screenshot of multimodal processing from developer testing: Apertus 1.5 70B interprets the contents of a technical drawing of a [Water power plant](https://commons.wikimedia.org/wiki/File:Wasserkraftwerks_Niederried-Radelfingen,_Schnittzeichnung.jpg) (CC BY 4.0) based on an image and short prompt. More screenshots can be found in a [Discussion thread](https://github.com/swiss-ai/www-apertus/discussions/66)._
 
 ## Key Enhancements
 
@@ -134,6 +131,13 @@ If you build with or use Apertus, please fill out the [Showcase form](/showcase/
 ### Citation
 
 > Apertus Project, et al. “Apertus 1.5: From Open Text Models to Open Multimodal Reasoners.” arXiv:2610.15542. Preprint, arXiv, October 11, 2026. https://doi.org/10.48550/arXiv.2610.15542.
+
+### Screenshot
+
+![Screenshot of Apertus](Apertus-1.5-Wasserkraftwerks_Niederried-Radelfingen,_Schnittzeichnung.jpg)
+
+_Multimodal processing in developer testing: Apertus 1.5 70B interprets the contents of a technical drawing of a [Water power plant](https://commons.wikimedia.org/wiki/File:Wasserkraftwerks_Niederried-Radelfingen,_Schnittzeichnung.jpg) (CC BY 4.0) based on an image and short prompt. See [discussion thread](https://github.com/swiss-ai/www-apertus/discussions/66) for more._
+
 
 <a name="coverage"></a>
 

@@ -6,7 +6,8 @@ title: "Research"
 
 <p class="section-intro">
   Papers and technical reports from the Apertus project.
-  This list is continuously expanded: please visit our <a href="https://www.zotero.org/groups/6385576/apertus" target="_blank">📖&nbsp;Zotero group</a> for other shared literature, and the 
+  This list is continuously expanded: please visit our <a href="https://www.zotero.org/groups/6385576/apertus" target="_blank">📖&nbsp;Zotero group</a> for other shared literature, the
+  <a href="/pages/research-library">Research Library</a> for the complete refreshed bibliography, and the 
   <a href="/news">News area</a> for general announcements.
 </p>
 
@@ -168,6 +169,11 @@ title: "Research"
     <h4>OpenTela: Unifying Decentralized Computing Resources for Heterogeneous LLM Serving</h4>
     <div class="authors">Yao, Jiang, Badanin, Hu, Smith, Yuan, Schlag, Yoneki, Klimovic</div>
     <p>Builds a system for serving LLMs in decentralized, volatile and heterogeneous GPU clusters.</p>
+  </a>
+
+  <a href="/pages/research-library" class="card card-grey" style="padding: 1rem">
+    <h4>📚 Research Library</h4>
+    <p>The complete bibliography, refreshed automatically from the Zotero group</p>
   </a>
     
 </div>

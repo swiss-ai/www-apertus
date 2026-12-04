@@ -15,7 +15,7 @@ In July, EPFL, ETH Zurich, and CSCS announced their joint initiative to build a 
 
 The model is named [Apertus](https://www.swiss-ai.org/apertus) -- Latin for "open" -- highlighting its distinctive feature: the entire development process, including its architecture, model weights, and training data and recipes, is openly accessible and fully documented. 
 
-AI researchers, professionals, and experienced enthusiasts can either access the model through the strategic partner Swisscom or download it from [Hugging Face](https://huggingface.co/) -- a platform for AI models and applications -- and deploy it for their own projects. Apertus is freely available in two sizes -- featuring 8 billion and 70 billion parameters, the smaller model being more appropriate for individual usage. Both models are released under a permissive open-source license, allowing use in education and research as well as broad societal and commercial applications.
+Apertus is freely available in two sizes: featuring 8 billion and 70 billion parameters, the smaller model being more appropriate for individual usage. Both models are released under a permissive open-source license, allowing use in education and research as well as broad societal and commercial applications. AI researchers, professionals, and experienced enthusiasts can either access the model through inference providers or download free model weights - and deploy in their own projects. 
 
 **A fully open-source LLM**
 

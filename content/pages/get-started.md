@@ -2,13 +2,6 @@
 title: "Get Started"
 ---
 
-<p class="section-intro">
-  <b>Apertus 1.5</b>
-  extends our fully open models with image understanding, a thinking mode, and a four times longer context window.
-  Visit our <a href="/pages/documentation">documentation site</a> for details, and use the 
-  <a href="https://huggingface.co/swiss-ai" target="_blank">@swiss-ai</a> organization on Hugging Face for downloading the official weights.
-</p>
-
 ## Inference Providers
 
 <a name="providers"></a>
@@ -75,6 +68,12 @@ title: "Get Started"
     <span class="badge badge-free">Per-token</span>
   </a>
 </div>
+
+<center>
+    <a href="/pages/get-usecase" class="btn btn-lg px-4 py-3" style="background-color: #227; color: white; border-radius: 8px; border-color: #d1d5db;">
+      Open use cases list
+    </a>
+</center>
 
 <p>
     Please consult our <a href="/articles/2026-09-apertus-1-5-ga/#general-availability">Inference Ecosystem</a> post for an overview, the <a href="/docs/deploy">deployment guides</a> cover more providers.

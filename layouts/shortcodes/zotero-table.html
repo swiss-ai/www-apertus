@@ -1,0 +1,30 @@
+{{/*
+  zotero-table shortcode
+
+  Renders research library entries from the JSON snapshot that
+  'go run ./scripts zotero' exported into data/ as a filterable, sortable table with
+  expandable rows (see partials/zotero-table.html and
+  assets/js/data-table.js). Example:
+
+    {{< zotero-table id="papers" collections="DASRBNM5" >}}
+
+  Parameters:
+
+    - id          : unique DOM id of the table; required when several
+                    tables are placed on the same page
+    - src         : path of the snapshot relative to data/ (optional)
+    - collections : comma-separated collection names or keys to include;
+                    omit for all collections
+    - sort        : "year" (default, reverse chronological by publication
+                    date, alphabetical tiebreak) or "title" (alphabetical)
+
+  Pages using this shortcode must set `data_tables: true` in their front
+  matter, so that the table stylesheet and the List.js script are loaded
+  (see layouts/partials/head.html).
+*/}}
+
+{{- partial "zotero-table.html" (dict
+    "id"          (.Get "id")
+    "src"         (.Get "src")
+    "collections" (.Get "collections")
+    "sort"        (.Get "sort")) -}}

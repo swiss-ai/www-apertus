@@ -42,7 +42,7 @@
     <!-- Custom CSS -->
     {{- $options := dict "enableSourceMap" true }}
     {{- if hugo.IsProduction}}
-        {{- $options := dict "enableSourceMap" false "outputStyle" "compressed" }}
+        {{- $options = dict "enableSourceMap" false "outputStyle" "compressed" }}
     {{- end }}
     {{- $style := resources.Get "/scss/style.scss" }}
     {{- $style = $style | resources.ExecuteAsTemplate "/scss/style.scss" . | css.Sass $options }}
@@ -70,6 +70,18 @@
             {{- $js := (slice $imagecompare) | resources.Concat "/js/image-compare.js" }}
             <script type="text/javascript" src="{{ $js.Permalink }}" {{ if hugo.IsProduction }}integrity="{{ $js.Data.Integrity }}"{{ end }}></script>
         {{- end }}
+    {{- end }}
+    <!-- Data tables (research library, use case database) -->
+    {{ if .Params.data_tables }}
+        {{ $dataTableCss := resources.Get "css/data-table.css" | minify }}
+        {{ $dataTableJs := resources.Get "js/data-table.js" | minify }}
+        {{ if hugo.IsProduction }}
+            {{ $dataTableCss = $dataTableCss | fingerprint "sha384" }}
+            {{ $dataTableJs = $dataTableJs | fingerprint "sha384" }}
+        {{ end }}
+        <link rel="stylesheet" href="{{ $dataTableCss.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $dataTableCss.Data.Integrity }}"{{ end }}/>
+        <script src="https://cdn.jsdelivr.net/npm/list.js@2.3.1/dist/list.min.js" defer></script>
+        <script src="{{ $dataTableJs.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $dataTableJs.Data.Integrity }}"{{ end }} defer></script>
     {{- end }}
     <!-- Plausible Analytics Config -->
     {{- if not hugo.IsServer }}
