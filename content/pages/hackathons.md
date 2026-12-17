@@ -18,7 +18,7 @@ If you've never heard of it, no problem: we had our first public release just ov
 
 ## Go local
 
-Apertus is completely free (Apache 2.0 licensed) to download and use on your local or cloud machine. The 8B variant runs well on top laptops, and we even have the [Apertus Mini](/articles/2026-06-apertus-mini) builds for even the most modest machines. For the adventurous with plenty of disk space, the [User Guides](/docs/user/) cover free and open source harnesses like Jan, Ollama, LM Studio and Open Web UI.
+Apertus is completely free (Apache 2.0 licensed) to download and use on your local or cloud machine. The 8B variant runs well on top laptops, and we even have the [Apertus Mini](/articles/2026-06-apertus-mini) builds for even the most modest machines. 
 
 ![](https://log.alets.ch/content/images/size/w1600/2026/01/Screenshot-2026-01-06-at-11.44.23.jpg)
 

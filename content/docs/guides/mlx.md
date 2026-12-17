@@ -1,17 +1,24 @@
 ---
-aliases: ["/docs/guides/apertus-1-0/lmstudio/"]
-title: "LM Studio"
-description: "Instructions for users of Apertus"
+aliases: ["/docs/user/lmstudio/"]
+title: "MLX"
+description: "Deployment on Apple Metal"
 icon: "rocket_launch"
 date: "2026-02-11T11:11:00+01:00"
-lastmod: "2026-02-17T15:11:45+01:00"
+lastmod: "2026-12-17T15:11:45+01:00"
 toc: true
 tags: ["Users"]
 categories: ["guides"]
 author: "Apertus Project"
 ---
 
-Get LM Studio for free by navigating to the official website: <https://lmstudio.ai/> (not open source), or use the tools available in the GitHub repositories: <https://github.com/lmstudio-ai> (MIT license) to run local AI models privately on your computer. Configuration defaults for Apertus can be found in the LM Studio hub: <https://lmstudio.ai/swiss-ai>
+MLX is Apple's open-source array framework for machine learning, built by Apple's ML research team and designed specifically for Apple silicon (M-series chips).
+
+There are several command-line, desktop and server tools for working with this format. We currently cover just one option here.
+
+
+# LM Studio
+
+Get LM Studio for free by navigating to the official website: <https://lmstudio.ai/> **(not open source)**, or use the tools available in the GitHub repositories: <https://github.com/lmstudio-ai> (MIT license) to run local AI models privately on your computer. Configuration defaults for Apertus can be found in the LM Studio hub: <https://lmstudio.ai/swiss-ai>
 
 ## Installation
 
