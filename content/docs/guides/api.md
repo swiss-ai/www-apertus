@@ -1,15 +1,23 @@
 ---
-aliases: ["/docs/guides/apertus-1-0/openwebui/"]
-title: "Open WebUI"
-description: "Instructions for users of Apertus"
+aliases: ["/docs/user/openwebui/"]
+title: "API"
+description: "Instructions for connecting to Apertus through an API"
 icon: "rocket_launch"
 date: "2026-02-11T11:11:00+01:00"
-lastmod: "2026-02-17T15:11:45+01:00"
+lastmod: "2026-12-17T15:11:45+01:00"
 toc: true
 tags: ["Users"]
 categories: ["guides"]
 author: "Apertus Project"
 ---
+
+
+On this page we provide some information for using Apertus models through an API. You can find a list of providers in our [Getting Started](/pages/get-started/) page that offer this.
+
+Stay tuned as we add support information for other desktop and open source software here soon.
+
+
+# Open WebUI
 
 [**Open WebUI**](https://github.com/open-webui/open-webui) is a self-hosted, ChatGPT-style interface. As long as a serving API is OpenAI-compatible, you can point a local Open WebUI instance at a cloud endpoint and chat with models like Apertus. This is a friendly UI that lets you chat with your models without needing to know the details of the API. It is also a popular choice for institutions and small to medium-sized teams.
 

@@ -34,7 +34,7 @@ title: "Get Started"
     <span class="badge badge-swiss">Switzerland</span>
     <span class="badge badge-free">Per-token</span>
   </a>
-  <a href="https://documentation.kvant.cloud/maas/active-models/#active-models" class="card" target="_blank">
+  <a href="https://phoeniqs.com/en/ai/phoeniqs-ai-model-service" class="card" target="_blank">
       <img src="/images/logos/phoenix_techologies-logo.webp" alt="Logo" class="card-logo card-logo-left">
     <h4>Phoeniqs</h4>
     <p>Enterprise-scale AI platform</p>

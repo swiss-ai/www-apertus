@@ -1,10 +1,10 @@
 ---
-aliases: ["/docs/guides/apertus-1-0/llamafile/"]
-title: "Llamafile" 
-description: "Instructions for users of Apertus"
+aliases: ["/docs/user/llamafile/"]
+title: "Llama.cpp" 
+description: "Instructions for deploying Apertus"
 icon: "rocket_launch"
 date: "2026-06-11T11:11:00+01:00"
-lastmod: "2026-09-03T15:11:45+01:00"
+lastmod: "2026-12-17T15:11:45+01:00"
 toc: true
 tags: ["Users"]
 categories: ["guides"]
@@ -12,9 +12,14 @@ author: "Apertus Project"
 ---
 
 
-[Llamafiles](https://docs.mozilla.ai/llamafile) are open-source AI models packaged as a single file, that runs on your laptop, offline.
+[llama.cpp](https://github.com/ggerganov/llama.cpp) enables **offline, cross-platform inference** with minimal setup: no Python, CUDA, or complex dependencies required. 
 
-Built on top of [llama.cpp](https://github.com/ggerganov/llama.cpp), this enables **offline, cross-platform inference** with minimal setup: no Python, CUDA, or complex dependencies required. A Llamafile bundles:
+There are many apps that support this format, notably the [Jan.ai](https://jan.ai) open source desktop client. 
+
+
+# Llamafile
+
+[Llamafiles](https://docs.mozilla.ai/llamafile) are open-source AI models packaged as a single file, that runs on your laptop, offline. A Llamafile bundles:
 
 - The model weights (quantized for efficiency).
 - The inference engine (llama.cpp).
@@ -54,7 +59,7 @@ chmod +x llamafile
 ./llamafile --model /path/to/apertus-8b.gguf --out apertus.llamafile
 ```
 
-See our [ollama page](/docs/user/ollama/) for some recommended GGUF builds.
+See our [GGUF page](gguf.md) for recommended GGUF builds.
 
 ### **Resources**
 
