@@ -94,8 +94,6 @@ Based on the location you choose, you can check the current quota with the follo
 az vm list-usage --location "${LOCATION}" --query "[?name.value=='StandardNCADSA100v4Family']" -o table
 ```
 
-![Azure VM Quota Result](../assets/images/azure-virtual-machine-quota.png)
-
 Check that the `Limit` value is at least **24** for `Standard_NC24ads_A100_v4` (Apertus 8B) and at least **96** for `Standard_NC96ads_A100_v4` (Apertus 70B).
 
 ### Clone the Repository

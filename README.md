@@ -6,10 +6,10 @@ See the [Code of Conduct](CONDUCT.md) for all contributors to the Apertus projec
 
 ## Tech Stack
 
-- **[Hugo](https://gohugo.io/)** (v0.140+, extended) - Static site generator
-- **[Bootstrap 5](https://getbootstrap.com/)** - CSS framework (loaded via CDN)
-- **[Lotus Docs](https://lotusdocs.dev/)** - Hugo theme (customized)
-- **GitHub Actions** - CI/CD deployment to GitHub Pages
+- **[Hugo](https://gohugo.io/)** (v0.146+, extended) - Static site generator
+- **[Bootstrap 5](https://getbootstrap.com/)** - CSS framework for the marketing pages (compiled stylesheet vendored in `assets/css/site.css`, JS loaded via CDN)
+- **[Hextra](https://imfing.github.io/hextra/)** - Hugo theme for the `/docs/` section
+- **GitHub Actions** - CI/CD deployment via FTP
 
 ## Prerequisites
 
@@ -53,7 +53,7 @@ Then open [http://localhost:1313](http://localhost:1313)
    go version
    ```
 
-2. **Install Hugo Extended** (must be extended version for Sass):
+2. **Install Hugo Extended:**
    ```bash
    # Ubuntu - download .deb
    wget https://github.com/gohugoio/hugo/releases/download/v0.142.0/hugo_extended_0.142.0_linux-amd64.deb
@@ -85,7 +85,7 @@ The site will automatically reload when you make changes.
 - Ensure `layouts/partials/` directory exists (not `_partials`)
 
 **Theme header/SVG "Layer_1" appearing**
-- Ensure `layouts/_default/baseof.html` exists to override the Lotus Docs theme's base template
+- Docs pages use the Hextra theme; their base template is `layouts/docs/baseof.html` (a vendored copy of Hextra's baseof with renamed partial calls)
 
 **Hugo modules not downloading**
 - Run `hugo mod get -u` to update modules
