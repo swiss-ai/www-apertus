@@ -4,7 +4,7 @@ title: "Get Started"
 
 ## Community Showcase 
 
-<p>
+<p class="section-intro">
   Visit the <a href="/pages/get-started">Get Started</a> page for a list of inference providers.
   Our <a href="/docs/quickstart/">Quickstart</a> has technical information
   on downloading Apertus models to your own computer, and on how to contribute. 

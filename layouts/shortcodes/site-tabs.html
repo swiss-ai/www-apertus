@@ -1,44 +1,47 @@
 {{/*
-  tabs shortcode
+  site-tabs shortcode
 
   Theme-aware tabs container using Bootstrap nav-tabs.
 
-  This shortcode is designed to work with a companion `tab` shortcode
+  Named `site-tabs` (not `tabs`) so it does not shadow the Hextra theme's
+  own `tabs` shortcode on /docs pages.
+
+  This shortcode is designed to work with a companion `site-tab` shortcode
   that collects individual tab definitions into `.Page.Scratch`. The
-  `tabs` shortcode then renders the full nav + tab content using those
+  `site-tabs` shortcode then renders the full nav + tab content using those
   definitions.
 
   --------------------------------------------------------------------
-  Example usage (with a `tab` shortcode implemented separately):
+  Example usage (with the `site-tab` shortcode):
 
-    {{< tabs name="audiences" class="mt-4" >}}
+    {{< site-tabs name="audiences" class="mt-4" >}}
 
-      {{% tab group="audiences" name="users" title="Users" active="true" %}}
+      {{% site-tab group="audiences" name="users" title="Users" active="true" %}}
       ### Start Using Apertus Today
 
       - **Try the Demo** at [PublicAI.co](https://publicai.co)
       - Explore common **use cases** and scenarios
-      {{% /tab %}}
+      {{% /site-tab %}}
 
-      {{% tab group="audiences" name="developers" title="Developers" %}}
+      {{% site-tab group="audiences" name="developers" title="Developers" %}}
       ### Build with Apertus
 
       - Download models from **Hugging Face**
       - Integrate via **API** and deployment guides
-      {{% /tab %}}
+      {{% /site-tab %}}
 
-      {{% tab group="audiences" name="researchers" title="Researchers" %}}
+      {{% site-tab group="audiences" name="researchers" title="Researchers" %}}
       ### Advance the Science
 
       - Access **research papers**, **benchmarks**, and **training data**
-      {{% /tab %}}
+      {{% /site-tab %}}
 
-    {{< /tabs >}}
+    {{< /site-tabs >}}
 
-  The `tab` shortcode (not defined here) is expected to:
+  The `site-tab` shortcode pushes tab definitions into `.Page.Scratch`:
 
     - Read params:
-        group  : string, must match the `name` used by this `tabs` container
+        group  : string, must match the `name` used by this `site-tabs` container
         name   : string, unique per tab within the group (used to build IDs)
         title  : string, tab label
         active : optional, "true"/"1" marks the default active tab
@@ -67,7 +70,7 @@
       {{- .Page.Scratch.Set $tabsKey $tabs -}}
 
   --------------------------------------------------------------------
-  Parameters (tabs container):
+  Parameters (site-tabs container):
 
     - name       : string, required to group tabs and construct IDs.
                    Default: "tabs".
@@ -78,13 +81,13 @@
 
   Behavior:
 
-    - Evaluates `.Inner` first to allow nested `tab` shortcodes to
+    - Evaluates `.Inner` first to allow nested `site-tab` shortcodes to
       push their definitions into `.Page.Scratch`.
     - Reads the slice of tab definitions from `.Page.Scratch` using
       key "tabs-<name>".
     - Renders a Bootstrap nav-tabs header and corresponding tab panes.
     - Clears the scratch key afterwards to avoid leaking state across
-      multiple uses of `tabs` on the same page.
+      multiple uses of `site-tabs` on the same page.
 */}}
 
 {{- $page := .Page -}}
@@ -96,7 +99,7 @@
 
 {{- $tabsKey := printf "tabs-%s" $name -}}
 
-{{/* Ensure inner shortcodes (e.g. `tab`) are evaluated to populate Scratch. */}}
+{{/* Ensure inner shortcodes (e.g. `site-tab`) are evaluated to populate Scratch. */}}
 {{- $_ := .Inner -}}
 
 {{- $tabs := $page.Scratch.Get $tabsKey | default (slice) -}}

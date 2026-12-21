@@ -4,7 +4,7 @@ date: 2026-11-26T20:00:00+01:00
 draft: false
 author: "ETH EPFL CSCS"
 tags: ["Apertus", "Community", "Event"]
-featured_image: "IMG_20261126_110617803s.jpeg"
+featured_image: "IMG_20261126_110716063.jpg"
 summary: "A Day of Collaboration, Innovation and Open‑Source Impact"
 comments: false
 ---

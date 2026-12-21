@@ -1,12 +1,12 @@
 ---
 title: "Exoscale" 
-description: "Instructions for users of Apertus"
+description: "Instructions for deployment of Apertus"
 icon: "rocket_launch"
 date: "2026-09-24T11:11:00+01:00"
 lastmod: "2026-09-24T15:11:45+01:00"
 toc: true
 tags: ["Users"]
-categories: ["guides"]
+categories: ["deploy"]
 author: "Apertus Project"
 ---
 

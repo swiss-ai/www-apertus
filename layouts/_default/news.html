@@ -2,7 +2,7 @@
 <main>
   {{/* Navbar */}}
   {{ if not .Params.subscribe }}
-    {{ partial "navbar.html" }}
+    {{ partial "navbar.html" . }}
   {{ else }}
     {{ partial "hero.html" }}
     {{ partial "newsletter.html" }}

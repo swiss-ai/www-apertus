@@ -6,7 +6,7 @@ This file provides guidance to automation tools and agents when working with cod
 
 ### Prerequisites
 - **Go** (v1.21 or later) - Required for Hugo modules
-- **Hugo Extended** (v0.140 or later) - Required for Sass processing
+- **Hugo Extended** (v0.146 or later) - Required by the Hextra theme
 
 ### Common Commands
 
@@ -35,7 +35,12 @@ hugo new <section>/<filename>.md
 
 ## Project Architecture
 
-This is a Hugo static website using the Lotus Docs theme. The structure follows standard Hugo conventions:
+This is a Hugo static website with two distinct layout systems:
+
+1. **Custom Bootstrap-based layouts** (project-owned) for the homepage, articles, and marketing pages
+2. **The Hextra theme** for the `content/docs/` documentation section
+
+The structure follows standard Hugo conventions:
 
 ### Content Structure
 - `content/` - Markdown content files
@@ -76,29 +81,35 @@ Content here.
 
 ### Cards
 ```markdown
-{{< cards cols="2" >}}
-{{< card title="Card Title" href="/link" >}}
+{{< site-cards cols="2" >}}
+{{< site-card title="Card Title" href="/link" >}}
 Card description.
-{{< /card >}}
-{{< /cards >}}
+{{< /site-card >}}
+{{< /site-cards >}}
 ```
 
 ### Tabs
 ```markdown
-{{< tabs name="example" >}}
-{{% tab name="tab1" title="First Tab" %}}
+{{< site-tabs name="example" >}}
+{{% site-tab name="tab1" title="First Tab" %}}
 Tab content here.
-{{% /tab %}}
-{{% tab name="tab2" title="Second Tab" %}}
+{{% /site-tab %}}
+{{% site-tab name="tab2" title="Second Tab" %}}
 More content.
-{{% /tab %}}
-{{< /tabs >}}
+{{% /site-tab %}}
+{{< /site-tabs >}}
 ```
+
+Note: these shortcodes are prefixed `site-` so they do not shadow the same-named shortcodes provided by the Hextra theme on `/docs/` pages.
 
 ## Theme
 
-The site uses the [Lotus Docs](https://lotusdocs.dev/) theme imported as a Hugo module. The base template in `layouts/_default/baseof.html` overrides the theme's default template to customize the site's appearance.
+The `/docs/` documentation section uses the [Hextra](https://imfing.github.io/hextra/) theme imported as a Hugo module. Docs pages resolve to `layouts/docs/baseof.html`, a vendored copy of Hextra's base template in which the `head.html`, `navbar.html` and `footer.html` partial calls are renamed to `layouts/partials/hextra/*.html` — this prevents them from colliding with the project's own partials of the same names, which the custom site layout relies on.
+
+Everything outside `/docs/` is rendered by the project's own templates in `layouts/_default/` and `layouts/home.html`, styled by Bootstrap 5. The Bootstrap stylesheet is vendored pre-compiled at `assets/css/site.css` (originally produced by the former Lotus Docs theme's Sass pipeline; there is no Sass compilation in this project anymore) and Bootstrap JS is loaded from a CDN in `layouts/_default/baseof.html`.
+
+When upgrading Hextra (`hugo mod get -u github.com/imfing/hextra`), re-compare `layouts/docs/baseof.html` and `layouts/partials/hextra/*` against the theme's `layouts/baseof.html` and `layouts/_partials/*.html`.
 
 ## Deployment
 
-The site is automatically deployed to GitHub Pages via GitHub Actions when changes are pushed to the `main` branch. The build output is generated in the `public/` directory.
+The site is built and deployed to the production web host via FTP by GitHub Actions when changes are pushed to the `main` branch. The build output is generated in the `public/` directory.

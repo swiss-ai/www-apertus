@@ -1,24 +1,18 @@
 ---
 title: "Featherless.ai" 
-description: "Instructions for users of Apertus"
+description: "Instructions for deployment of Apertus"
 icon: "rocket_launch"
 date: "2026-09-11T11:11:00+01:00"
 lastmod: "2026-09-17T15:11:45+01:00"
 toc: true
 tags: ["Users"]
-categories: ["guides"]
+categories: ["deploy"]
 author: "Apertus Project"
 ---
 
 Featherless.ai launched the [Open world](https://featherless.ai/openworld) campaign in 2026, hosting various versions of [Apertus models](https://featherless.ai/models?v=c&query=apertus) on their platform. 
 
-They have generously provided starter keys for recent hackathons at the EPFL and ETHZ - contact us if you would also like to get additional support for your event.
-
 The following instructions are based on the [Quickstart guide](https://featherless.ai/docs/quickstart-guide) in the official Featherless.ai documentation. See also the [Zero to AI blog post](https://featherless.ai/blog/zero-to-ai-deploying-language-models-without-the-infrastructure-headache).
-
-> Our goal is to make all AI models available for serverless inference and we’ve started with large language models (e.g. Qwen, Llama, Mistral, DeepSeek, RWKV). We provide inference via API to a continually expanding library of open-weight models, including the most popular models for role-playing, creative writing, coding assistance, and more.
-
-![Screenshot from Featherless AI](/images/guides/featherless-model.png)
 
 The API interface is OpenAI compatible, meaning any client program that works with OpenAI as an AI/inference provider can be reconfigured with little effort:
 
@@ -26,6 +20,8 @@ The API interface is OpenAI compatible, meaning any client program that works wi
 2.  Get your API key from the [dashboard](https://featherless.ai/account/api-keys)
 3.  Search for the Apertus model you want to use on the [model page](https://featherless.ai/models?v=c&query=apertus)
 4.  Make your first call using the OpenAI or Featherless API as in the snippets below.
+
+![Screenshot from Featherless AI](/images/guides/featherless-model.png)
 
 ## OpenAI SDK
 

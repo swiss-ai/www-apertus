@@ -1,20 +1,16 @@
 ---
 title: "Microsoft Azure"
-description: "Instructions for users of Apertus"
+description: "Instructions for deployment of Apertus"
 icon: "rocket_launch"
 date: "2026-09-07T11:11:00+01:00"
 lastmod: "2026-09-07T15:11:45+01:00"
 toc: true
 tags: ["Users"]
-categories: ["guides"]
+categories: ["deploy"]
 author: "Apertus Project"
 ---
 
-`DRAFT` _THIS DOCUMENT IS A WORK IN PROGRESS_
-
-This guide will help you get up and running with the Apertus models on Microsoft Azure.
-
-Deploying Apertus currently requires a customized vLLM container or environment. Since Apertus 1.5 introduces a novel multimodal architecture for native image and audio processing. The engineering team provides pre-built Docker images and custom forks of [vLLM](/docs/guides/vllm) and [Transformers](/docs/guides/transformers) that you can use.
+This guide will help you get up and running with the Apertus models on Microsoft Azure. Deploying Apertus currently requires a customized vLLM container or environment. Since Apertus 1.5 introduces a novel multimodal architecture for native image and audio processing. The engineering team provides pre-built Docker images and custom forks of [vLLM](/docs/guides/vllm) and [Transformers](/docs/guides/transformers) that you can use.
 
 The following guide is based on the [Azure Samples Swiss LLM Quickstart](https://github.com/Azure-Samples/swiss-llm-quickstart/blob/main/azure-virtual-machine/README.md) (MIT license) developed by [Francesco Sodano](https://github.com/francesco-sodano) and [Dominique Broeglin](https://github.com/dbroeglin) at Microsoft.
 
@@ -93,8 +89,6 @@ Based on the location you choose, you can check the current quota with the follo
 ```bash
 az vm list-usage --location "${LOCATION}" --query "[?name.value=='StandardNCADSA100v4Family']" -o table
 ```
-
-![Azure VM Quota Result](../assets/images/azure-virtual-machine-quota.png)
 
 Check that the `Limit` value is at least **24** for `Standard_NC24ads_A100_v4` (Apertus 8B) and at least **96** for `Standard_NC96ads_A100_v4` (Apertus 70B).
 
