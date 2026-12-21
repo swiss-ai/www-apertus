@@ -1,27 +1,30 @@
 {{/*
-  cards shortcode
+  site-cards shortcode
 
   Theme-aware container for a group of card components.
 
+  Named `site-cards` (not `cards`) so it does not shadow the Hextra theme's
+  own `cards` shortcode on /docs pages.
+
   This shortcode is designed to work with the Bootstrap-based
   layout. It provides a responsive Bootstrap grid row and expects the
-  inner content (typically `card` shortcodes) to render individual cards.
+  inner content (typically `site-card` shortcodes) to render individual cards.
 
   Basic usage:
 
-    {{< cards >}}
-      {{< card title="Download Models" icon="cloud_download" href="https://huggingface.co/swiss-ai" >}}
+    {{< site-cards >}}
+      {{< site-card title="Download Models" icon="cloud_download" href="https://huggingface.co/swiss-ai" >}}
       Access both 8B and 70B models on Hugging Face with free download options.
-      {{< /card >}}
+      {{< /site-card >}}
 
-      {{< card title="Try the Demo" icon="rocket_launch" href="https://publicai.co" >}}
+      {{< site-card title="Try the Demo" icon="rocket_launch" href="https://publicai.co" >}}
       Experience Apertus through our interactive chat and API interface at PublicAI.co.
-      {{< /card >}}
+      {{< /site-card >}}
 
-      {{< card title="Read the Docs" icon="menu_book" href="/docs/" >}}
+      {{< site-card title="Read the Docs" icon="menu_book" href="/docs/" >}}
       Comprehensive documentation for deployment, fine-tuning, and integration.
-      {{< /card >}}
-    {{< /cards >}}
+      {{< /site-card >}}
+    {{< /site-cards >}}
 
   Parameters:
 
@@ -44,11 +47,11 @@
   Notes:
 
     - This shortcode **does not** wrap each card in its own column.
-      The inner `card` shortcode should be updated to emit `col-*` classes
+      The inner `site-card` shortcode emits `col-*` classes
       (for example: `col-12 col-md-6 col-lg-4`) so that Bootstrap can lay
       out the grid correctly.
 
-      A typical `card` shortcode implementation would be something like:
+      A typical card shortcode implementation would be something like:
 
         <div class="col-12 col-md-6 col-lg-4 d-flex">
           <div class="card h-100">...</div>

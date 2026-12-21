@@ -81,24 +81,26 @@ Content here.
 
 ### Cards
 ```markdown
-{{< cards cols="2" >}}
-{{< card title="Card Title" href="/link" >}}
+{{< site-cards cols="2" >}}
+{{< site-card title="Card Title" href="/link" >}}
 Card description.
-{{< /card >}}
-{{< /cards >}}
+{{< /site-card >}}
+{{< /site-cards >}}
 ```
 
 ### Tabs
 ```markdown
-{{< tabs name="example" >}}
-{{% tab name="tab1" title="First Tab" %}}
+{{< site-tabs name="example" >}}
+{{% site-tab name="tab1" title="First Tab" %}}
 Tab content here.
-{{% /tab %}}
-{{% tab name="tab2" title="Second Tab" %}}
+{{% /site-tab %}}
+{{% site-tab name="tab2" title="Second Tab" %}}
 More content.
-{{% /tab %}}
-{{< /tabs >}}
+{{% /site-tab %}}
+{{< /site-tabs >}}
 ```
+
+Note: these shortcodes are prefixed `site-` so they do not shadow the same-named shortcodes provided by the Hextra theme on `/docs/` pages.
 
 ## Theme
 

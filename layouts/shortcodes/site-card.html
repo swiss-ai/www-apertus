@@ -1,39 +1,42 @@
 {{/*
-  card shortcode
+  site-card shortcode
 
   Theme-aware card component that emits Bootstrap grid + card markup.
 
-  This shortcode is designed to be used inside the `cards` shortcode, which
-  provides the surrounding Bootstrap `row`. Each `card` renders a column
-  (`col-*`) wrapper plus the inner `.card` element.
+  Named `site-card` (not `card`) so it does not shadow the Hextra theme's
+  own `card` shortcode on /docs pages.
+
+  This shortcode is designed to be used inside the `site-cards` shortcode,
+  which provides the surrounding Bootstrap `row`. Each `site-card` renders
+  a column (`col-*`) wrapper plus the inner `.card` element.
 
   Basic usage:
 
-    {{< cards >}}
-      {{< card
+    {{< site-cards >}}
+      {{< site-card
           title="Download Models"
           icon="cloud_download"
           href="https://huggingface.co/swiss-ai"
       >}}
       Access both 8B and 70B models on Hugging Face with free download options.
-      {{< /card >}}
+      {{< /site-card >}}
 
-      {{< card
+      {{< site-card
           title="Try the Demo"
           icon="rocket_launch"
           href="https://publicai.co"
       >}}
       Experience Apertus through our interactive chat and API interface.
-      {{< /card >}}
+      {{< /site-card >}}
 
-      {{< card
+      {{< site-card
           title="Read the Docs"
           icon="menu_book"
           href="/docs/"
       >}}
       Comprehensive documentation for deployment, fine-tuning, and integration.
-      {{< /card >}}
-    {{< /cards >}}
+      {{< /site-card >}}
+    {{< /site-cards >}}
 
   Parameters:
 

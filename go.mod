@@ -1,4 +1,4 @@
-module github.com/loleg/hello-lotus
+module github.com/swiss-ai/www-apertus
 
 go 1.27.2
 
