@@ -7,10 +7,8 @@ title: "Get Started"
 
 <p class="section-intro">
 Production-ready hosting is available now from Swiss and international providers. 
-Our <a href="/docs/quickstart/">Quickstart</a> has technical information
-on downloading Apertus models to your own computer. 
-Visit our <b><a href="/pages/get-showcase">Community Showcase</a></b> for a list of example applications, 
-and please contact us to get featured here:</p>
+The <a href="/docs/deploy">deployment guides</a> cover other cloud services.
+Visit our <a href="/pages/get-showcase">Community Showcase</a> for applications.</p>
 
 <div class="card-grid">
   <a href="https://docs.cloud.swisscom.ch/guide/cloud-services/aip/models/apertus-1_5_70B" class="card" target="_blank">
@@ -70,11 +68,7 @@ and please contact us to get featured here:</p>
 </div>
 
 <center>
-    <a href="/pages/get-usecase" class="btn btn-lg px-4 py-3" style="background-color: #227; color: white; border-radius: 8px; border-color: #d1d5db;">
-      Open use cases list
+    <a href="/pages/get-showcase" class="btn btn-lg px-4 py-3" style="background-color: #227; color: white; border-radius: 8px; border-color: #d1d5db;">
+      Open Community Showcase 
     </a>
 </center>
-
-<p>
-    Please consult our <a href="/articles/2026-09-apertus-1-5-ga/#general-availability">Inference Ecosystem</a> post for an overview. The <a href="/docs/deploy">deployment guides</a> cover more providers.
-</p>

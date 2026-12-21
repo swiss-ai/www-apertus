@@ -75,29 +75,17 @@ title: "Get Started"
     </p>
   </a>
 
-  <a href="https://huggingface.co/spaces/swiss-ai/apertus-mini-webgpu" class="card">
-    <img src="/images/logos/huggingface_logo-noborder.svg" alt="Hugging Face logo" class="card-logo">
-    <h4>Hugging Face</h4>
-    <p>
-      Try Apertus Mini running in your browser, with a web chat based on Transformers.js and WebGPU.
-    </p>
-  </a>
-
-  <a href="https://oss.zuericitygpt.ch/" class="card">
-    <img src="/images/showcase/zuericitygpt-robot.png" alt="ZüriCityGPT" class="card-logo">
-    <h4>ZüriCityGPT OSS</h4>
-    <p>A RAG Chatbot demo developed by Liip to ask questions about city laws with the Apertus model.</p>
-  </a>
-
 </div>
 
 <center>
     <a href="/pages/get-usecase" class="btn btn-lg px-4 py-3" style="background-color: #227; color: white; border-radius: 8px; border-color: #d1d5db;">
-      Open use cases list
+      Open full use cases list
     </a>
 </center>
 
+<hr>
 <p class="section-intro">
   Would you like to see your Apertus project here? 
   <a href="/showcase" target="_blank">Let us know.</a><br/>
-  Read how we <a href="/docs/tech/showcase/">evaluate and promote</a> community projects.</p>
+  Read how we <a href="/docs/tech/showcase/">evaluate and promote</a> community projects.
+</p>
