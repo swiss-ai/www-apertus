@@ -11,4 +11,4 @@ images: []
 
 In this section, you can find information on connecting to the Apertus model from various cloud providers. 
 
-We are happy to get contributions in this documentation space, please see the [README on GitHub](https://github.com/swiss-ai/www-apertus/blob/main/README.md) for details.
+We are happy to get contributions in this documentation space, please see the [CONTRIBUTE on GitHub](https://github.com/swiss-ai/www-apertus/blob/main/CONTRIBUTE.md) for details.

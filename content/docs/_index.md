@@ -18,7 +18,7 @@ Welcome to the Apertus online documentation, currently organized according to th
 - **[Contributing](/docs/tech/)** — evaluations, fine-tuning, safety and other details
 - **[FAQ](/docs/faq/)** — frequently asked questions
 
-We are happy to get contributions to this documentation space: please see the [README on GitHub](https://github.com/swiss-ai/www-apertus/blob/main/README.md) for details.
+We are happy to get contributions to this documentation space: please see the [CONTRIBUTE on GitHub](https://github.com/swiss-ai/www-apertus/blob/main/CONTRIBUTE.md) for details.
 
 ---
 

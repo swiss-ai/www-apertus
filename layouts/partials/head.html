@@ -5,8 +5,8 @@
     <meta name="robots" content="noindex">
     {{- end }}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {{- $pageDescription := .Site.Params.description }}
-    {{- if eq .Section "articles" }}{{ $pageDescription = .Params.summary }}{{ end }}
+    {{- $pageDescription := .Description }}
+    {{- if eq .Section "articles" }}{{ $pageDescription = .RawSummary }}{{ end }}
     {{ with $pageDescription }}<meta name="description" content="{{ . }}">{{ end }}
     <!-- Open Graph / Twitter share cards -->
     {{- $ogTitle := .Site.Title }}
