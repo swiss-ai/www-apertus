@@ -14,9 +14,9 @@ We are building this with reference to the [Hugging Face](https://huggingface.co
 
 Please note: __following this guide does not guarantee__ that your dataset will be included in Apertus training runs.
 
-# Open Dataset Publishing Guide
-
 ---
+
+# Open Dataset Publishing Guide
 
 ## 1. Before You Start
 
@@ -108,8 +108,6 @@ Include the following sections in your `README.md`:
 [Your email or a link to a support channel.]
 ```
 
----
-
 ## 3. Publishing on Hugging Face
 
 Create a New Repository
@@ -134,8 +132,6 @@ Publish
 
 1. Click **"Publish"** to make your dataset publicly available.
 2. Share the link with your network and the Apertus community!
-
----
 
 ## 4. Alternative Platforms
 
