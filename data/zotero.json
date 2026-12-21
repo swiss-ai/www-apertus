@@ -2,40 +2,45 @@
   "meta": {
     "group": 6385576,
     "collection": "Apertus - Citations, Apertus - Our papers",
-    "count": 67,
+    "count": 71,
     "source": "https://api.zotero.org/groups/6385576/collections/DUZF2TKD/items/top?format=json\u0026limit=100\u0026start=0",
-    "generated": "2026-11-30T16:54:19Z"
+    "generated": "2026-12-21T14:24:19Z"
   },
   "collections": [
     {
       "key": "DUZF2TKD",
       "name": "Apertus - Citations",
-      "numItems": 33
+      "numItems": 34
     },
     {
       "key": "DASRBNM5",
       "name": "Apertus - Our papers",
-      "numItems": 34
+      "numItems": 37
     },
     {
       "key": "SPGATXGQ",
       "name": "Architecture",
-      "numItems": 6
+      "numItems": 7
     },
     {
       "key": "4JHBTCTW",
       "name": "Benchmarks",
-      "numItems": 24
+      "numItems": 25
     },
     {
       "key": "64C5FGVG",
       "name": "Community",
-      "numItems": 8
+      "numItems": 9
     },
     {
       "key": "5YCAXVQ2",
       "name": "Compliance",
-      "numItems": 5
+      "numItems": 6
+    },
+    {
+      "key": "7MEX2DJJ",
+      "name": "Data",
+      "numItems": 12
     },
     {
       "key": "P63FVJ9F",
@@ -45,7 +50,7 @@
     {
       "key": "S3BV32W3",
       "name": "Multilingualism",
-      "numItems": 18
+      "numItems": 19
     },
     {
       "key": "TH6GFZUG",
@@ -60,12 +65,12 @@
     {
       "key": "HN3XVPLV",
       "name": "References",
-      "numItems": 19
+      "numItems": 21
     },
     {
       "key": "ED33J6LM",
       "name": "Safety",
-      "numItems": 21
+      "numItems": 22
     },
     {
       "key": "C6END985",
@@ -78,12 +83,124 @@
       "numItems": 21
     },
     {
+      "key": "V8DB83FX",
+      "name": "Tasks",
+      "numItems": 1
+    },
+    {
       "key": "I3I5KNKS",
       "name": "Training",
-      "numItems": 15
+      "numItems": 19
     }
   ],
   "items": [
+    {
+      "key": "H89ULT9B",
+      "version": 1792,
+      "library": {
+        "type": "group",
+        "id": 6385576,
+        "name": "Apertus",
+        "links": {
+          "alternate": {
+            "href": "https://www.zotero.org/groups/apertus",
+            "type": "text/html"
+          }
+        }
+      },
+      "links": {
+        "self": {
+          "href": "https://api.zotero.org/groups/6385576/items/H89ULT9B",
+          "type": "application/json"
+        },
+        "alternate": {
+          "href": "https://www.zotero.org/groups/apertus/items/H89ULT9B",
+          "type": "text/html"
+        }
+      },
+      "meta": {
+        "createdByUser": {
+          "id": 2386409,
+          "username": "loleg",
+          "name": "Oleg Lavrovsky",
+          "links": {
+            "alternate": {
+              "href": "https://www.zotero.org/loleg",
+              "type": "text/html"
+            }
+          }
+        },
+        "creatorSummary": "Domenichelli et al.",
+        "parsedDate": "2026-11-27",
+        "numChildren": 3
+      },
+      "data": {
+        "key": "H89ULT9B",
+        "version": 1792,
+        "itemType": "preprint",
+        "title": "Linguistic Features of Local Geometry in Language Models",
+        "creators": [
+          {
+            "creatorType": "author",
+            "firstName": "Lucia",
+            "lastName": "Domenichelli"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Iuri",
+            "lastName": "Macocco"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Dominique",
+            "lastName": "Brunato"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Felice",
+            "lastName": "Dell'Orletta"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Marco",
+            "lastName": "Baroni"
+          }
+        ],
+        "abstractNote": "Intrinsic dimensionality (ID) describes the effective complexity of language-model representations, but dataset-level estimates obscure variation across individual inputs and make it difficult to examine multiple linguistic properties jointly. We address this limitation by estimating pointwise ID relative to a fixed reference set and relating it to interpretable surface, morphosyntactic, and syntactic features. Across Pythia, Qwen, and Apertus, compact linguistic profiles predict pointwise ID at every analysed depth, with the strongest relationship consistently emerging in intermediate layers. Early-layer geometry is more closely associated with surface properties, whereas nominal composition, pronouns, subject dependencies, and verbal structure become more prominent at intermediate and later depths. These patterns persist across ID estimators, neighbourhood sizes, and controls for input length and lexical frequency. Our findings show that variation in local representation geometry hidden by dataset-level summaries is systematically associated with the linguistic properties of individual inputs.",
+        "genre": "",
+        "repository": "arXiv",
+        "archiveID": "arXiv:2611.37257",
+        "place": "",
+        "date": "2026-11-27",
+        "series": "",
+        "seriesNumber": "",
+        "DOI": "10.48550/arXiv.2611.37257",
+        "citationKey": "",
+        "url": "http://arxiv.org/abs/2611.37257",
+        "accessDate": "2026-12-08T07:23:51Z",
+        "archive": "",
+        "archiveLocation": "",
+        "shortTitle": "",
+        "language": "",
+        "libraryCatalog": "arXiv.org",
+        "callNumber": "",
+        "rights": "",
+        "extra": "arXiv:2611.37257 [cs.CL]",
+        "tags": [
+          {
+            "tag": "Computer Science - Computation and Language",
+            "type": 1
+          }
+        ],
+        "collections": [
+          "DUZF2TKD",
+          "S3BV32W3"
+        ],
+        "relations": {},
+        "dateAdded": "2026-12-08T07:23:51Z",
+        "dateModified": "2026-12-08T07:23:51Z"
+      }
+    },
     {
       "key": "HIYISRG8",
       "version": 1692,
@@ -4929,6 +5046,414 @@
       }
     },
     {
+      "key": "7XSB6XWC",
+      "version": 1918,
+      "library": {
+        "type": "group",
+        "id": 6385576,
+        "name": "Apertus",
+        "links": {
+          "alternate": {
+            "href": "https://www.zotero.org/groups/apertus",
+            "type": "text/html"
+          }
+        }
+      },
+      "links": {
+        "self": {
+          "href": "https://api.zotero.org/groups/6385576/items/7XSB6XWC",
+          "type": "application/json"
+        },
+        "alternate": {
+          "href": "https://www.zotero.org/groups/apertus/items/7XSB6XWC",
+          "type": "text/html"
+        }
+      },
+      "meta": {
+        "createdByUser": {
+          "id": 2386409,
+          "username": "loleg",
+          "name": "Oleg Lavrovsky",
+          "links": {
+            "alternate": {
+              "href": "https://www.zotero.org/loleg",
+              "type": "text/html"
+            }
+          }
+        },
+        "creatorSummary": "Xu",
+        "parsedDate": "2025-08-29",
+        "numChildren": 0
+      },
+      "data": {
+        "key": "7XSB6XWC",
+        "version": 1918,
+        "itemType": "thesis",
+        "title": "Quantifying Training Data Retention in Large Language Models: An Analysis of Pretraining Factors and Mitigation Strategies",
+        "creators": [
+          {
+            "creatorType": "author",
+            "firstName": "Yixuan",
+            "lastName": "Xu"
+          }
+        ],
+        "abstractNote": "Large language models (LLMs) have demonstrated remarkable capabilities but face a significant challenge: inadvertently memorizing portions of their training data. This memorization raises serious concerns about privacy and potential copyright violations. Most existing efforts to address this issue are reactive, filtering model outputs or fine-tuning after problematic content has been encoded into the model. This thesis takes a proactive approach by investigating methods to control memorization during the pretraining phase. The study leverages Goldfish Loss, an innovative modification to the training objective designed to discourage verbatim memorization of long sequences like copyrighted documents. This thesis compares two experimental conditions: Dense Gutenberg (extreme data repetition) and Sparse Gutenberg (sparse text inclusion). The experiments uncover a critical phenomenon dubbed the Offset Effect, revealing that minor shifts in a prompt’s starting position can dramatically alter whether a model reproduces memorized text. The study reveals a connection between memorization and text degradation. When models cannot retrieve memorized content due to mitigation strategies or limited exposure, they tend to generate repetitive, lower-quality text. This finding suggests that memory retrieval limitations drive degenerative output. By quantifying these insights, this thesis emphasizes introducing the offset dimension into verbatim memorization evaluation frameworks. The approach promises more accurate assessment methods and proactive strategies for mitigating memorization risks in large language models.",
+        "thesisType": "Master's Thesis",
+        "university": "ETH Zürich",
+        "place": "",
+        "date": "2025-29-08",
+        "series": "",
+        "seriesNumber": "",
+        "numPages": "",
+        "DOI": "",
+        "ISBN": "",
+        "citationKey": "ArchitectureTheoryCulture",
+        "url": "https://infoscience.epfl.ch/entities/publication/bbf28e20-11df-45ad-b71f-1e710e1c79ef",
+        "accessDate": "2026-02-19T09:56:16Z",
+        "ISSN": "",
+        "archive": "",
+        "archiveLocation": "",
+        "shortTitle": "",
+        "language": "en",
+        "libraryCatalog": "",
+        "callNumber": "",
+        "rights": "Creative Commons Attribution 4.0 International",
+        "extra": "",
+        "tags": [],
+        "collections": [
+          "7MEX2DJJ",
+          "DASRBNM5"
+        ],
+        "relations": {},
+        "dateAdded": "2026-02-19T09:56:20Z",
+        "dateModified": "2026-12-21T14:23:15Z"
+      }
+    },
+    {
+      "key": "I4ARWBCF",
+      "version": 1910,
+      "library": {
+        "type": "group",
+        "id": 6385576,
+        "name": "Apertus",
+        "links": {
+          "alternate": {
+            "href": "https://www.zotero.org/groups/apertus",
+            "type": "text/html"
+          }
+        }
+      },
+      "links": {
+        "self": {
+          "href": "https://api.zotero.org/groups/6385576/items/I4ARWBCF",
+          "type": "application/json"
+        },
+        "alternate": {
+          "href": "https://www.zotero.org/groups/apertus/items/I4ARWBCF",
+          "type": "text/html"
+        }
+      },
+      "meta": {
+        "createdByUser": {
+          "id": 2386409,
+          "username": "loleg",
+          "name": "Oleg Lavrovsky",
+          "links": {
+            "alternate": {
+              "href": "https://www.zotero.org/loleg",
+              "type": "text/html"
+            }
+          }
+        },
+        "creatorSummary": "Zheng et al.",
+        "parsedDate": "2026-05-18",
+        "numChildren": 3
+      },
+      "data": {
+        "key": "I4ARWBCF",
+        "version": 1910,
+        "itemType": "preprint",
+        "title": "POLAR-Bench: A Diagnostic Benchmark for Privacy-Utility Trade-offs in LLM Agents",
+        "creators": [
+          {
+            "creatorType": "author",
+            "firstName": "Qiaoyuan",
+            "lastName": "Zheng"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Yiqu",
+            "lastName": "Yang"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Qi",
+            "lastName": "Gao"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Imanol",
+            "lastName": "Schlag"
+          }
+        ],
+        "abstractNote": "LLM agents increasingly have access to private user data and act on the user's behalf when interacting with third-party systems. The user defines what may and must not be shared, and the agent must robustly follow that intent even when third-party systems behave adversarially. We introduce POLAR-Bench (Policy-aware adversarial Benchmark), in which a trusted model with a privacy policy and a task converses with a third-party model that adversarially probes for both task-relevant and protected attributes. Across 10 domains and 7,852 samples, we score privacy and utility by deterministic set-membership and vary privacy policy dimension and attack strategy along two orthogonal axes, producing a 5 times 5 diagnostic surface per model. Our results reveal a sharp split: current frontier models withhold over 99% of protected attributes, while smaller open-weight models in the 1--30B range, the class users most commonly run as their own trusted agent on-device or via private inference, score notably worse, with the weakest leaking over half. POLAR-Bench thus localizes where each model's intent-following breaks down, providing a foothold for privacy alignment where it matters most.",
+        "genre": "",
+        "repository": "arXiv",
+        "archiveID": "arXiv:2605.19127",
+        "place": "",
+        "date": "2026-05-18",
+        "series": "",
+        "seriesNumber": "",
+        "DOI": "10.48550/arXiv.2605.19127",
+        "citationKey": "",
+        "url": "http://arxiv.org/abs/2605.19127",
+        "accessDate": "2026-12-17T13:16:21Z",
+        "archive": "",
+        "archiveLocation": "",
+        "shortTitle": "POLAR-Bench",
+        "language": "",
+        "libraryCatalog": "arXiv.org",
+        "callNumber": "",
+        "rights": "",
+        "extra": "arXiv:2605.19127 [cs.AI]",
+        "tags": [
+          {
+            "tag": "Computer Science - Artificial Intelligence",
+            "type": 1
+          }
+        ],
+        "collections": [
+          "4JHBTCTW",
+          "DASRBNM5"
+        ],
+        "relations": {},
+        "dateAdded": "2026-12-17T13:16:21Z",
+        "dateModified": "2026-12-17T13:16:21Z"
+      }
+    },
+    {
+      "key": "GRHX6TRT",
+      "version": 1827,
+      "library": {
+        "type": "group",
+        "id": 6385576,
+        "name": "Apertus",
+        "links": {
+          "alternate": {
+            "href": "https://www.zotero.org/groups/apertus",
+            "type": "text/html"
+          }
+        }
+      },
+      "links": {
+        "self": {
+          "href": "https://api.zotero.org/groups/6385576/items/GRHX6TRT",
+          "type": "application/json"
+        },
+        "alternate": {
+          "href": "https://www.zotero.org/groups/apertus/items/GRHX6TRT",
+          "type": "text/html"
+        }
+      },
+      "meta": {
+        "createdByUser": {
+          "id": 2386409,
+          "username": "loleg",
+          "name": "Oleg Lavrovsky",
+          "links": {
+            "alternate": {
+              "href": "https://www.zotero.org/loleg",
+              "type": "text/html"
+            }
+          }
+        },
+        "creatorSummary": "Fan and Jaggi",
+        "parsedDate": "2026-11-24",
+        "numChildren": 2
+      },
+      "data": {
+        "key": "GRHX6TRT",
+        "version": 1827,
+        "itemType": "preprint",
+        "title": "DAiSy: Online Data Selection by Adaptive Utility Estimation for LLM Pretraining",
+        "creators": [
+          {
+            "creatorType": "author",
+            "firstName": "Simin",
+            "lastName": "Fan"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Martin",
+            "lastName": "Jaggi"
+          }
+        ],
+        "abstractNote": "Model-aware online data selection prioritizes the training documents that contribute the most given the model's current state. Existing online selectors rank candidates upon gradient-based data utility scores, which requires the full forward-backward pass of the main model on every candidate document. Scoring each document therefore pays as much as training on it, yet only a small fraction is used for the real model update. We introduce DAiSy, a lightweight linear auxiliary model that learns to predict data utility scores from frozen document embeddings, which eliminates the computation overhead and infrastructure burdens. The linear estimator is updated alongside the main language model, fitting to the exact gradient-based utility scores obtained from the backward pass of regular training steps. Consequently, scoring a candidate requires only a linear transformation, bypassing the costly gradient-alignment computation. We demonstrate its effectiveness and efficiency for LLM pretraining in English and multilingual scenarios, with various steering target designs. The improvements from DAiSy can consistently survive the instruction-tuning phase.",
+        "genre": "",
+        "repository": "arXiv",
+        "archiveID": "arXiv:2611.32294",
+        "place": "",
+        "date": "2026-11-24",
+        "series": "",
+        "seriesNumber": "",
+        "DOI": "10.48550/arXiv.2611.32294",
+        "citationKey": "",
+        "url": "http://arxiv.org/abs/2611.32294",
+        "accessDate": "2026-12-17T12:31:02Z",
+        "archive": "",
+        "archiveLocation": "",
+        "shortTitle": "DAiSy",
+        "language": "",
+        "libraryCatalog": "arXiv.org",
+        "callNumber": "",
+        "rights": "",
+        "extra": "arXiv:2611.32294 [cs.LG]",
+        "tags": [
+          {
+            "tag": "Computer Science - Artificial Intelligence",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Machine Learning",
+            "type": 1
+          }
+        ],
+        "collections": [
+          "7MEX2DJJ",
+          "DASRBNM5"
+        ],
+        "relations": {},
+        "dateAdded": "2026-12-17T12:31:02Z",
+        "dateModified": "2026-12-17T12:31:02Z"
+      }
+    },
+    {
+      "key": "PN5C8DZK",
+      "version": 1838,
+      "library": {
+        "type": "group",
+        "id": 6385576,
+        "name": "Apertus",
+        "links": {
+          "alternate": {
+            "href": "https://www.zotero.org/groups/apertus",
+            "type": "text/html"
+          }
+        }
+      },
+      "links": {
+        "self": {
+          "href": "https://api.zotero.org/groups/6385576/items/PN5C8DZK",
+          "type": "application/json"
+        },
+        "alternate": {
+          "href": "https://www.zotero.org/groups/apertus/items/PN5C8DZK",
+          "type": "text/html"
+        }
+      },
+      "meta": {
+        "createdByUser": {
+          "id": 2386409,
+          "username": "loleg",
+          "name": "Oleg Lavrovsky",
+          "links": {
+            "alternate": {
+              "href": "https://www.zotero.org/loleg",
+              "type": "text/html"
+            }
+          }
+        },
+        "creatorSummary": "Khandelwal et al.",
+        "parsedDate": "2026-12-06",
+        "numChildren": 3
+      },
+      "data": {
+        "key": "PN5C8DZK",
+        "version": 1838,
+        "itemType": "preprint",
+        "title": "Scaling Laws for Multimodal Data Mixtures",
+        "creators": [
+          {
+            "creatorType": "author",
+            "firstName": "Aditi",
+            "lastName": "Khandelwal"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Ayush K.",
+            "lastName": "Tarun"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Yixuan",
+            "lastName": "Xu"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Imanol",
+            "lastName": "Schlag"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Golnoosh",
+            "lastName": "Farnadi"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Siva",
+            "lastName": "Reddy"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Luke",
+            "lastName": "Zettlemoyer"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Antoine",
+            "lastName": "Bosselut"
+          }
+        ],
+        "abstractNote": "Frontier AI systems are increasingly natively multimodal, jointly pretrained on multiple modalities, such as text, vision, and audio. However, the scientific understanding of the multimodal data mixtures used to pretrain these systems --- how much of each modality to mix, and at what potential interference cost to the others --- is largely absent or gatekept. In this work, we derive data mixing scaling laws for three modalities: text, vision, and audio. Multimodal Large Language Models (MLLMs) increasingly adopt Mixture-of-Experts (MoE) architectures, as MoEs scale efficiently and partially limit cross-modal interference. We therefore use MoEs to conduct 268 experiments ranging from 457M to 8.3B parameters, on up to 150 billion tokens. Our work leads to multiple actionable insights into multimodal data mixing for training MLLMs. First, compute optima are modality-specific: audio modality is model-heavy, favoring scaling parameters over tokens, while text and vision require balanced scaling of model size and data. Second, repeating vision or audio data beyond 2x yields negligible benefits. Finally, cross-modal interactions are highly asymmetric: vision strongly interferes with audio, whereas audio's interference with learning text and vision is negligible. Overall, we provide a principled foundation for understanding the multimodal data mixtures needed to train frontier MLLMs.",
+        "genre": "",
+        "repository": "arXiv",
+        "archiveID": "arXiv:2610.14423",
+        "place": "",
+        "date": "2026-12-06",
+        "series": "",
+        "seriesNumber": "",
+        "DOI": "10.48550/arXiv.2610.14423",
+        "citationKey": "",
+        "url": "http://arxiv.org/abs/2610.14423",
+        "accessDate": "2026-12-15T15:18:02Z",
+        "archive": "",
+        "archiveLocation": "",
+        "shortTitle": "",
+        "language": "",
+        "libraryCatalog": "arXiv.org",
+        "callNumber": "",
+        "rights": "",
+        "extra": "arXiv:2610.14423 [cs.CL]",
+        "tags": [
+          {
+            "tag": "Computer Science - Computation and Language",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Machine Learning",
+            "type": 1
+          }
+        ],
+        "collections": [
+          "7MEX2DJJ",
+          "DASRBNM5"
+        ],
+        "relations": {},
+        "dateAdded": "2026-12-15T15:18:02Z",
+        "dateModified": "2026-12-15T15:18:02Z"
+      }
+    },
+    {
       "key": "838C4998",
       "version": 1739,
       "library": {
@@ -7409,7 +7934,7 @@
     },
     {
       "key": "HXVZ5ERM",
-      "version": 283,
+      "version": 1833,
       "library": {
         "type": "group",
         "id": 6385576,
@@ -7460,7 +7985,7 @@
       },
       "data": {
         "key": "HXVZ5ERM",
-        "version": 283,
+        "version": 1833,
         "itemType": "preprint",
         "title": "Mixtera: A Data Plane for Foundation Model Training",
         "creators": [
@@ -7530,6 +8055,7 @@
           }
         ],
         "collections": [
+          "7MEX2DJJ",
           "DASRBNM5"
         ],
         "relations": {},
@@ -7586,7 +8112,7 @@
         },
         "creatorSummary": "Wuhrmann et al.",
         "parsedDate": "2025",
-        "numChildren": 0
+        "numChildren": 1
       },
       "data": {
         "key": "T8ZJG7IW",
@@ -9486,8 +10012,8 @@
       }
     },
     {
-      "key": "7XSB6XWC",
-      "version": 118,
+      "key": "YHUPPYC8",
+      "version": 1829,
       "library": {
         "type": "group",
         "id": 6385576,
@@ -9501,11 +10027,11 @@
       },
       "links": {
         "self": {
-          "href": "https://api.zotero.org/groups/6385576/items/7XSB6XWC",
+          "href": "https://api.zotero.org/groups/6385576/items/YHUPPYC8",
           "type": "application/json"
         },
         "alternate": {
-          "href": "https://www.zotero.org/groups/apertus/items/7XSB6XWC",
+          "href": "https://www.zotero.org/groups/apertus/items/YHUPPYC8",
           "type": "text/html"
         }
       },
@@ -9521,50 +10047,89 @@
             }
           }
         },
-        "creatorSummary": "Xu",
-        "numChildren": 0
+        "creatorSummary": "Fan et al.",
+        "parsedDate": "2025-08-05",
+        "numChildren": 3
       },
       "data": {
-        "key": "7XSB6XWC",
-        "version": 118,
-        "itemType": "thesis",
-        "title": "Quantifying Training Data Retention in Large Language Models: An Analysis of Pretraining Factors and Mitigation Strategies",
+        "key": "YHUPPYC8",
+        "version": 1829,
+        "itemType": "preprint",
+        "title": "Can Performant LLMs Be Ethical? Quantifying the Impact of Web Crawling Opt-Outs",
         "creators": [
           {
             "creatorType": "author",
-            "firstName": "Yixuan",
-            "lastName": "Xu"
+            "firstName": "Dongyang",
+            "lastName": "Fan"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Vinko",
+            "lastName": "Sabolčec"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Matin",
+            "lastName": "Ansaripour"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Ayush Kumar",
+            "lastName": "Tarun"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Martin",
+            "lastName": "Jaggi"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Antoine",
+            "lastName": "Bosselut"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Imanol",
+            "lastName": "Schlag"
           }
         ],
-        "abstractNote": "",
-        "thesisType": "Master's Thesis",
-        "university": "ETH Zürich",
+        "abstractNote": "The increasing adoption of web crawling opt-outs by copyright holders of online content raises critical questions about the impact of data compliance on large language model (LLM) performance. However, little is known about how these restrictions (and the resultant filtering of pretraining datasets) affect the capabilities of models trained using these corpora. In this work, we conceptualize this effect as the $\\textit{data compliance gap}$ (DCG), which quantifies the performance difference between models trained on datasets that comply with web crawling opt-outs, and those that do not. We measure the data compliance gap in two settings: pretraining models from scratch and continual pretraining from existing compliant models (simulating a setting where copyrighted data could be integrated later in pretraining). Our experiments with 1.5B models show that, as of January 2025, compliance with web data opt-outs does not degrade general knowledge acquisition (close to 0\\% DCG). However, in specialized domains such as biomedical research, excluding major publishers leads to performance declines. These findings suggest that while general-purpose LLMs can be trained to perform equally well using fully open data, performance in specialized domains may benefit from access to high-quality copyrighted sources later in training. Our study provides empirical insights into the long-debated trade-off between data compliance and downstream model performance, informing future discussions on AI training practices and policy decisions. Our website is available at https://data-compliance.github.io/.",
+        "genre": "",
+        "repository": "arXiv",
+        "archiveID": "arXiv:2504.06219",
         "place": "",
-        "date": "",
+        "date": "2025-08-05",
         "series": "",
         "seriesNumber": "",
-        "numPages": "",
-        "DOI": "",
-        "ISBN": "",
-        "citationKey": "ArchitectureTheoryCulture",
-        "url": "https://infoscience.epfl.ch/entities/event/ccf9970c-8636-426d-a4b0-b30cab325ddd",
-        "accessDate": "2026-02-19T09:56:16Z",
-        "ISSN": "",
+        "DOI": "10.48550/arXiv.2504.06219",
+        "citationKey": "fanCanPerformantLLMs2025",
+        "url": "http://arxiv.org/abs/2504.06219",
+        "accessDate": "2026-01-16T20:42:59Z",
         "archive": "",
         "archiveLocation": "",
-        "shortTitle": "",
-        "language": "en",
-        "libraryCatalog": "",
+        "shortTitle": "Can Performant LLMs Be Ethical?",
+        "language": "",
+        "libraryCatalog": "arXiv.org",
         "callNumber": "",
         "rights": "",
-        "extra": "",
-        "tags": [],
+        "extra": "arXiv:2504.06219 [cs]",
+        "tags": [
+          {
+            "tag": "Computer Science - Computation and Language",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Machine Learning",
+            "type": 1
+          }
+        ],
         "collections": [
+          "7MEX2DJJ",
           "DASRBNM5"
         ],
         "relations": {},
-        "dateAdded": "2026-02-19T09:56:20Z",
-        "dateModified": "2026-02-19T09:57:29Z"
+        "dateAdded": "2026-01-16T20:42:59Z",
+        "dateModified": "2026-02-17T12:55:55Z"
       }
     },
     {
@@ -10270,126 +10835,6 @@
         ],
         "relations": {},
         "dateAdded": "2026-01-16T20:42:40Z",
-        "dateModified": "2026-02-17T12:55:55Z"
-      }
-    },
-    {
-      "key": "YHUPPYC8",
-      "version": 94,
-      "library": {
-        "type": "group",
-        "id": 6385576,
-        "name": "Apertus",
-        "links": {
-          "alternate": {
-            "href": "https://www.zotero.org/groups/apertus",
-            "type": "text/html"
-          }
-        }
-      },
-      "links": {
-        "self": {
-          "href": "https://api.zotero.org/groups/6385576/items/YHUPPYC8",
-          "type": "application/json"
-        },
-        "alternate": {
-          "href": "https://www.zotero.org/groups/apertus/items/YHUPPYC8",
-          "type": "text/html"
-        }
-      },
-      "meta": {
-        "createdByUser": {
-          "id": 2386409,
-          "username": "loleg",
-          "name": "Oleg Lavrovsky",
-          "links": {
-            "alternate": {
-              "href": "https://www.zotero.org/loleg",
-              "type": "text/html"
-            }
-          }
-        },
-        "creatorSummary": "Fan et al.",
-        "parsedDate": "2025-08-05",
-        "numChildren": 3
-      },
-      "data": {
-        "key": "YHUPPYC8",
-        "version": 94,
-        "itemType": "preprint",
-        "title": "Can Performant LLMs Be Ethical? Quantifying the Impact of Web Crawling Opt-Outs",
-        "creators": [
-          {
-            "creatorType": "author",
-            "firstName": "Dongyang",
-            "lastName": "Fan"
-          },
-          {
-            "creatorType": "author",
-            "firstName": "Vinko",
-            "lastName": "Sabolčec"
-          },
-          {
-            "creatorType": "author",
-            "firstName": "Matin",
-            "lastName": "Ansaripour"
-          },
-          {
-            "creatorType": "author",
-            "firstName": "Ayush Kumar",
-            "lastName": "Tarun"
-          },
-          {
-            "creatorType": "author",
-            "firstName": "Martin",
-            "lastName": "Jaggi"
-          },
-          {
-            "creatorType": "author",
-            "firstName": "Antoine",
-            "lastName": "Bosselut"
-          },
-          {
-            "creatorType": "author",
-            "firstName": "Imanol",
-            "lastName": "Schlag"
-          }
-        ],
-        "abstractNote": "The increasing adoption of web crawling opt-outs by copyright holders of online content raises critical questions about the impact of data compliance on large language model (LLM) performance. However, little is known about how these restrictions (and the resultant filtering of pretraining datasets) affect the capabilities of models trained using these corpora. In this work, we conceptualize this effect as the $\\textit{data compliance gap}$ (DCG), which quantifies the performance difference between models trained on datasets that comply with web crawling opt-outs, and those that do not. We measure the data compliance gap in two settings: pretraining models from scratch and continual pretraining from existing compliant models (simulating a setting where copyrighted data could be integrated later in pretraining). Our experiments with 1.5B models show that, as of January 2025, compliance with web data opt-outs does not degrade general knowledge acquisition (close to 0\\% DCG). However, in specialized domains such as biomedical research, excluding major publishers leads to performance declines. These findings suggest that while general-purpose LLMs can be trained to perform equally well using fully open data, performance in specialized domains may benefit from access to high-quality copyrighted sources later in training. Our study provides empirical insights into the long-debated trade-off between data compliance and downstream model performance, informing future discussions on AI training practices and policy decisions. Our website is available at https://data-compliance.github.io/.",
-        "genre": "",
-        "repository": "arXiv",
-        "archiveID": "arXiv:2504.06219",
-        "place": "",
-        "date": "2025-08-05",
-        "series": "",
-        "seriesNumber": "",
-        "DOI": "10.48550/arXiv.2504.06219",
-        "citationKey": "fanCanPerformantLLMs2025",
-        "url": "http://arxiv.org/abs/2504.06219",
-        "accessDate": "2026-01-16T20:42:59Z",
-        "archive": "",
-        "archiveLocation": "",
-        "shortTitle": "Can Performant LLMs Be Ethical?",
-        "language": "",
-        "libraryCatalog": "arXiv.org",
-        "callNumber": "",
-        "rights": "",
-        "extra": "arXiv:2504.06219 [cs]",
-        "tags": [
-          {
-            "tag": "Computer Science - Computation and Language",
-            "type": 1
-          },
-          {
-            "tag": "Computer Science - Machine Learning",
-            "type": 1
-          }
-        ],
-        "collections": [
-          "DASRBNM5"
-        ],
-        "relations": {},
-        "dateAdded": "2026-01-16T20:42:59Z",
         "dateModified": "2026-02-17T12:55:55Z"
       }
     }
