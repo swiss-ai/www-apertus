@@ -26,8 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      GO_VERSION: 1.27.2
-      HUGO_VERSION: 0.168.0
+      GO_VERSION: 1.27.5
+      HUGO_VERSION: 0.172.4
       NODE_VERSION: 24.22.0
       TZ: Europe/Zurich
     steps:
