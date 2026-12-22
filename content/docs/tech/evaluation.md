@@ -26,7 +26,9 @@ A benchmark is a protocol: a dataset of prompts, a way of turning those prompts 
 
 > the measured accuracy (or other metric) of **this model checkpoint**, accessed **this way**, with **these settings**, on **this version of the benchmark**.
 
-For more background, see: [Language model benchmarks](https://en.wikipedia.org/wiki/Language_model_benchmark) (Wikipedia), [Intro slides by Dr. Akhtar](https://drive.google.com/file/d/1bHdrNpwBF7-wOzr8llZXbAdO5NKSi16m/view) (ETH AI Center), [SRI Lab](https://www.sri.inf.ethz.ch/research/llmevals) and [LRE Lab](https://lre.inf.ethz.ch/publications/) (ETH Zurich), [INCLUDE Project](https://nlp.epfl.ch/include/) (EPFL), [The Complete Guide to LLM Benchmarking](https://benchlm.ai/blog/posts/complete-guide-llm-benchmarking) (BenchLM), [Awesome LLM Benchmark](https://github.com/SihyeongPark/Awesome-LLM-Benchmark#awesome-llm-benchmark) (GitHub), ...
+Benchmarks are also built for different training stages. Evaluations of **pretrained (base)** models usually use multiple-choice questions scored by log-probability — comparing how much probability the model assigns to each answer option, without generating text. Evaluations of **post-trained** (instruction-tuned or chat) models usually use open-ended generation, with the answer extracted from the response or checked against constraints. The same dataset evaluated these two ways is effectively two different tests, so a log-probability score and a generation score should not be compared directly.
+
+For more background, see: [Language model benchmarks](https://en.wikipedia.org/wiki/Language_model_benchmark) (Wikipedia), [Intro slides by Dr. Akhtar](https://drive.google.com/file/d/1bHdrNpwBF7-wOzr8llZXbAdO5NKSi16m/view) (ETH AI Center), [SRI Lab](https://www.sri.inf.ethz.ch/research/llmevals) and [LRE Lab](https://lre.inf.ethz.ch/publications/) (ETH Zurich), [INCLUDE Project](https://nlp.epfl.ch/include/) (EPFL), [The Complete Guide to LLM Benchmarking](https://benchlm.ai/blog/posts/complete-guide-llm-benchmarking) (BenchLM), [Awesome LLM Benchmark](https://github.com/SihyeongPark/Awesome-LLM-Benchmark#awesome-llm-benchmark) (GitHub)
 
 ## Apertus evaluations
 
