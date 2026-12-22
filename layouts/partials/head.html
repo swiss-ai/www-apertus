@@ -1,50 +1,51 @@
 <head>
     <meta charset="utf-8" />
-    <title>{{- .Site.Title }}</title>
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
     {{- if not hugo.IsProduction }}
     <meta name="robots" content="noindex">
     {{- end }}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+    {{- $pageDescription := .Description }}
+    {{- if eq .Section "articles" }}{{ $pageDescription = .RawSummary }}{{ end }}
+    {{ with $pageDescription }}<meta name="description" content="{{ . }}">{{ end }}
+    <!-- Open Graph / Twitter share cards -->
+    {{- $ogTitle := .Site.Title }}
+    {{- if not .IsHome }}{{ $ogTitle = .Title }}{{ end }}
+    {{- $siteName := .Site.Title }}
+    {{- if eq .Section "articles" }}{{ $siteName = "Apertus News" }}{{ end }}
+    {{- $image := "" }}
+    {{- if and .IsPage .Params.featured_image }}
+        {{- with .Resources.GetMatch .Params.featured_image }}{{ $image = .Permalink }}{{ end }}
+    {{- end }}
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:title" content="{{ $ogTitle }}">
+    <meta property="og:description" content="{{ $pageDescription }}">
+    {{ with $image }}
+    <meta property="og:image" content="{{ . }}">
+    <meta property="og:image:alt" content="{{ $ogTitle }}">
+    {{ end }}
+    <meta name="twitter:card" content="{{ if $image }}summary_large_image{{ else }}summary{{ end }}">
+    <meta name="twitter:title" content="{{ $ogTitle }}">
+    <meta name="twitter:description" content="{{ $pageDescription }}">
+    {{ with $image }}
+    <meta name="twitter:image" content="{{ . }}">
+    {{ end }}
     {{ with .Site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
-    <meta name="website" content="https://APERTVS.ai" />
-    <meta name="version" content="v1.0" />
+    <meta name="website" content="Apertus" />
+    <meta name="version" content="v1.5" />
     <!-- favicon -->
     {{ block "head/favicon" . }}{{ partialCached "favicon.html" . }}{{ end }}
     <!-- Google Fonts -->
     {{- partial "google-fonts" . }}
-    <!-- Custom CSS -->
-    {{- $options := dict "enableSourceMap" true }}
-    {{- if hugo.IsProduction}}
-        {{- $options := dict "enableSourceMap" false "outputStyle" "compressed" }}
-    {{- end }}
-    {{- $style := resources.Get "/scss/style.scss" }}
-    {{- $style = $style | resources.ExecuteAsTemplate "/scss/style.scss" . | css.Sass $options }}
+    <!-- Custom CSS (vendored from the former Lotus Docs stylesheet, compiled with Bootstrap 5.3.8) -->
+    {{- $style := resources.Get "css/site.css" }}
     {{- if hugo.IsProduction }}
         {{- $style = $style | minify | fingerprint "sha384" }}
     {{- end -}}
     <link rel="stylesheet" href="{{ $style.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $style.Data.Integrity }}"{{ end -}}/>
-    <!-- Bootstrap JS -->
-    {{ $js := resources.Get "js/bootstrap.js" }}
-    {{ $params := dict }}
-    {{ $sourceMap := cond hugo.IsProduction "" "inline" }}
-    {{ $opts := dict "sourceMap" $sourceMap "minify" hugo.IsProduction "target" "es2018" "params" $params }}
-    {{ $js = $js | js.Build $opts }}
-    {{ if hugo.IsProduction }}
-        {{ $js = $js | fingerprint "sha384" }}
-    {{ end }}
-    <script src="{{ $js.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $js.Data.Integrity }}"{{ end -}} defer></script>
-    <!-- Image Compare Viewer -->
-    {{ if ($.Scratch.Get "image_compare_enabled") }}
-        {{ $imagecompare := resources.Get "js/image-compare-viewer.min.js" }}
-        {{- if not hugo.IsServer }}
-            {{- $js := (slice $imagecompare) | resources.Concat "/js/image-compare.js" | minify | fingerprint "sha384" }}
-            <script type="text/javascript" src="{{ $js.Permalink }}" integrity="{{ $js.Data.Integrity }}"></script>
-        {{- else }}
-            {{- $js := (slice $imagecompare) | resources.Concat "/js/image-compare.js" }}
-            <script type="text/javascript" src="{{ $js.Permalink }}" {{ if hugo.IsProduction }}integrity="{{ $js.Data.Integrity }}"{{ end }}></script>
-        {{- end }}
-    {{- end }}
+
     <!-- Plausible Analytics Config -->
     {{- if not hugo.IsServer }}
     {{ if and (.Site.Params.plausible.scriptURL) (.Site.Params.plausible.dataDomain) -}}

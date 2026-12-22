@@ -1,0 +1,34 @@
+{{/*
+  Project override of Hextra's `layouts/_markup/render-codeblock.html`
+  (v0.13.0). Project render hooks take precedence over theme ones.
+
+  The theme's hook wraps every fenced code block in Hextra's copy-button
+  chrome (`hextra-code-block`, `hx:*` utility classes). Those styles are only
+  loaded on /docs pages, so on the Bootstrap-based pages the copy button
+  rendered unstyled and always visible.
+
+  - /docs pages: reproduce the theme hook's output exactly (wrapper,
+    highlighted code, copy button). Re-compare with the theme's
+    `layouts/_markup/render-codeblock.html` when upgrading Hextra.
+  - Everywhere else: plain highlighted code, no copy button or wrapper.
+*/}}
+{{- if eq .Page.Section "docs" -}}
+  {{- $filename := .Attributes.filename | default "" -}}
+  {{- $base_url := .Attributes.base_url | default "" -}}
+  {{- $lang := .Attributes.lang | default .Type -}}
+
+  <div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+    {{- partial "components/codeblock" (dict "filename" $filename "lang" $lang "base_url" $base_url "content" .Inner "options" .Options) -}}
+
+    {{- if or (eq site.Params.highlight.copy.enable nil) (site.Params.highlight.copy.enable) -}}
+      {{- partialCached "components/codeblock-copy-button" (dict "filename" $filename) $filename -}}
+    {{- end -}}
+  </div>
+{{- else -}}
+  {{- $lang := .Attributes.lang | default .Type -}}
+  {{- if transform.CanHighlight $lang -}}
+    {{- highlight .Inner $lang .Options -}}
+  {{- else -}}
+    <pre><code>{{ .Inner }}</code></pre>
+  {{- end -}}
+{{- end -}}

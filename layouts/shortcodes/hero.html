@@ -1,7 +1,7 @@
 {{/*
   hero shortcode
 
-  Theme-style hero section matching Lotus Docs / Bootstrap layout.
+  Theme-style hero section matching the Bootstrap layout.
 
   Example usage (simple, parameter-only):
 
@@ -143,7 +143,7 @@
               {{- end }}
 
               {{- with $secondaryURL }}
-                <a href="{{ . | safeURL }}" class="btn btn-lg btn-outline-primary mt-2">
+                <a href="{{ . | safeURL }}" class="btn btn-lg btn-secondary mt-2">
                   {{- with $secondaryIcon }}
                     <span class="material-icons align-middle">{{ . }}</span>
                   {{- end }}
