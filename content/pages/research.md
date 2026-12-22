@@ -6,7 +6,7 @@ title: "Research"
 
 <p class="section-intro">
   Selected papers and Technical Reports from the Apertus project.
-  Please visit our <a href="/pages/research-library" target="_blank">📖&nbsp;Research library</a> for other shared literature, <a href="/docs/tech/">Contributors guide</a> for online documentation, and <a href="/news">News area</a> for more.
+  Please visit our <a href="/pages/research-library">📖&nbsp;Research library</a> for other shared literature, <a href="/docs/tech/">Contributors guide</a> for online documentation, and <a href="/news">News area</a> for more.
 </p>
 
 <div class="card-grid">

@@ -21,7 +21,7 @@
 
 /* Column layout: shared grid template between header and rows */
 .data-table--library {
-  --data-cols: 2rem minmax(0, 1fr) minmax(0, 0.75fr) 3.25rem 8.5rem;
+  --data-cols: 2rem minmax(0, 1fr) minmax(0, 0.65fr) 3.25rem 8.5rem minmax(0, 0.85fr);
 }
 .data-table--usecases {
   --data-cols: 2rem minmax(0, 0.8fr) minmax(0, 1.4fr) 8.5rem 5.75rem;
@@ -67,6 +67,9 @@
   flex-wrap: wrap;
   gap: 0.375rem;
   margin-top: 0.65rem;
+}
+.data-chips + .data-chips {
+  margin-top: 0.4rem;
 }
 .data-chip {
   display: inline-flex;
@@ -253,6 +256,15 @@
 .cell-type .badge {
   margin: 0;
 }
+.cell-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.cell-tags .data-tag {
+  margin: 0;
+  font-size: 0.68rem;
+}
 .data-table--library .cell-type .type {
   background: #f3f4f6;
   color: #374151;
@@ -380,7 +392,8 @@
     --data-cols: 1.6rem minmax(0, 1fr) 8.5rem;
   }
   .data-table--library .cell-authors,
-  .data-table--library .cell-year {
+  .data-table--library .cell-year,
+  .data-table--library .cell-tags {
     display: none;
   }
   .data-table--usecases {

@@ -11,11 +11,13 @@
  * Conventions shared with the Hugo partials:
  *   .data-table      container, must have a unique DOM id
  *   .data-search     text input driving substring search
- *   .data-chip       filter button, data-type = value to match ("" = all)
+ *   .data-chip       filter button, data-type or data-tag = value to match
+ *                    ("" = all)
  *   .data-sort       column header button, data-sort = value name to sort
  *   .data-count      result counter, .data-empty = empty state + reset
  *   .data-list / .data-item   list container and items
- *   item values: .title, .authors, [data-year], [data-type], .haystack
+ *   item values: .title, .authors, [data-year], [data-type], [data-tags],
+ *                .haystack
  */
 (function () {
   'use strict';
@@ -31,7 +33,7 @@
     var sortBtns = Array.prototype.slice.call(table.querySelectorAll('.data-sort'));
     var chips = Array.prototype.slice.call(table.querySelectorAll('.data-chip'));
 
-    var state = { query: '', type: '', key: null, dir: null };
+    var state = { query: '', type: '', tag: '', key: null, dir: null };
 
     var list = new List(table.id, {
       listClass: 'data-list',
@@ -41,6 +43,7 @@
         'authors',
         { name: 'year', attr: 'data-year' },
         { name: 'type', attr: 'data-type' },
+        { name: 'tags', attr: 'data-tags' },
         'haystack'
       ]
     });
@@ -49,6 +52,7 @@
       list.filter(function (item) {
         var v = item.values();
         if (state.type && v.type !== state.type) return false;
+        if (state.tag && String(v.tags || '').split('|').indexOf(state.tag) === -1) return false;
         if (state.query && String(v.haystack || '').indexOf(state.query) === -1) return false;
         return true;
       });
@@ -77,8 +81,14 @@
 
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
-        state.type = chip.dataset.type || '';
+        var isTag = chip.hasAttribute('data-tag');
+        if (isTag) {
+          state.tag = chip.dataset.tag || '';
+        } else {
+          state.type = chip.dataset.type || '';
+        }
         chips.forEach(function (c) {
+          if (c.hasAttribute('data-tag') !== isTag) return;
           c.classList.toggle('is-active', c === chip);
         });
         applyFilters();
@@ -118,9 +128,11 @@
       resetBtn.addEventListener('click', function () {
         state.query = '';
         state.type = '';
+        state.tag = '';
         if (searchEl) searchEl.value = '';
         chips.forEach(function (c) {
-          c.classList.toggle('is-active', (c.dataset.type || '') === '');
+          var val = c.hasAttribute('data-tag') ? (c.dataset.tag || '') : (c.dataset.type || '');
+          c.classList.toggle('is-active', val === '');
         });
         applyFilters();
         if (searchEl) searchEl.focus();

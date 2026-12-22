@@ -6,7 +6,7 @@
   rows expand into a detail pane with the abstract and action buttons:
 
     <div class="data-table" id="…">
-      <div class="data-toolbar">search input, type chips, counter</div>
+      <div class="data-toolbar">search input, type and tag chips, counter</div>
       <div class="data-head">sortable column buttons</div>
       <div class="data-list">
         <details class="data-item"> <summary>row cells</summary>
@@ -19,10 +19,13 @@
   The markup works without JavaScript (native <details> accordions,
   browser find-in-page). assets/css/data-table.css styles it, and
   assets/js/data-table.js — together with the List.js library loaded from
-  the CDN — adds client-side search, type filtering and column sorting.
+  the CDN — adds client-side search, type/tag filtering and column sorting.
   Every row carries a hidden .haystack value (title, authors, year, type,
   venue, abstract, tags and topics, lowercased) that the client-side
-  search matches against.
+  search matches against. Zotero tags containing "Computer Science" are
+  excluded from the visible tag list, the tag chips and the search index;
+  rows without any remaining tags are still rendered and can be found
+  through the "All tags" chip.
 
   Expects a dict with:
     - id           : unique DOM id for the table (required when several
@@ -105,12 +108,21 @@
       {{- end -}}
       {{- $dateKey := "" -}}
       {{- if $year -}}{{- $dateKey = printf "%s-%s-%s" $year $month $day -}}{{- end -}}
+      {{- $tags := slice -}}
+      {{- range $tag := $item.data.tags | default slice -}}
+        {{- with $tag.tag -}}
+          {{- if and (not (in (lower .) "computer science")) (not (in $tags .)) -}}
+            {{- $tags = $tags | append . -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
       {{- $rows = $rows | append (dict
             "item"    $item
             "title"   ($item.data.title | default "" | plainify | replaceRE "\\s+" " ")
             "authors" (default "" $item.meta.creatorSummary)
             "year"    $year
-            "dateKey" $dateKey) -}}
+            "dateKey" $dateKey
+            "tags"    $tags) -}}
     {{- end -}}
   {{- end -}}
 
@@ -148,6 +160,19 @@
       {{- end -}}
     {{- end -}}
 
+    {{/* Tag chips + per-tag counts across the rendered rows. */}}
+    {{- $tagList := slice -}}
+    {{- $tagCount := dict -}}
+    {{- range $row := $rows -}}
+      {{- range $tag := $row.tags -}}
+        {{- if not (in $tagList $tag) -}}{{- $tagList = $tagList | append $tag -}}{{- end -}}
+        {{- $n := 0 -}}
+        {{- with index $tagCount $tag -}}{{- $n = . -}}{{- end -}}
+        {{- $tagCount = merge $tagCount (dict $tag (add $n 1)) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $tagList = sort $tagList -}}
+
     {{/* Zotero collections that are library sections rather than topics. */}}
     {{- $specialCols := slice "DASRBNM5" "DUZF2TKD" "HN3XVPLV" -}}
 <div class="data-table data-table--library" id="{{ $id }}">
@@ -159,9 +184,17 @@
     </div>
     {{- if gt (len $types) 1 }}
     <div class="data-chips" role="group" aria-label="Filter by publication type">
-      <button type="button" class="data-chip is-active" data-type="">All<span class="data-chip-n">{{ len $rows }}</span></button>
+      <button type="button" class="data-chip is-active" data-type="">All types<span class="data-chip-n">{{ len $rows }}</span></button>
       {{- range $types }}
       <button type="button" class="data-chip" data-type="{{ . }}">{{ index $typeLabels . | default (humanize .) }}<span class="data-chip-n">{{ index $typeCount . }}</span></button>
+      {{- end }}
+    </div>
+    {{- end }}
+    {{- if gt (len $tagList) 0 }}
+    <div class="data-chips" role="group" aria-label="Filter by tag">
+      <button type="button" class="data-chip is-active" data-tag="">All tags<span class="data-chip-n">{{ len $rows }}</span></button>
+      {{- range $tagList }}
+      <button type="button" class="data-chip" data-tag="{{ . }}">{{ . }}<span class="data-chip-n">{{ index $tagCount . }}</span></button>
       {{- end }}
     </div>
     {{- end }}
@@ -172,6 +205,7 @@
     <span class="data-cell cell-authors"><button type="button" class="data-sort" data-sort="authors">Authors</button></span>
     <span class="data-cell cell-year" {{ if eq $sortMode "year" }}aria-sort="descending"{{ end }}><button type="button" class="data-sort{{ if eq $sortMode "year" }} is-desc{{ end }}" data-sort="year" data-initial-dir="desc">Year</button></span>
     <span class="data-cell cell-type"><button type="button" class="data-sort" data-sort="type">Type</button></span>
+    <span class="data-cell cell-tags">Tags</span>
   </div>
   <div class="data-list">
     {{- range $row := $rows }}
@@ -205,10 +239,7 @@
     {{- if gt (len $names) 12 -}}
       {{- $authorsFull = printf "%s … and %d more" (delimit (first 12 $names) ", ") (sub (len $names) 12) -}}
     {{- end -}}
-    {{- $tags := slice -}}
-    {{- range $tag := $data.tags | default slice -}}
-      {{- with $tag.tag -}}{{- $tags = $tags | append . -}}{{- end -}}
-    {{- end -}}
+    {{- $tags := $row.tags -}}
     {{- $topics := slice -}}
     {{- range $ck := $data.collections | default slice -}}
       {{- if not (in $specialCols $ck) -}}
@@ -229,6 +260,7 @@
         <span class="data-cell cell-authors"><span class="authors">{{ $row.authors }}</span></span>
         <span class="data-cell cell-year"><span class="year" data-year="{{ $row.dateKey }}">{{ default "" $row.year }}</span></span>
         <span class="data-cell cell-type"><span class="type" data-type="{{ $t }}">{{ $typeLabel }}</span></span>
+        <span class="data-cell cell-tags">{{- range $tags }}<span class="data-tag data-tag--kw">{{ . }}</span>{{ end -}}</span>
       </summary>
       <div class="data-detail">
         {{- with $venue }}
@@ -260,6 +292,7 @@
           <a class="data-btn" href="{{ . }}" target="_blank" rel="noopener"><i class="bi bi-book" aria-hidden="true"></i>Zotero</a>
           {{- end }}
         </div>
+        <span class="tags" hidden data-tags="{{ delimit $tags "|" }}">{{ delimit $tags " " }}</span>
         <span class="haystack" hidden>{{ $haystack }}</span>
       </div>
     </details>
