@@ -1,0 +1,39 @@
+{{/*
+  Default list template for all non-docs section and taxonomy pages
+  (e.g. /articles/, /authors/, /tags/..., /categories/...).
+
+  Without this file those pages fall back to the Hextra theme's list/taxonomy
+  templates, which emit docs-section markup (sidebar, hx:* classes) that is
+  unstyled outside /docs/. This keeps them on the Bootstrap site layout.
+*/}}
+{{ define "main" }}
+<main>
+  {{ partial "navbar.html" . }}
+
+  <section class="page-content bg-white mt-5 pt-5 pb-5">
+    <div class="container" style="max-width: 900px;">
+      <h1 class="text-4xl mb-4">{{ .Title }}</h1>
+
+      {{ with .Content }}
+        <div class="content-body mb-4">{{ . }}</div>
+      {{ end }}
+
+      <ul class="list-unstyled">
+        {{ range .Pages }}
+          <li class="border-bottom pb-4 mb-4">
+            {{ if not .Date.IsZero }}
+              <div class="text-muted small mb-1">{{ .Date.Format "January 2, 2006" }}</div>
+            {{ end }}
+            <h2 class="h5 mb-2">
+              <a class="text-reset text-decoration-none" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </h2>
+            {{ with .Summary }}
+              <p class="text-muted mb-0">{{ . }}</p>
+            {{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+</main>
+{{ end }}

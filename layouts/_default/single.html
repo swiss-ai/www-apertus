@@ -2,7 +2,7 @@
 <main>
   {{/* Navbar */}}
   {{ if not .Params.subscribe }}
-    {{ partial "navbar.html" }}
+    {{ partial "navbar.html" . }}
   {{ else }}
     {{ partial "hero.html" }}
     {{ partial "newsletter.html" }}
@@ -16,7 +16,7 @@
         {{ with .Params.featured_image }}
             <img src="{{ . }}" alt="{{ $.Title }}" class="w-100 h-96 object-cover rounded-lg mb-6">
         {{ end }}
-        {{ with .Params.summary }}
+        {{ with .RawSummary }}
           <div class="article-summary fs-4 m-4">{{ $.Summary }}</div>
         {{ end }}
       </div>

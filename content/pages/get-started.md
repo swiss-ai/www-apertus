@@ -2,22 +2,15 @@
 title: "Get Started"
 ---
 
-<p class="section-intro">
-  <b>Apertus 1.5</b>
-  extends our fully open models with image understanding, a thinking mode, and a four times longer context window.
-  Visit our <a href="/pages/documentation">documentation site</a> for details, and use the 
-  <a href="https://huggingface.co/swiss-ai" target="_blank">@swiss-ai</a> organization on Hugging Face for downloading the official weights.
-</p>
 
 ## Inference Providers
 
-<a name="providers"></a>
-<p>
-  Production-ready hosting from Swiss and international providers. 
-  Our <a href="/docs/quickstart/">Quickstart</a> has technical information
-  on downloading Apertus models to your own computer. 
-  Visit our <a href="/pages/get-showcase">Community Showcase</a> for a list of example applications, 
-  and please contact us to get featured here:</p>
+<p class="section-intro">
+Production-ready hosting is available now from Swiss and international providers. 
+Our <a href="/docs/quickstart/">Quickstart</a> has technical information
+on downloading Apertus models to your own computer. 
+Visit our <b><a href="/pages/get-showcase">Community Showcase</a></b> for a list of example applications, 
+and please contact us to get featured here:</p>
 
 <div class="card-grid">
   <a href="https://docs.cloud.swisscom.ch/guide/cloud-services/aip/models/apertus-1_5_70B" class="card" target="_blank">
@@ -34,7 +27,7 @@ title: "Get Started"
     <span class="badge badge-swiss">Switzerland</span>
     <span class="badge badge-free">Per-token</span>
   </a>
-  <a href="https://documentation.kvant.cloud/maas/active-models/#active-models" class="card" target="_blank">
+  <a href="https://phoeniqs.com/en/ai/phoeniqs-ai-model-service" class="card" target="_blank">
       <img src="/images/logos/phoenix_techologies-logo.webp" alt="Logo" class="card-logo card-logo-left">
     <h4>Phoeniqs</h4>
     <p>Enterprise-scale AI platform</p>
@@ -77,5 +70,5 @@ title: "Get Started"
 </div>
 
 <p>
-    Please consult our <a href="/articles/2026-09-apertus-1-5-ga/#general-availability">Inference Ecosystem</a> post for an overview, the <a href="/docs/deploy">deployment guides</a> cover more providers.
+    Please consult our <a href="/articles/2026-09-apertus-1-5-ga/#general-availability">Inference Ecosystem</a> post for an overview. The <a href="/docs/deploy">deployment guides</a> cover more providers.
 </p>

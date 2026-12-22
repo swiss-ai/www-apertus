@@ -1,0 +1,55 @@
+{{ define "main" }}
+<style>
+  body, #content, #home { margin: 0; padding: 0; }
+  #hero { margin-top: 0; }
+</style>
+<main id="home">
+
+  {{/* Animation */}}
+  {{ partial "intro.html" . }}
+
+  {{/* Hero */}}
+  {{ partial "hero.html" . }}
+
+  {{/* Navbar */}}
+  {{ partial "navbar.html" . }}
+
+  {{/* Page content */}}
+  <section id="page-content" class="pt-0 pb-5 bg-white">
+    <div class="container" style="max-width: 1100px;">
+      {{ .Content }}
+    </div>
+  </section>
+
+  {{/* Newsletter */}}
+  {{ partial "newsletter.html" . }}
+
+  {{/* News */}}
+  {{ partial "recent.html" . }}
+
+  {{/* Partners */}}
+  {{ partial "partners.html" . }}
+
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const nav = document.getElementById('main-nav');
+  const heroLogo = document.querySelector('#hero img');
+
+  function updateNav() {
+    const heroLogoBottom = heroLogo ? heroLogo.getBoundingClientRect().bottom : 0;
+    const scrolled = heroLogoBottom < 120;
+
+    if (scrolled) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  }
+
+  window.addEventListener('scroll', updateNav);
+  updateNav();
+});
+</script>
+{{ end }}

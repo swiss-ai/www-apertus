@@ -1,17 +1,19 @@
 ---
-title: "Documentation"
+title: "Download"
 ---
 
-## Technical Information
+## Fully Open Models
 
 <p class="section-intro">
-  See our <a href="/pages/research">Research collection</a> for an in-depth look at the architecture, training, data mix, and evaluation results.
-  The <a href="/docs/faq">Frequently Asked Questions</a> cover many common issues.
+<b>Apertus 1.5</b>
+extends our fully open models with image understanding, a thinking mode, and a four times longer context window.
+See our <a href="/pages/research">Research collection</a> for an in-depth look at the architecture, training, data mix, and evaluation results.
+See <a href="/docs/faq">Frequently Asked Questions</a> on common issues.
 </p>
 
 <p class="section-intro">
-  Download the <b>official 
-  <a href="https://huggingface.co/swiss-ai">swiss-ai</a> releases</b> from the Apertus team:
+  <b>Official 
+  <a href="https://huggingface.co/swiss-ai">@swiss-ai</a> releases</b>
 </p>
 
 <div class="card-grid">
@@ -44,6 +46,8 @@ title: "Documentation"
     <a href="https://huggingface.co/collections/swiss-ai/apertus-v1" target="_blank">View collection</a>
   </div>
 </div>
+
+## Key Documents
 
 <div class="card-grid">
   <a href="/pages/charter" class="card" style="padding: 1rem">
@@ -86,5 +90,5 @@ title: "Documentation"
 </div>
 
 <p class="section-intro">
-    Fully open training infrastructure. We look forward to hearing about your efforts to build on our models!
+    We look forward to hearing about <a href="/showcase">your efforts</a> to build on our models!
 </p>
