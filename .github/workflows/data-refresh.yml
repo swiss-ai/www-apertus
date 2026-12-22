@@ -1,0 +1,57 @@
+# Refreshes JSON snapshots and opens a pull request
+name: Refresh site data
+
+on:
+  # Every Monday at 06:00 UTC
+  schedule:
+    - cron: "0 6 * * 1"
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  data-refresh:
+    name: "Refresh external database"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GO_VERSION: 1.27.5
+      TZ: Europe/Zurich
+      BASEROW_URL: ${{ secrets.BASEROW_URL }}
+      BASEROW_API_KEY: ${{ secrets.BASEROW_API_KEY }}
+      ZOTERO_URL: ${{ secrets.ZOTERO_URL }}
+      ZOTERO_API_KEY: ${{ secrets.ZOTERO_API_KEY }}
+    steps:
+      - name: "Checkout"
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+      - name: "Refresh Zotero snapshot"
+        run: go run ./scripts zotero -group 6385576 -out data/zotero.json -collection DUZF2TKD,DASRBNM5
+      - name: "Refresh Baserow snapshot"
+        run: go run ./scripts baserow -table 123 -view 45 -out data/baserow/roadmap.json
+      - name: "Create Pull Request"
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: refresh data snapshots"
+          title: "chore: refresh data snapshots"
+          body: |
+            Automated refresh of site content from external databases.
+          branch: data-refresh
+          delete-branch: true
+          add-paths: data/
