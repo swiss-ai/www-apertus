@@ -2,11 +2,11 @@
 title: "Research"
 ---
 
-## Research News
+## Research Highlights 
 
 <p class="section-intro">
-  Selected papers and Technical Reports from the Apertus project.
-  Please visit our <a href="/pages/research-library">📖&nbsp;Research library</a> for other shared literature, <a href="/docs/tech/">Contributors guide</a> for online documentation, and <a href="/news">News area</a> for more.
+  Technical Reports and selected papers about the Apertus project.
+  Please visit our <a href="/pages/research-library">📖&nbsp;Research library</a> for more literature, our <a href="/docs/tech/">Contributors guide</a>, and <a href="/news">News area</a> for announcements.
 </p>
 
 <div class="card-grid">

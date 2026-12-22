@@ -1,5 +1,5 @@
 ---
-title: "System Requirements"
+title: "Hardware"
 description: "Memory and GPU sizing guidance for deploying Apertus models"
 icon: "rocket_launch"
 date: "2026-11-30T10:00:00+01:00"
