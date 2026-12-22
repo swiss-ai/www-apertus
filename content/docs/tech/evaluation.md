@@ -2,7 +2,7 @@
 title: "Evaluation"
 description: "How Apertus models are evaluated, and how to reproduce the results"
 date: "2026-02-11T11:11:00+01:00"
-lastmod: "2026-11-05T10:00:00+01:00"
+lastmod: "2026-12-22T12:00:00+01:00"
 toc: true
 tags: ["Technical"]
 categories: [""]
