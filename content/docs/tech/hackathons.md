@@ -1,12 +1,19 @@
 ---
 title: "Hackathons"
+description: "For organizers and participants of community events"
+icon: "rocket_launch"
+date: "2026-02-11T11:11:00+01:00"
+lastmod: "2026-02-17T15:11:45+01:00"
+toc: true
+tags: ["Technical"]
+categories: [""]
+author: "Apertus Project"
 ---
 
-## 🏆🇨🇭 Hey there awesome participant 🫕🌻
 
 We are a collaboration of research groups commited to advancing the state of the art of Large Language Models with powerful hardware and talented people as part of the [Swiss AI Initiative](https://swiss-ai.org) (swiss-ai.org).
-<br>
-This page is for participants and organizers of hackathons, some of which we are supporting directly, others which are self-organized, or can just benefit from open resources.
+
+This page is for participants and organizers of **[hackathons](https://en.wikipedia.org/wiki/Hackathon)**, a popular format for hands-on learning with LLMs and other technologies. Most hackathons are self-organized and benefit from open resources like this page. Please [contact us](/contact) to learn how we can support you in our community building efforts.
 
 ![Apertus logo](/articles/2026-07-apertus-1-5/apertus-keyvisual-1-5.jpg)
 
@@ -18,7 +25,7 @@ If you've never heard of it, no problem: we had our first public release just ov
 
 ## Go local
 
-Apertus is completely free (Apache 2.0 licensed) to download and use on your local or cloud machine. The 8B variant runs well on top laptops, and we even have the [Apertus Mini](/articles/2026-06-apertus-mini) builds for even the most modest machines. For the adventurous with plenty of disk space, the [User Guides](/docs/user/) cover free and open source harnesses like Jan, Ollama, LM Studio and Open Web UI.
+Apertus is completely free (Apache 2.0 licensed) to download and use on your local or cloud machine. The 8B variant runs well on top laptops, and we even have the [Apertus Mini](/articles/2026-06-apertus-mini) builds for even the most modest machines. 
 
 ![](https://log.alets.ch/content/images/size/w1600/2026/01/Screenshot-2026-01-06-at-11.44.23.jpg)
 
@@ -26,7 +33,7 @@ Apertus is completely free (Apache 2.0 licensed) to download and use on your loc
 
 **New:** visit our [User Guides](/docs/guides/) for other approaches to installing Apertus.
 
-## Think sovereign
+## Make it public
 
 ![Screenshot from Infomaniak](https://hackmd.io/_uploads/Hye9O1dRWx.png)
 
@@ -38,7 +45,7 @@ If you don't have the hardware, or can't be bothered to download multiple gigaby
 
 You can find further providers highlighted at -->  **[Get Started](/pages/get-started/)**
 
-## Connecting academia
+## Connect your network
 
 The Apertus team is contributing to the development of the Swiss AI Research Platform, where CSCS offers direct access to early versions of Apertus as well as other open-source models to collaborators in the national academic community. [Read more here](https://www.cscs.ch/science/computer-science-hpc/2026/cscs-launches-an-inference-api-service-for-the-swiss-research-community)
 
@@ -65,6 +72,8 @@ You can find some recipes in the links in --> **[Get Started](/pages/get-started
 
 So as you can see.. our schools, many companies, and even NGOs are invested into the idea of a truly sovereign and fully model as the foundation of great projects and investigations. But this vision depends on many of us making tough choices, and demanding fairness in AI.
 
-More providers are on their way, and the list on our web page will be updated over time. Drop us a line on the hackathon platform if you need help with this. Can't wait to hear about your results! 
+More providers are on their way, and the list on our web page will be updated over time. Drop us a line on the hackathon platform if you need help with this. Can't wait to hear about your results, so drop them on the **#Apertus** hashtag, share it in our [Showcase](/docs/tech/showcase), and [send us a note](/contact) -- then sign up to the [Apertus newsletter](https://apertus-ai.org/subscribe) to stay tuned.
 
-Visit https://apertus-ai.org/subscribe to stay tuned.
+Thanks for reading ~~ GLHF
+
+## 🏆🇨🇭🫕🌻

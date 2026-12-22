@@ -9,18 +9,15 @@ categories: [""]
 author: "Apertus Project"
 ---
 
-The [Apertus Showcase](/pages/get-showcase) highlights applications, tools, and deployments built by the community. Apertus is developed under the Swiss AI Initiative and aligned with the [Apertus Charter](/pages/charter), which also inspires the way we review every submission before listing it. This page explains how this review process works:
+The [Apertus Showcase](/pages/get-showcase) highlights applications, tools, and deployments built by the community. This page explains how this review process works after you send in your project through the **[submission form](/showcase)**. 
 
-1. **Submit** your project through the [submission form](/showcase). The form asks for specifics that feed directly into the review.
-2. **Review.** The Apertus team checks the submission against the ground rules and the scoring rubric below.
-3. **Decision.** We either list the project, ask you for revisions or missing details, or decline with a short explanation.
-4. **Promotion.** Listed projects appear on the showcase page; selected projects are also featured in our community news.
+The form asks for specifics that feed directly into the review. The Apertus team checks the submission against the ground rules and the scoring rubric below. We either list the project, ask you for revisions or missing details, or decline with a short explanation. Selected projects are also featured in our community news.
 
 You can reach us directly via the [contact page](/contact) with any questions: we generally expect you to follow up with an e-mail if you don't hear back from us within a few days of a submission.
 
 ## Ground rules
 
-These follow directly from the Charter. A submission that fails any of them is declined and sent back for revision.
+Apertus is developed under the Swiss AI Initiative and aligned with the [Apertus Charter](/pages/charter), an engineering artifact which inspires the way we review a submission before listing it.
 
 **Nota Bene:** correct representation and trademark use conditions from the [Apertus legal guidance](/pages/legal) also apply here.
 
@@ -38,13 +35,13 @@ Submissions that pass the ground rules are scored from 1 to 5 on each criterion.
 
 The criteria are also inspired by the way Apertus projects are evaluated in community hackathons. This list is not indicative of actual priorities, and not in any particular order.
 
-| Criterion | What we look for | Charter basis |
-|---|---|---|---|
-| Ethics | Respects fundamental rights, avoids harm, preserves human oversight of the workflow. | Art. 4, 10 |
-| Usefulness | Solves a real problem; documentation, code, or reproducible steps are available. | Art. 1 |
-| Respect & accessibility | Inclusive tone; attention to languages and to the accessibility of the project itself. | Art. 3.5, 3.6 |
-| Long-term impact | Sustainability of the project; benefit to Swiss stakeholders, the public sector, or international communities. | Art. 7, 9 |
-| Transparency | Open source or clearly licensed; data practices and methodology documented. | Open science |
+| Criterion | What we look for |
+|---|---|---|
+| Ethics | Respects fundamental rights, avoids harm, preserves human oversight of the workflow. |
+| Usefulness | Solves a real problem; documentation, code, or reproducible steps are available. |
+| Respect & accessibility | Inclusive tone; attention to languages and to the accessibility of the project itself. |
+| Long-term impact | Sustainability of the project; benefit to Swiss stakeholders, the public sector, or international communities. |
+| Transparency | Open source or clearly licensed; data practices and methodology documented. |
 
 ---
 

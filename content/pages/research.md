@@ -6,7 +6,7 @@ title: "Research"
 
 <p class="section-intro">
   Papers and technical reports from the Apertus project.
-  This list is continuously expanded: please visit our <a href="https://www.zotero.org/groups/6385576/apertus" target="_blank">📖&nbsp;Zotero group</a> for other shared literature, and the 
+  This list is continuously expanded: please visit our <a href="https://www.zotero.org/groups/6385576/apertus" target="_blank">📖&nbsp;Zotero group</a> for other shared literature, our <a href="/docs/tech/">Contributors guide</a> for online documentation, and the 
   <a href="/news">News area</a> for general announcements.
 </p>
 

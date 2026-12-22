@@ -1,27 +1,30 @@
 {{/*
-  tab shortcode
+  site-tab shortcode
 
   Registers a single tab definition in .Page.Scratch for use by the
-  `tabs` container shortcode.
+  `site-tabs` container shortcode.
 
-  Expected usage (inside a `tabs` block):
+  Named `site-tab` (not `tab`) so it does not shadow the Hextra theme's
+  own `tab` shortcode on /docs pages.
 
-    {{< tabs name="audiences" >}}
+  Expected usage (inside a `site-tabs` block):
 
-      {{% tab group="audiences" name="users" title="Users" active="true" %}}
+    {{< site-tabs name="audiences" >}}
+
+      {{% site-tab group="audiences" name="users" title="Users" active="true" %}}
       Markdown content for the Users tab.
-      {{% /tab %}}
+      {{% /site-tab %}}
 
-      {{% tab group="audiences" name="developers" title="Developers" %}}
+      {{% site-tab group="audiences" name="developers" title="Developers" %}}
       Markdown content for the Developers tab.
-      {{% /tab %}}
+      {{% /site-tab %}}
 
-    {{< /tabs >}}
+    {{< /site-tabs >}}
 
   Parameters:
 
     - group   : string, required. Must match the `name` parameter of the
-                corresponding `tabs` container. Example: "audiences".
+                corresponding `site-tabs` container. Example: "audiences".
     - name    : string, unique per tab within the group. Used to build DOM IDs.
                 If omitted, falls back to "tab-<ordinal>".
     - title   : string, label shown in the tab navigation.
@@ -36,7 +39,7 @@
       into a slice stored in `.Page.Scratch` under key:
         "tabs-<group>"
 
-    - The `tabs` container shortcode is responsible for reading this slice
+    - The `site-tabs` container shortcode is responsible for reading this slice
       and rendering the Bootstrap nav + tab panes.
 
 */}}

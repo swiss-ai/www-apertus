@@ -6,10 +6,20 @@ See the [Code of Conduct](CONDUCT.md) for all contributors to the Apertus projec
 
 ## Tech Stack
 
-- **[Hugo](https://gohugo.io/)** (v0.140+, extended) - Static site generator
-- **[Bootstrap 5](https://getbootstrap.com/)** - CSS framework (loaded via CDN)
-- **[Lotus Docs](https://lotusdocs.dev/)** - Hugo theme (customized)
-- **GitHub Actions** - CI/CD deployment to GitHub Pages
+- [Hugo](https://gohugo.io/) (v0.146+, extended) - Static site generator
+- [Bootstrap 5](https://getbootstrap.com/) - CSS framework for marketing pages
+- [Hextra](https://imfing.github.io/hextra/) - Hugo theme for the `/docs/` section
+- [GitHub Actions](https://actions.github.com) - CI/CD automated testing and deployment
+- [Cloudflare](https://cloudflare.com) - CDN and site protection
+- **[Infomaniak](https://infomaniak.com)** - Web and domain hosting services
+
+## Deployment
+
+The site is automatically deployed via FTP upload through GitHub Actions when changes are pushed to the `main` branch. Please note that due to the use of CDN caching, changes may not appear on the live site immediately after deployment.
+
+There are a number of alias domains pointing to the canonical https://apertus-ai.org - see the Apertus Handbook for details on how this is configured.
+
+A Vercel preview site is running on a mirror of the development branch at https://preview.apertvs.ai - this domain is protected, and can only be accessed on institutional networks or through VPN.
 
 ## Prerequisites
 
@@ -18,20 +28,23 @@ Before running locally, ensure you have:
 - **Go** (v1.21 or later, required by Hugo) - [Install the latest version](https://go.dev/learn/)
 - **Hugo** (v0.140 or later) - [Installation guide](https://gohugo.io/installation/)
 
-**Ubuntu/Debian:**
+### Manual Deployment
+
+To build the site manually:
+
 ```bash
-sudo apt install golang-go hugo
+hugo --gc --minify
 ```
 
-**macOS:**
-```bash
-brew install golang hugo
-```
+The generated site will be in the `public/` directory.
 
-**Windows:**
-```bash
-choco install golang hugo-extended
-```
+### GitHub Pages Setup
+
+The deployment workflow is configured in `.github/workflows/hugo.yaml`. It:
+
+1. Installs Hugo and Go
+2. Builds the site with `hugo --gc --minify`
+3. Deploys to GitHub Pages
 
 ## Getting Started
 
@@ -53,7 +66,7 @@ Then open [http://localhost:1313](http://localhost:1313)
    go version
    ```
 
-2. **Install Hugo Extended** (must be extended version for Sass):
+2. **Install Hugo Extended:**
    ```bash
    # Ubuntu - download .deb
    wget https://github.com/gohugoio/hugo/releases/download/v0.142.0/hugo_extended_0.142.0_linux-amd64.deb
@@ -85,7 +98,7 @@ The site will automatically reload when you make changes.
 - Ensure `layouts/partials/` directory exists (not `_partials`)
 
 **Theme header/SVG "Layer_1" appearing**
-- Ensure `layouts/_default/baseof.html` exists to override the Lotus Docs theme's base template
+- Docs pages use the Hextra theme; their base template is `layouts/docs/baseof.html` (a vendored copy of Hextra's baseof with renamed partial calls)
 
 **Hugo modules not downloading**
 - Run `hugo mod get -u` to update modules
@@ -149,6 +162,8 @@ www-apertus/
 
 ## Customization
 
+Note that a compiled stylesheet is vendored in `assets/css/site.css`, JS loaded via CDN.
+
 ### Colors
 
 The site uses a simple color palette defined inline in the templates:
@@ -201,46 +216,24 @@ Content here.
 
 **Cards:**
 ```markdown
-{{< cards cols="2" >}}
-{{< card title="Card Title" href="/link" >}}
+{{< site-cards cols="2" >}}
+{{< site-card title="Card Title" href="/link" >}}
 Card description.
-{{< /card >}}
-{{< /cards >}}
+{{< /site-card >}}
+{{< /site-cards >}}
 ```
 
 **Tabs:**
 ```markdown
-{{< tabs name="example" >}}
-{{% tab name="tab1" title="First Tab" %}}
+{{< site-tabs name="example" >}}
+{{% site-tab name="tab1" title="First Tab" %}}
 Tab content here.
-{{% /tab %}}
-{{% tab name="tab2" title="Second Tab" %}}
+{{% /site-tab %}}
+{{% site-tab name="tab2" title="Second Tab" %}}
 More content.
-{{% /tab %}}
-{{< /tabs >}}
+{{% /site-tab %}}
+{{< /site-tabs >}}
 ```
-
-## Deployment
-
-The site is automatically deployed to GitHub Pages via GitHub Actions when changes are pushed to the `main` branch.
-
-### Manual Deployment
-
-To build the site manually:
-
-```bash
-hugo --gc --minify
-```
-
-The generated site will be in the `public/` directory.
-
-### GitHub Pages Setup
-
-The deployment workflow is configured in `.github/workflows/hugo.yaml`. It:
-
-1. Installs Hugo and Go
-2. Builds the site with `hugo --gc --minify`
-3. Deploys to GitHub Pages
 
 ## Adding New Pages
 

@@ -1,12 +1,12 @@
 ---
 title: "Google Vertex AI" 
-description: "Instructions for users of Apertus"
+description: "Instructions for deployment of Apertus"
 icon: "rocket_launch"
 date: "2026-08-11T11:11:00+01:00"
 lastmod: "2026-08-17T15:11:45+01:00"
 toc: true
 tags: ["Users"]
-categories: ["guides"]
+categories: ["deploy"]
 author: "Apertus Project"
 ---
 
@@ -16,15 +16,11 @@ Deploying Apertus on Google Cloud [Vertex AI Model Garden](https://cloud.google.
 
 This guidance is based on the [Deploy a custom vLLM model](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-custom-vllm) guide. Please refer to the official documentation for the latest updates.
 
-## 1. Cloud Setup
+## Initial Setup
 
-You'll need to have a [Google Cloud account](https://docs.cloud.google.com/docs/get-started) and the `gcloud` [CLI installed](https://docs.cloud.google.com/sdk/docs/install-sdk).
+You will first need to have a [Google Cloud account](https://docs.cloud.google.com/docs/get-started) and the `gcloud` [CLI installed](https://docs.cloud.google.com/sdk/docs/install-sdk).
 
-Generate a Hugging Face Access Token with **Read** permissions to download the weights from your container.
-
-_Note: some versions of the Apertus models have gated access. You may need to accept the usage terms on the model card before the container can download the weights._
-
-## 2. Build a Custom vLLM Container
+Generate a Hugging Face Access Token with **Read** permissions to download the weights from your container. _Note: some versions of the Apertus models have gated access. You may need to accept the usage terms on the model card before the container can download the weights, and pass in an HF_TOKEN with your key as instructed below._
 
 Vertex AI requires specific health and prediction routes. Custom containers can handle requests using the recommended structure. You must wrap the latest multimodal-capable vLLM release in a FastAPI server that routes `/health` for health checks and `/predict` for inferences.
 
@@ -43,7 +39,7 @@ gcloud artifacts repositories create vllm-repo\
 gcloud builds submit --tag us-central1-docker.pkg.dev/YOUR_PROJECT/vllm-repo/vllm-apertus:latest
 ```
 
-## 3. Register the Model in Vertex AI
+## Uploading to the Registry
 
 Use the `google-cloud-aiplatform` Python SDK to upload your model configuration to the Model Registry. You will need to pass your Hugging Face token securely as an environment variable so the container can download the model at startup.
 
@@ -66,7 +62,7 @@ model = aiplatform.Model.upload(
 )
 ```
 
-## 4. Create an Endpoint and Deploy
+## Create an Endpoint and Deploy
 
 Create an online prediction endpoint and deploy the model with an appropriate resource allocation. The 8B model fits on a single NVIDIA A100 GPU, but if you are deploying the 70B version or leveraging Apertus's full 262,144 token context window, you will need multiple GPUs with at least 140 GB RAM - significantly less for quantized versions, such as NPV4 (TODO: link to example builds).
 
@@ -81,7 +77,5 @@ model.deploy(
     deploy_request_timeout=1800
 )
 ```
-
-## 5. Access your Endpoint via API
 
 Use the Google Vertex AI interface, or external tools to query your new edpoint.
