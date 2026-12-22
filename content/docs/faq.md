@@ -4,7 +4,7 @@ weight: 500
 description: "Frequently Asked Questions"
 icon: "info"
 date: "2026-02-11T11:11:00+01:00"
-lastmod: "2026-02-17T15:11:45+01:00"
+lastmod: "2026-12-10T15:11:45+01:00"
 toc: true
 tags: ["Introduction"]
 categories: [""]
@@ -69,11 +69,11 @@ While Apertus releases remain fully open, the gating mechanism activated on Hugg
 <h4>How is Apertus aligned?</h4>
 <p>Apertus was trained with ethical and safety principles to align with public values (e.g., transparency, fairness, human oversight). 
 While we strive to minimize bias, users should be aware of inherent biases in language data and test for fairness in their applications.
-See the <a href="/pages/charter">Apertus Charter</a> and our <a href="/pages/research">Publications</a> for details.
+See the <a href="/pages/charter">Apertus Charter</a> and our <a href="/pages/research">Publications</a> for details.</p>
 </div>
 
 <div class="faq-item">
 <h4>Why the name Apertus?</h4>
-<p>Our identity was chosen democratically by initial project members, and reflect the <a href="https://en.wikipedia.org/wiki/Switzerland_in_the_Roman_era" target="_blank">Helvetic-Roman heritage</a> and traditions of Swiss scholarship. The <tt>APERTVS</tt> logo was designed by 
+<p>Our identity was chosen democratically by initial project members, and reflects the <a href="https://en.wikipedia.org/wiki/Switzerland_in_the_Roman_era" target="_blank">Helvetic-Roman heritage</a> and traditions of Swiss scholarship. The <tt>APERTVS</tt> logo was designed by 
 <a href="http://www.molinaridesign.ch/" target="_blank">Florian Molinari</a>.</p>
 </div>
