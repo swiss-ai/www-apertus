@@ -2,16 +2,15 @@
 title: "Research"
 ---
 
-## Research News
+## Research Highlights 
 
 <p class="section-intro">
-  Papers and technical reports from the Apertus project.
-  This list is continuously expanded: please visit our <a href="https://www.zotero.org/groups/6385576/apertus" target="_blank">📖&nbsp;Zotero group</a> for other shared literature, our <a href="/docs/tech/">Contributors guide</a> for online documentation, and the 
-  <a href="/news">News area</a> for general announcements.
+  Technical Reports and selected papers about the Apertus project.
+  Please visit our <a href="/pages/research-library">📖&nbsp;Research library</a> for more literature, our <a href="/docs/tech/">Contributors guide</a>, and <a href="/news">News area</a> for announcements.
 </p>
 
 <div class="card-grid">
-  <a href="https://arxiv.org/abs/2610.15542"class="card" target="_blank">
+  <a href="https://arxiv.org/abs/2610.15542" class="card" target="_blank">
     <img src="/images/pub/tech-report.jpg" align="left" height="80"/>
     <h4>Apertus 1.5: From Open Text Models to Open Multimodal Reasoners</h4>
     <p>Current technical report: architecture, training methodology, data pipeline, evaluation.</p>
@@ -42,12 +41,6 @@ title: "Research"
     <h4>Positional Fragility in LLMs: How Offset Effects Reshape Our Understanding of Memorization Risks</h4>
     <div class="authors">Xu, Bosselut, Schlag</div>
     <p>Research on memorization patterns and copyright risks in LLMs.</p>
-  </a>
-
-  <a href="https://infoscience.epfl.ch/entities/publication/bbf28e20-11df-45ad-b71f-1e710e1c79ef" class="card" target="_blank">
-    <h4>Quantifying Training Data Retention in Large Language Models: An Analysis of Pretraining Factors and Mitigation Strategies</h4>
-    <div class="authors">Yixuan Xu (Master Thesis)</div>
-    <p>Analysis of memorization and mitigation strategies applied in Apertus.</p>
   </a>
 
   <a href="https://arxiv.org/abs/2411.19799" class="card" target="_blank">
@@ -169,5 +162,10 @@ title: "Research"
     <div class="authors">Yao, Jiang, Badanin, Hu, Smith, Yuan, Schlag, Yoneki, Klimovic</div>
     <p>Builds a system for serving LLMs in decentralized, volatile and heterogeneous GPU clusters.</p>
   </a>
-    
 </div>
+
+<center>
+    <a href="/pages/research-library" class="btn btn-lg px-4 py-3" style="background-color: #227; color: white; border-radius: 8px; border-color: #d1d5db;" title="The complete bibliography, refreshed automatically from the Zotero group">
+    📚 Research Library
+  </a>
+</center>
