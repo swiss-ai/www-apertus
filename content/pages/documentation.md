@@ -1,36 +1,19 @@
 ---
-title: "Documentation"
+title: "Download"
 ---
 
-## Technical Information
+## Fully Open Models
 
 <p class="section-intro">
-  See our <a href="/pages/research">Research collection</a> for an in-depth look at the architecture, training, data mix, and evaluation results.
-  The <a href="/docs/faq">Frequently Asked Questions</a> cover many common issues.
+<b>Apertus 1.5</b>
+extends our fully open models with image understanding, a thinking mode, and a four times longer context window.
+See our <a href="/pages/research">Research collection</a> for an in-depth look at the architecture, training, data mix, and evaluation results.
+See <a href="/docs/faq">Frequently Asked Questions</a> on common issues.
 </p>
 
-<div class="card-grid">
-  <a href="https://huggingface.co/swiss-ai/Apertus-v1.5-70B/blob/main/USAGE_POLICY.pdf" class="card" style="padding: 1rem" target="_blank">
-    <h4>Apertus 1.5 Usage Policy</h4>
-    <p>Terms and conditions for model use</p>
-  </a>
-  <a href="/pages/charter" class="card" style="padding: 1rem">
-    <h4>Apertus Charter</h4>
-    <p>The values and principles that guide Apertus</p>
-  </a>
-  <a href="https://huggingface.co/swiss-ai/Apertus-v1.5-70B/blob/main/Apertus_1_5_EU_Public_Summary.pdf" class="card" style="padding: 1rem" target="_blank">
-    <h4>EU Public Summary</h4>
-    <p>Public summary for EU AI Act compliance</p>
-  </a>
-  <a href="https://huggingface.co/swiss-ai/Apertus-v1.5-70B/blob/main/Apertus_1_5_EU_Code_of_Practice.pdf" class="card" style="padding: 1rem" target="_blank">
-    <h4>EU Code of Practice</h4>
-    <p>Code of practice documentation</p>
-  </a>
-</div>
-
 <p class="section-intro">
-  Download the <b>official 
-  <a href="https://huggingface.co/swiss-ai">swiss-ai</a> releases</b> from the Apertus team:
+  <b>Official 
+  <a href="https://huggingface.co/swiss-ai">@swiss-ai</a> releases</b>
 </p>
 
 <div class="card-grid">
@@ -64,6 +47,27 @@ title: "Documentation"
   </div>
 </div>
 
+## Key Documents
+
+<div class="card-grid">
+  <a href="/pages/charter" class="card" style="padding: 1rem">
+    <h4>Apertus Charter</h4>
+    <p>The values and principles that guide Apertus</p>
+  </a>
+  <a href="https://github.com/swiss-ai/apertus-legal/raw/main/apertus_1.5/USAGE_POLICY.pdf" class="card" style="padding: 1rem" target="_blank">
+    <h4>Apertus Usage Policy</h4>
+    <p>Terms and conditions for model use</p>
+  </a>
+  <a href="https://github.com/swiss-ai/apertus-legal/raw/main/apertus_1.5/Apertus_1_5_EU_Public_Summary.pdf" class="card" style="padding: 1rem" target="_blank">
+    <h4>EU Public Summary</h4>
+    <p>Public summary for EU AI Act compliance</p>
+  </a>
+  <a href="https://github.com/swiss-ai/apertus-legal/raw/main/apertus_1.5/Apertus_1_5_EU_Code_of_Practice.pdf" class="card" style="padding: 1rem" target="_blank">
+    <h4>EU Code of Practice</h4>
+    <p>Code of practice documentation</p>
+  </a>
+</div>
+
 ## Code Base
 
 <div class="card-grid">
@@ -86,5 +90,5 @@ title: "Documentation"
 </div>
 
 <p class="section-intro">
-    Fully open training infrastructure. We look forward to hearing about your efforts to build on our models!
+    We look forward to hearing about <a href="/showcase">your efforts</a> to build on our models!
 </p>

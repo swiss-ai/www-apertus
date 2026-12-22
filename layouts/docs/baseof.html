@@ -1,0 +1,29 @@
+{{/*
+  Base template for the docs section, powered by the Hextra theme.
+
+  This is a vendored copy of Hextra's `layouts/baseof.html` (v0.13.0) with one
+  change: the calls to the `head.html`, `navbar.html` and `footer.html` partials
+  are renamed to their `hextra/…` equivalents. The project has its own partials
+  with those names (used by the custom, Bootstrap-based site layout), and the
+  project's partials would otherwise shadow Hextra's on docs pages.
+
+  When upgrading Hextra, re-compare this file against the theme's
+  `layouts/baseof.html` and keep the three renamed partial calls.
+*/}}
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}" dir="{{ partial "utils/hugo-compat/language-direction.html" .Site.Language | default `ltr` }}">
+  {{- partial "hextra/head.html" . -}}
+  <body>
+    <a href="#content" class="hx:sr-only hx:focus-visible:not-sr-only hx:focus-visible:fixed hx:focus-visible:z-50 hx:focus-visible:top-2 hx:focus-visible:left-2 hx:focus-visible:bg-primary-500 hx:focus-visible:text-white hx:focus-visible:px-4 hx:focus-visible:py-2 hx:focus-visible:rounded-md hx:focus-visible:text-sm hx:focus-visible:font-medium">
+      {{- (T "skipToContent") | default "Skip to content" -}}
+    </a>
+    {{- partial "banner.html" . -}}
+    {{- partial "hextra/navbar.html" . -}}
+    {{- block "main" . }}{{ end -}}
+    {{- if or (eq .Site.Params.footer.enable nil) (.Site.Params.footer.enable) }}
+      {{ partial "hextra/footer.html" . }}
+    {{ end }}
+    {{ partial "components/search-dialog.html" . }}
+    {{ partial "scripts.html" . }}
+  </body>
+</html>

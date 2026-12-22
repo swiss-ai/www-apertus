@@ -8,8 +8,6 @@ title: "About"
 
 The name comes from the Latin word for "open", reflecting the model's defining characteristic. Unlike commercial models developed behind closed doors, Apertus makes its architecture, weights, training data, and methods fully accessible. 
 
-Learn more about the [Apertus Roadmap](#roadmap) and [Swiss AI Initiative](#snai) in the following sections.
-
 ---
 
 <a name="roadmap"></a>
@@ -58,24 +56,25 @@ Learn more about the [Apertus Roadmap](#roadmap) and [Swiss AI Initiative](#snai
         <span class="roadmap-title">Apertus 2.0</span>
         <span class="badge badge-planned">Planned · Q1 2027</span>
       </div>
-      <p>A magnitude larger model, developed to the same standard of transparency and trustworthiness: multimodal understanding, a more globally fair vocabulary, and more.</p>
-    </div>
-  </div>
-  <div class="roadmap-item planned" id="apertus-2-5">
-    <div class="roadmap-content">
-      <div class="roadmap-header">
-        <span class="roadmap-title">Apertus 2.5</span>
-        <span class="badge badge-planned">Planned · Q3 2027</span>
-      </div>
-      <p>Further development based on feedback from our partners and developers.</p>
+      <p>A magnitude larger scale of model, developed to the same standard of transparency and trustworthiness: a more globally fair vocabulary, and more.</p>
     </div>
   </div>
 </div>
 
 <p class="roadmap-note"><em>Planned dates are targets and may shift.</em></p>
 
-Please visit the <a href="/docs/faq">Frequently Asked Questions</a> and our [Documentation](/pages/documentation) section for details. 
+---
+
+<a name="opportunity"></a>
+
+## Opportunities
+
+Please visit the <a href="/docs/faq">Frequently Asked Questions</a> and our [Documentation](/pages/documentation) section for technical details and ideas of open source areas where contributions are welcome. 
 Use the [Contact page](/contact) to share ideas and questions with the Apertus team. 
+
+**Students.** We welcome motivated MSc students from ETH Zurich, EPFL, and other universities to join our research efforts through a semester project, MSc thesis, or a student assistant position. We offer research and engineering opportunities across various topics like LLM development, high-performance infrastructure, and trustworthy AI. Students can apply through our [application form](https://forms.gle/Hm7RSzrECMUiTRyT7).
+
+**Engineers.** We have an engineering team developing cutting-edge foundation models in collaboration with researchers through the Swiss AI Initiative. We are hiring through the [EPFL](https://careers.epfl.ch/) and [ETH Zurich](https://jobs.ethz.ch/) career pages. Beyond this, we are always interested in connecting with motivated and talented individuals across all areas of LLM development, so feel free to reach out if you're interested in future opportunities.
 
 ---
 

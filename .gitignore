@@ -4,8 +4,11 @@ assets/js/bootstrap/
 resources/_gen/
 .vscode/
 .env
+.venv
 .vercel
 node_modules
 package-lock.json
 .hugo_build.lock
 .DS_Store
+.hugo-cache/
+_temp/

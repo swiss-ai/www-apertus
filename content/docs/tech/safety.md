@@ -9,7 +9,11 @@ categories: [""]
 author: "Apertus Project"
 ---
 
-In the development and deployment of LLMs, guardrails are mechanisms used to shape the output of an AI system and ensure appropriate behavior. These controls help manage responses across key domains including topic restrictions, predefined interaction flows, style preferences, structured data extraction, and other content guidelines
+In the development and deployment of LLMs, guardrails are mechanisms used to shape the output of an AI system and ensure appropriate behavior. These controls help manage responses across key domains including topic restrictions, predefined interaction flows, style preferences, structured data extraction, and other content guidelines.
+
+**If you believe to have found a serious security or safety issue in any of the official Apertus models, we encourage you to let us know right away. You can report it to us by mail to `safety` @ this domain.**
+
+## Executive overview
 
 In the Apertus LLM, various safety features are being designed to prevent the model from accessing or generating sensitive information, such as personal data, copyrighted content, or toxic material. Guardrails in the training process are based on data filtering, model features like the Goldfish objective, parameter unlearning, and data-influence unlearning to prevent models from accessing or generating sensitive information. 
 
@@ -26,13 +30,21 @@ Here is an overview of some of these general concepts:
 
 During pretraining, Apertus models are trained on openly available data that has been filtered to remove sensitive information. This filtering process respects `robots.txt` exclusions and removes non-permissive, toxic, and personally identifiable content.
 
+Here is a high-level view on the filtering process:
+
+1. **License double-check** (in the dataset's paper, in other places where it can be found).
+2. **Sub-datasets licenses** (if the dataset contains sub-datasets, check each license individually).
+3. **Non-compliance exclusion** (if non-compliant or even fishy sub-sets are found, they are removed).
+4. **ROBOTS.txt filtering** when relevant (i.e. if the data's source URLs are given).
+5. **PII/toxicity/other filtering** (when relevant for text data).
+
 ### Memorization Prevention
 
-The Goldfish objective is a key component of the Apertus approach. It is designed to suppress verbatim recall of data during pretraining. This means that the model is trained to forget specific pieces of information it has learned, making it less likely to memorize sensitive data.
+The Goldfish objective is a key component of the Apertus approach. It is designed to suppress verbatim recall of data during pretraining. This means that the model is trained to forget specific pieces of information it has learned, making it less likely to memorize sensitive data. For details, please consult:
 
-### Parameter Unlearning
-
-During post-training, Apertus models can be fine-tuned with guardrails to remove unwanted information from their parameters. This process involves identifying and adjusting the specific parameters where the unwanted data is stored, effectively removing it from the model.
+- [Apertus et al. 2025](https://arxiv.org/abs/2509.14233) (Section 2.3)
+- [Yixuan Xu 2025](https://infoscience.epfl.ch/entities/publication/bbf28e20-11df-45ad-b71f-1e710e1c79ef)
+- [Hans et al. 2024](https://arxiv.org/abs/2406.10209) 
 
 ### Data-Influence Unlearning
 
