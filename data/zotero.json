@@ -2,9 +2,9 @@
   "meta": {
     "group": 6385576,
     "collection": "Apertus - Citations, Apertus - Our papers",
-    "count": 71,
+    "count": 72,
     "source": "https://api.zotero.org/groups/6385576/collections/DUZF2TKD/items/top?format=json\u0026limit=100\u0026start=0",
-    "generated": "2026-12-21T14:24:19Z"
+    "generated": "2026-12-22T16:00:00Z"
   },
   "collections": [
     {
@@ -15,7 +15,7 @@
     {
       "key": "DASRBNM5",
       "name": "Apertus - Our papers",
-      "numItems": 37
+      "numItems": 38
     },
     {
       "key": "SPGATXGQ",
@@ -25,7 +25,7 @@
     {
       "key": "4JHBTCTW",
       "name": "Benchmarks",
-      "numItems": 25
+      "numItems": 26
     },
     {
       "key": "64C5FGVG",
@@ -5043,6 +5043,110 @@
         "relations": {},
         "dateAdded": "2026-03-24T16:16:01Z",
         "dateModified": "2026-03-24T16:16:23Z"
+      }
+    },
+    {
+      "key": "VBRQLRTD",
+      "version": 1919,
+      "library": {
+        "type": "group",
+        "id": 6385576,
+        "name": "Apertus",
+        "links": {
+          "alternate": {
+            "href": "https://www.zotero.org/groups/apertus",
+            "type": "text/html"
+          }
+        }
+      },
+      "links": {
+        "self": {
+          "href": "https://api.zotero.org/groups/6385576/items/VBRQLRTD",
+          "type": "application/json"
+        },
+        "alternate": {
+          "href": "https://www.zotero.org/groups/apertus/items/VBRQLRTD",
+          "type": "text/html"
+        }
+      },
+      "meta": {
+        "createdByUser": {
+          "id": 2386409,
+          "username": "loleg",
+          "name": "Oleg Lavrovsky",
+          "links": {
+            "alternate": {
+              "href": "https://www.zotero.org/loleg",
+              "type": "text/html"
+            }
+          }
+        },
+        "creatorSummary": "Neuwinger et al.",
+        "parsedDate": "2026-10-29",
+        "numChildren": 2
+      },
+      "data": {
+        "key": "VBRQLRTD",
+        "version": 1919,
+        "itemType": "preprint",
+        "title": "How I Aligned Your Model: Scaling Up Multilingual Safety Training with Templates",
+        "creators": [
+          {
+            "creatorType": "author",
+            "firstName": "Max",
+            "lastName": "Neuwinger"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Hanna",
+            "lastName": "Yukhymenko"
+          },
+          {
+            "creatorType": "author",
+            "firstName": "Imanol",
+            "lastName": "Schlag"
+          }
+        ],
+        "abstractNote": "Safety alignment for Large Language Models is heavily focused on English with limited multilingual representation, particularly damaging low-resource language performance. Related open training datasets are often limited in size or do not follow region-localized harmful topics to broaden the scope of alignment beyond cultures. We propose a scalable template-based augmentation pipeline to produce massive multilingual refusal and benign corpora, extracting safe templates from harmful prompts, translating them and then filling in the slots with culturally authentic entities, both harmful and benign. As a result, we release MSafeTemp, a validated corpus spanning 60 languages useful for multilingual safety alignment and evaluation. Using the dataset, we show that English-only evaluation misjudges multilingual safety: for several models, attacks that fail in English succeed once translated, while culturally localized variants expose further failures that translation alone misses. We also confirm that augmenting safety training data through templates allows for higher diversity and quality of alignment, resulting in improved safety performance beyond English. MSafeTemp and the respective pipeline are aimed at facilitating research and development of safer and more responsible models for less-represented cultures.",
+        "genre": "",
+        "repository": "arXiv",
+        "archiveID": "arXiv:2610.40516",
+        "place": "",
+        "date": "2026-10-29",
+        "series": "",
+        "seriesNumber": "",
+        "DOI": "10.48550/arXiv.2610.40516",
+        "citationKey": "",
+        "url": "http://arxiv.org/abs/2610.40516",
+        "accessDate": "2026-12-22T10:56:21Z",
+        "archive": "",
+        "archiveLocation": "",
+        "shortTitle": "How I Aligned Your Model",
+        "language": "",
+        "libraryCatalog": "arXiv.org",
+        "callNumber": "",
+        "rights": "",
+        "extra": "arXiv:2610.40516 [cs.CL]",
+        "tags": [
+          {
+            "tag": "Computer Science - Artificial Intelligence",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Computation and Language",
+            "type": 1
+          },
+          {
+            "tag": "Computer Science - Machine Learning",
+            "type": 1
+          }
+        ],
+        "collections": [
+          "DASRBNM5"
+        ],
+        "relations": {},
+        "dateAdded": "2026-12-22T10:56:21Z",
+        "dateModified": "2026-12-22T10:56:21Z"
       }
     },
     {
