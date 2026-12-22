@@ -1,5 +1,5 @@
 # Builds the Hugo site and deploys the rendered output to the production web host via FTP
-name: Deploy static content via FTP
+name: Verify and Deploy static site content
 
 on:
   # Runs on pushes targeting the default branch
@@ -47,8 +47,8 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
       - name: Install Hugo
         run: |
-          curl -sLJO "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
-          mkdir "${HOME}/.local/hugo"
+          curl -fsSLJO "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          mkdir -p "${HOME}/.local/hugo"
           tar -C "${HOME}/.local/hugo" -xf "hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
           rm "hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
           echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
@@ -69,6 +69,18 @@ jobs:
             --minify \
             --baseURL "https://apertus-ai.org/" \
             --cacheDir "${{ runner.temp }}/hugo_cache"
+      # Fragment checking (--include-fragments) is intentionally off: lychee
+      # cannot resolve #anchors through directory-style pretty URLs like
+      # /docs/tech/evaluation/#sources (it checks the directory instead of
+      # its index.html), producing false positives on valid anchors.
+      - name: Check internal links with lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline
+            --root-dir "${{ github.workspace }}/public"
+            "public/**/*.html"
+          fail: true
       - name: Cache save
         id: cache-save
         uses: actions/cache/save@v5
