@@ -21,7 +21,7 @@
 
 /* Column layout: shared grid template between header and rows */
 .data-table--library {
-  --data-cols: 2rem minmax(0, 1fr) minmax(0, 0.65fr) 3.25rem 8.5rem minmax(0, 0.85fr);
+  --data-cols: 2rem minmax(0, 1fr) minmax(0, 0.65fr) 3.25rem minmax(0, 0.85fr);
 }
 .data-table--usecases {
   --data-cols: 2rem minmax(0, 0.8fr) minmax(0, 1.4fr) 8.5rem 5.75rem;
@@ -265,10 +265,7 @@
   margin: 0;
   font-size: 0.68rem;
 }
-.data-table--library .cell-type .type {
-  background: #f3f4f6;
-  color: #374151;
-}
+
 
 /* Expanded detail pane */
 .data-detail {
@@ -389,11 +386,10 @@
 /* Small screens: drop secondary columns */
 @media (max-width: 767.98px) {
   .data-table--library {
-    --data-cols: 1.6rem minmax(0, 1fr) 8.5rem;
+    --data-cols: 1.6rem minmax(0, 1fr) minmax(0, 0.7fr);
   }
   .data-table--library .cell-authors,
-  .data-table--library .cell-year,
-  .data-table--library .cell-tags {
+  .data-table--library .cell-year {
     display: none;
   }
   .data-table--usecases {

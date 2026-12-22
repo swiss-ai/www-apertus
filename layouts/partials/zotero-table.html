@@ -6,7 +6,7 @@
   rows expand into a detail pane with the abstract and action buttons:
 
     <div class="data-table" id="…">
-      <div class="data-toolbar">search input, type and tag chips, counter</div>
+      <div class="data-toolbar">search input, tag chips, counter</div>
       <div class="data-head">sortable column buttons</div>
       <div class="data-list">
         <details class="data-item"> <summary>row cells</summary>
@@ -19,7 +19,7 @@
   The markup works without JavaScript (native <details> accordions,
   browser find-in-page). assets/css/data-table.css styles it, and
   assets/js/data-table.js — together with the List.js library loaded from
-  the CDN — adds client-side search, type/tag filtering and column sorting.
+  the CDN — adds client-side search, tag filtering and column sorting.
   Every row carries a hidden .haystack value (title, authors, year, type,
   venue, abstract, tags and topics, lowercased) that the client-side
   search matches against. Zotero tags containing "Computer Science" are
@@ -111,7 +111,7 @@
       {{- $tags := slice -}}
       {{- range $tag := $item.data.tags | default slice -}}
         {{- with $tag.tag -}}
-          {{- if and (not (in (lower .) "computer science")) (not (in $tags .)) -}}
+          {{- if and (not (in . " - ")) (not (in $tags .)) -}}
             {{- $tags = $tags | append . -}}
           {{- end -}}
         {{- end -}}
@@ -138,7 +138,7 @@
       {{- $rows = sort $rows "dateKey" "desc" -}}
     {{- end -}}
 
-    {{/* Pretty labels for the Zotero item types + per-type chip counts. */}}
+    {{/* Pretty labels for the Zotero item types. */}}
     {{- $typeLabels := dict
           "preprint" "Preprint"
           "conferencePaper" "Conference paper"
@@ -148,17 +148,6 @@
           "report" "Report"
           "book" "Book"
           "chapter" "Chapter" -}}
-    {{- $types := slice -}}
-    {{- $typeCount := dict -}}
-    {{- range $row := $rows -}}
-      {{- $t := default "" $row.item.data.itemType -}}
-      {{- if and $t (not (in $types $t)) -}}{{- $types = $types | append $t -}}{{- end -}}
-      {{- if $t -}}
-        {{- $n := 0 -}}
-        {{- with index $typeCount $t -}}{{- $n = . -}}{{- end -}}
-        {{- $typeCount = merge $typeCount (dict $t (add $n 1)) -}}
-      {{- end -}}
-    {{- end -}}
 
     {{/* Tag chips + per-tag counts across the rendered rows. */}}
     {{- $tagList := slice -}}
@@ -182,14 +171,6 @@
              aria-label="Search this table">
       <span class="data-count" aria-live="polite">{{ if eq (len $rows) 1 }}1 entry{{ else }}{{ len $rows }} entries{{ end }}</span>
     </div>
-    {{- if gt (len $types) 1 }}
-    <div class="data-chips" role="group" aria-label="Filter by publication type">
-      <button type="button" class="data-chip is-active" data-type="">All types<span class="data-chip-n">{{ len $rows }}</span></button>
-      {{- range $types }}
-      <button type="button" class="data-chip" data-type="{{ . }}">{{ index $typeLabels . | default (humanize .) }}<span class="data-chip-n">{{ index $typeCount . }}</span></button>
-      {{- end }}
-    </div>
-    {{- end }}
     {{- if gt (len $tagList) 0 }}
     <div class="data-chips" role="group" aria-label="Filter by tag">
       <button type="button" class="data-chip is-active" data-tag="">All tags<span class="data-chip-n">{{ len $rows }}</span></button>
@@ -204,7 +185,6 @@
     <span class="data-cell cell-title"><button type="button" class="data-sort" data-sort="title">Title</button></span>
     <span class="data-cell cell-authors"><button type="button" class="data-sort" data-sort="authors">Authors</button></span>
     <span class="data-cell cell-year" {{ if eq $sortMode "year" }}aria-sort="descending"{{ end }}><button type="button" class="data-sort{{ if eq $sortMode "year" }} is-desc{{ end }}" data-sort="year" data-initial-dir="desc">Year</button></span>
-    <span class="data-cell cell-type"><button type="button" class="data-sort" data-sort="type">Type</button></span>
     <span class="data-cell cell-tags">Tags</span>
   </div>
   <div class="data-list">
@@ -259,10 +239,12 @@
         <span class="data-cell cell-title"><span class="title">{{ $row.title }}</span></span>
         <span class="data-cell cell-authors"><span class="authors">{{ $row.authors }}</span></span>
         <span class="data-cell cell-year"><span class="year" data-year="{{ $row.dateKey }}">{{ default "" $row.year }}</span></span>
-        <span class="data-cell cell-type"><span class="type" data-type="{{ $t }}">{{ $typeLabel }}</span></span>
         <span class="data-cell cell-tags">{{- range $tags }}<span class="data-tag data-tag--kw">{{ . }}</span>{{ end -}}</span>
       </summary>
       <div class="data-detail">
+        {{- with $typeLabel }}
+        <p class="data-line"><span class="data-k">Type</span> {{ . }}</p>
+        {{- end }}
         {{- with $venue }}
         <p class="data-line"><span class="data-k">Published in</span> {{ . }}</p>
         {{- end }}
