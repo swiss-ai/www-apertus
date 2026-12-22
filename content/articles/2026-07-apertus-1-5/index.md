@@ -114,7 +114,7 @@ The report covers numerous ablations on the effect of post-training data in diff
 
 ## Model Availability
 
-[Proton Lumo](https://proton.me/support/apertus-lumo) and [Infomaniak Euria](https://www.infomaniak.com/en/support/faq/2924/discover-euria-and-the-apertus-model) are two widely used apps that have recently integrated Apertus 1.5. These deployments are linked in the **[Community Showcase](/pages/get-showcase/)** among others - see this [discussion thread](https://github.com/swiss-ai/www-apertus/discussions/66) for a preview. 
+[Proton Lumo](https://proton.me/support/apertus-lumo) and [Infomaniak Euria](https://www.infomaniak.com/en/support/faq/2924/discover-euria-and-the-apertus-model) are two widely used apps that have recently integrated Apertus 1.5. These deployments are linked in the **[Community Showcase](/pages/get-showcase/)**, among others. 
 
 Access to Apertus 1.5 in the form of an API for developers has been announced by a range of providers, including [Swisscom](https://docs.cloud.swisscom.ch/guide/cloud-services/aip/models/apertus-1_5_70B), [Infomaniak](https://www.infomaniak.com/en/hosting/ai-services/open-source-models), [Phoeniqs](https://documentation.kvant.cloud/maas/active-models/), and other companies listed in our **[General Availability guide](/articles/2026-09-apertus-1-5-ga/)**. The report also provides details on how we work with external evaluators to test and prepare the models.
 
@@ -136,7 +136,7 @@ If you build with or use Apertus, please fill out the [Showcase form](/showcase/
 
 ![Screenshot of Apertus](Apertus-1.5-Wasserkraftwerks_Niederried-Radelfingen,_Schnittzeichnung.jpg)
 
-_Multimodal processing in developer testing: Apertus 1.5 70B interprets the contents of a technical drawing of a [Water power plant](https://commons.wikimedia.org/wiki/File:Wasserkraftwerks_Niederried-Radelfingen,_Schnittzeichnung.jpg) (CC BY 4.0) based on an image and short prompt. See [discussion thread](https://github.com/swiss-ai/www-apertus/discussions/66) for more._
+_Multimodal processing in developer testing: Apertus 1.5 70B interprets the contents of a technical drawing of a [Water power plant](https://commons.wikimedia.org/wiki/File:Wasserkraftwerks_Niederried-Radelfingen,_Schnittzeichnung.jpg) (CC BY 4.0) based on an image and short prompt._
 
 
 <a name="coverage"></a>
