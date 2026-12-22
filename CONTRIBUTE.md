@@ -1,4 +1,4 @@
-### Contributing to the Apertus website
+# Contributing to the Apertus website
 
 Thank you for considering contributing to this repository! We welcome your participation in building this project.
 
@@ -9,6 +9,8 @@ Please note that we have an audience at least as diverse as our maintainer pool:
 The website contains a basic introduction for a general audience (`content`), instructions for getting started (`content/pages`) for people with some IT proficiency, as well as a documentation area (`content/docs`) with details for experts. Community contributions to all of these areas are encouraged.
 
 While the news area (`content/articles`) is dedicated primarily to announcements from the project team, we also are happy to report on benchmarking and implementation efforts. Please check with us first before writing an article in collaboration with our communications/community leads.
+
+For more details, please see the [README](README.md).
 
 ## AI and LLM Usage Policy
 
