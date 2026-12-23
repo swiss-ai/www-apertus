@@ -13,15 +13,17 @@ author: "Apertus Project"
 
 We are a collaboration of research groups commited to advancing the state of the art of Large Language Models with powerful hardware and talented people as part of the [Swiss AI Initiative](https://swiss-ai.org) (swiss-ai.org).
 
-This page is for participants and organizers of **[hackathons](https://en.wikipedia.org/wiki/Hackathon)**, a popular format for hands-on learning with LLMs and other technologies. Most hackathons are self-organized and benefit from open resources like this page. Please [contact us](/contact) to learn how we can support you in our community building efforts.
+This page is for participants and organizers of **[hackathons](https://en.wikipedia.org/wiki/Hackathon)**, a popular format for hands-on learning with LLMs and other technologies, where prototypes get built in a few days or hours. Most hackathons are self-organized and benefit from open resources like this page. Please [contact us](/contact) to learn how we can support you in our community building efforts.
 
 ![Apertus logo](/articles/2026-07-apertus-1-5/apertus-keyvisual-1-5.jpg)
 
 [Introducing Apertus](/articles/2025-09-apertus-1-0/) | [Announcing Apertus 1.5](/articles/2026-07-apertus-1-5/)
 
-If you've never heard of it, no problem: we had our first public release just over a year ago, and the improved 1.5 update was [deployed in the summer](/articles/2026-07-apertus-1-5). Already, there are several great ways to access Apertus.
+Never heard of us? No problem: Apertus is a fully open source Large Language Model (LLM) developed in Switzerland. We had our first public release just over a year ago, and the improved 1.5 update was [deployed last summer](/articles/2026-07-apertus-1-5). There are several great ways to access Apertus, which this guide is all about.
 
-**Let's dig in! Find out how to get started with your hackathon project ⬇️**
+`⚡️ TIP` Try [browsing community forums](https://huggingface.co/organizations/swiss-ai/activity/community) (Hugging Face) or [searching for open issues](https://github.com/search?q=org%3Aswiss-ai+apertus++&type=issues&s=updated&o=desc&state=open) (GitHub) for hackathon challenge ideas.
+
+_Let's dig in! Find out how to get started with Apertus for your hackathon project today._
 
 ## Go local
 
@@ -31,7 +33,7 @@ Apertus is completely free (Apache 2.0 licensed) to download and use on your loc
 
 [Screenshot of LM Studio from my blog post](https://log.alets.ch/119/)
 
-**New:** visit our [User Guides](/docs/guides/) for other approaches to installing Apertus.
+`⚡️ TIP` Visit our [User Guides](/docs/guides/) for other approaches to installing Apertus.
 
 ## Make it public
 
@@ -41,9 +43,9 @@ If you don't have the hardware, or can't be bothered to download multiple gigaby
 
 ![Screenshot of Public AI API](https://hackmd.io/_uploads/S1G5qku0-l.png)
 
-[Public AI](https://publicai.co) is a non-profit which runs hosting for select open models. This is a demo service right now with relatively low rate limits, completely free for testing Apertus. It is quick and easy to get started with a personal API key at https://platform.publicai.co/docs
+[Public AI](https://publicai.co) is a non-profit research network which runs hosting for select open models. This is a demo service right now with relatively low rate limits, and has championed Apertus from day one. It is quick and easy to get started with a personal API key at https://platform.publicai.co/docs
 
-You can find further providers highlighted at -->  **[Get Started](/pages/get-started/)**
+`⚡️ TIP` You can find further providers highlighted at -->  **[Get Started](/pages/get-started/)**
 
 ## Connect your network
 
@@ -52,9 +54,9 @@ The Apertus team is contributing to the development of the Swiss AI Research Pla
 
 ![Cluster of computers at RCP](https://www.epfl.ch/research/facilities/rcp/wp-content/uploads/2023/03/cluster-768x576.jpg)
 
-The [ETHZ HPC service](https://docs.hpc.ethz.ch/) has GPU clusters available. For students and staff of the EPFL, we recommmend using the [RCP AI as a Service](https://www.epfl.ch/research/facilities/rcp/ai-inference-as-a-service/) platform. The costs are generally covered by teaching or research grants, and are generally only accessible through the university network or official VPN.
+The [ETHZ HPC service](https://docs.hpc.ethz.ch/) has GPU clusters available. For students and staff of the EPFL, we recommmend using the [RCP AI as a Service](https://www.epfl.ch/research/facilities/rcp/ai-inference-as-a-service/) platform. Costs are generally covered by teaching or research grants, and are generally only accessible through the university network or official VPN.
 
-[Renkulab](https://renkulab.io/) from the Swiss Data Science Centre is recommended for members of all Swiss universities. 
+`⚡️ TIP` [Renkulab](https://renkulab.io/) from the Swiss Data Science Centre (SDSC) is also recommended for members of all Swiss universities. 
 
 ## Act global
 
@@ -64,16 +66,24 @@ Featherless.ai launched the [Open world](https://featherless.ai/openworld) camp
 
 ![Screenshot from Featherless AI](https://hackmd.io/_uploads/r1LgtkORbe.png)
 
-As a model compatible with open weight LLM standards, with community builds in GGUF, MLX and other formats, you should have no trouble running Apertus on the AI platforms of various commercial clouds. **Tip:** it is usually easier if they support loading models directly from Hugging Face. 
+As a model compatible with open weight LLM standards, with community builds in GGUF, MLX and other formats, you should have no trouble running Apertus on the AI platforms of various commercial clouds. 
 
-You can find some recipes in the links in --> **[Get Started](/pages/get-started/)**
+`⚡️ TIP` It is usually easier if a provider or software supports loading models directly from Hugging Face. You can find some recipes in the links in --> **[Get Started](/pages/get-started/)**
 
-## Always be opening
+## Always be Opening
 
-So as you can see.. our schools, many companies, and even NGOs are invested into the idea of a truly sovereign and fully model as the foundation of great projects and investigations. But this vision depends on many of us making tough choices, and demanding fairness in AI.
+We are inspired and motivated by all the hackathon communities supporting our work:
 
-More providers are on their way, and the list on our web page will be updated over time. Drop us a line on the hackathon platform if you need help with this. Can't wait to hear about your results, so drop them on the **#Apertus** hashtag, share it in our [Showcase](/docs/tech/showcase), and [send us a note](/contact) -- then sign up to the [Apertus newsletter](https://apertus-ai.org/subscribe) to stay tuned.
+- [Hack Apertus](https://hackapertus.ch/projects/search)
+- [LauzHack](https://lauzhack.com/)
+- [GLAMhack](https://opendata.ch/events/glamhack-2026/)
+- [Legal Hackathons](https://www.legalhackathons.org/)
+- [Swiss {ai} Weeks](https://ai-weeks.ch/events?tag=Hackathon)
 
-Thanks for reading ~~ GLHF
+_(know of any others? please contact us!)_
 
-## 🏆🇨🇭🫕🌻
+.. and can't wait to hear about your results, so drop them on the **#Apertus** hashtag, share it in our [Showcase](/docs/tech/showcase), and [send us a note](/contact).
+
+Thanks for reading & _[stay tuned](https://apertus-ai.org/subscribe)!_
+
+## 🏆🇨🇭 `GLHF` 🫕👾

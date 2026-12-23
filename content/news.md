@@ -1,4 +1,4 @@
 ---
-title: News
+title: Development Updates
 layout: news
 ---

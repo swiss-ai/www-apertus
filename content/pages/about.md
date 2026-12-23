@@ -4,9 +4,15 @@ title: "About"
 
 ## About Apertus
 
-**Apertus is Switzerland's first large-scale, fully open, multilingual language model. Developed by researchers at ETH Zurich, EPFL, and the Swiss National Supercomputing Centre (CSCS), it represents a new approach to foundation model development: built by public institutions, designed for the public good.**
+**Apertus is a family of fully open and multilingual language models developed by researchers at EPFL, ETH Zurich and the Swiss National Supercomputing Centre (CSCS) as part of the Swiss AI Initiative.**
 
-The name comes from the Latin word for "open", reflecting the model's defining characteristic. Unlike commercial models developed behind closed doors, Apertus makes its architecture, weights, training data, and methods fully accessible. 
+Built through a collaborative public research effort, Apertus offers an open and transparent alternative to proprietary AI models. Its model weights, architecture, training methods and data documentation are made publicly accessible, enabling researchers, developers, businesses and public institutions to study, adapt and build on the technology. Code and model files are released under the Apache 2.0 license, which allows commercial reuse. 
+
+Apertus, a [Latin word](https://latin-dictionary.net/definition/3932/apertus-aperta) meaning open/public/free, reflects a commitment to advancing AI as a shared resource. By making the technology and the knowledge behind it accessible, the project aims to foster innovation, strengthen scientific collaboration and support the responsible development and use of AI in Switzerland and beyond. Our mission:
+
+- **Open by design:** Make AI models, methods and documentation accessible and reproducible. 
+- **Responsible development:** advance transparent data practice, safe and accountable AI.
+- **Multilingual and inclusive:** Develop AI models that celebrate language and cultural diversity, making AI more accessible to communities worldwide.
 
 ---
 
@@ -54,14 +60,39 @@ The name comes from the Latin word for "open", reflecting the model's defining c
     <div class="roadmap-content">
       <div class="roadmap-header">
         <span class="roadmap-title">Apertus 2.0</span>
-        <span class="badge badge-planned">Planned · Q1 2027</span>
+        <span class="badge badge-planned">Coming in 2027</span>
       </div>
-      <p>A magnitude larger scale of model, developed to the same standard of transparency and trustworthiness: a more globally fair vocabulary, and more.</p>
+      <p>
+          Advancing model scale and capabilities while continuing the project's commitment to openness and transparency. For more detailed updates on model development, technical milestones and new releases, visit our <a href="/news/">Development Updates</a> page.
+      </p>
     </div>
   </div>
 </div>
 
-<p class="roadmap-note"><em>Planned dates are targets and may shift.</em></p>
+---
+
+<a name="people"></a>
+
+## People
+
+The Apertus project brings together researchers and staff from several labs of ETH Zurich, EPFL, and the Swiss National Supercomputing Centre (CSCS) to develop Switzerland's first large-scale, fully open, multilingual language model.
+
+**Scientific leadership**
+
+| <img src="https://people.epfl.ch/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTcxMDEsImV4cCI6IjIwMjYtMTItMjNUMTc6MzY6MTYuNTcxWiIsInB1ciI6ImJsb2JfaWQifX0=--f554ea08bc75fa468a77440cf73c713444fe5337/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJqcGciLCJyZXNpemVfdG9fbGltaXQiOls2MDAsNjAwXX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--f0434730233511d2b7f78b3f724fd44f404193e0/332696.jpg?lang=en" height="200"> | <img src="https://people.epfl.ch/rails/active_storage/representations/proxy/eyJfcmFpbHMiOnsiZGF0YSI6MTA0MTYsImV4cCI6IjIwMjYtMTItMjNUMTc6Mzc6MTguNTI5WiIsInB1ciI6ImJsb2JfaWQifX0=--bdfbfdd76196c2641f907b9ce33bb2c45f0743ad/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJqcGciLCJyZXNpemVfdG9fbGltaXQiOls2MDAsNjAwXX0sInB1ciI6InZhcmlhdGlvbiJ9fQ==--f0434730233511d2b7f78b3f724fd44f404193e0/276449.jpg?lang=en" height="200"> | <img src="https://ischlag.github.io/assets/images/imanol-schlag.jpg" height="200"> |
+| --- | --- | --- |
+| [**Antoine Bosselut**](https://atcbosselut.github.io/)<br>Data curation, post-training and reasoning | [**Martin Jaggi**](https://people.epfl.ch/martin.jaggi)<br>Large-scale machine learning, training and optimization | [**Imanol Schlag**](https://ischlag.github.io/)<br>Model architecture and research engineering |
+
+| Key Technical Contributors |  |  |
+| --- | --- | --- |
+| [Joost VandeVondele](https://itp.phys.ethz.ch/people/person-detail.html?persid=90106) | CSCS | Research Infrastructure Lead |
+| [Ana Klimovic](https://anakli.inf.ethz.ch/) | ETH Zurich | Efficiency training/System Optimization/Safety |
+| [Andrei Kucharavy](https://people.hes-so.ch/en/profile/9358162112-andrei-kucharavy) | HES-SO | Safety and Evaluation |
+| [Anna Hedström](https://annahedstroem.com/) | ETH Zurich | Interpretability Studies |
+
+
+Beyond its scientific leadership, Apertus brings together a multidisciplinary team of researchers, engineers and specialists working across model architecture, training, data curation, post-training, safety evaluation and high-performance computing.
+The project also benefits from contributions across the Swiss research community and from an international open-source ecosystem. 
 
 ---
 

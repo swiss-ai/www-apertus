@@ -9,6 +9,6 @@ draft: false
 images: []
 ---
 
-The [Technical Reports](/pages/research) are the best place to learn about how Apertus is developed: here we detail the variety of ways you can contribute to the project, with excerpts from their chapters.
+The [Technical Reports](/pages/research) are the best place to learn about how Apertus is developed: here we detail the variety of ways you can contribute to the project, with excerpts and links to specific chapters and other learning resources.
 
-We are happy to get contributions in this documentation space, please see the [README on GitHub](https://github.com/swiss-ai/www-apertus/blob/main/README.md) for details.
+We are happy to get contributions in this wiki-like documentation space. Please see the [README](https://github.com/swiss-ai/www-apertus/blob/main/README.md) and [CONTRIBUTE](https://github.com/swiss-ai/www-apertus/blob/main/CONTRIBUTE.md) files on GitHub for tips on getting started.

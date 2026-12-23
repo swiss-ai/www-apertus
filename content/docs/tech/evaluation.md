@@ -41,10 +41,6 @@ Continuous evaluations are run from our post-training [evaluation repository](ht
 | [Harbor](https://github.com/harbor-framework/harbor) | Agentic coding and terminal benchmarks (SWE-bench, Terminal-Bench, ...) |
 | [EvalScope](https://github.com/modelscope/evalscope) | SWE-bench Verified and Pro |
 
-Models are either loaded inside the evaluation job — [vLLM](https://docs.vllm.ai/en/latest/) by default, with SGLang, Hugging Face, and Megatron-LM as alternative backends — or evaluated against an already-running OpenAI-compatible endpoint. A dedicated [evaluation service](https://github.com/swiss-ai/evals-svc) orchestrates each run end to end, from requests to the model through scoring with the correct tokenizer and chat template.
-
-The results can be visualized in our dashboard, pushed to [Weights & Biases](https://wandb.ai) for review, or exported to the [Every Eval Ever](https://github.com/evaleval/every_eval_ever) datastore and Hugging Face.
-
 **Multimodal evaluations** (image and audio in Apertus 1.5) were run through the [MLLM-eval-suite](https://github.com/swiss-ai/MLLM-eval-suite) pipeline, which merges two major multimodal evaluation frameworks, [lmms-eval](https://github.com/swiss-ai/lmms-eval) and [VLMEvalKit](https://github.com/swiss-ai/VLMEvalKit). Apertus 1.5 also added thinking-mode evaluations and extended benchmarking for translation, multilingual capabilities, safety, and tool use. These are documented in the [Technical Report](/articles/2026-07-apertus-1-5/).
 
 **Compute capacity** measures the training runs on the [Alps supercomputer](https://en.wikipedia.org/wiki/Alps_(supercomputer)), operational at CSCS since [September 2024](https://www.netzwoche.ch/news/2024-09-17/neue-forschungsinfrastruktur-supercomputer-alps-eingeweiht). About 50% of the capacity was used at one point for the Apertus 1.0 release. This facility is currently ranked 10th on the global [TOP500 list](https://www.top500.org/lists/top500/2026/11/) (November 2026).
