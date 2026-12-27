@@ -5,7 +5,7 @@ title: "Legal Notice"
 # Legal Notice for Models
 
 - [Apertus LLM Acceptable Use Policy (AUP)](https://github.com/swiss-ai/apertus-legal/raw/main/apertus_1.5/USAGE_POLICY.pdf)
-- [Apache 2.0 License](https://github.com/swiss-ai/apertus-legal/blob/main/apertus_1.5/LICENSE.txt)
+- [Apache 2.0 License](https://github.com/swiss-ai/apertus-legal/blob/main/LICENSE.txt)
 
 #### Transparency Documentation and Code of Practice
 
